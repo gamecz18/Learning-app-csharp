@@ -1,0 +1,7 @@
+Otázka: Jaké je hlavní město České republiky?
+A) Brno
+B) Praha
+C) Ostrava
+D) Plzeň
+Odpověď: B
+Poznámka: Praha má přibližně 1,3 milionu obyvatel a leží na řece Vltavě.

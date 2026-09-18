@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.ReviewView"
+             x:DataType="vm:ReviewViewModel">
+
+    <Grid RowDefinitions="Auto,*,Auto" MaxWidth="860" Margin="28,20">
+
+        <Border Grid.Row="0" Classes="hero hero-slim">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Classes="h2 onaccent" Text="{Binding Title}"/>
+                    <TextBlock Classes="onaccent-muted" FontSize="12" Text="{Binding TopicText}"/>
+                </StackPanel>
+                <Border Grid.Column="1" Classes="chip" VerticalAlignment="Center">
+                    <TextBlock Classes="onaccent" FontSize="13" Text="{Binding StatusText}"/>
+                </Border>
+                <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center">
+                    <TextBlock Classes="onaccent" FontSize="13" Text="{Binding ProgressText}"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="0,16,0,12">
+            <StackPanel Spacing="14">
+                <Border Classes="card" Classes.stripe-green="{Binding IsCorrect}" Classes.stripe-red="{Binding !IsCorrect}">
+                    <TextBlock Classes="question" Text="{Binding QuestionText}"/>
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding Options}" IsVisible="{Binding !IsOpen}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ReviewOption">
+                            <Border Classes="option disabled" Classes.correct="{Binding IsCorrect}" Classes.wrong="{Binding IsGivenWrong}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Classes="body" Text="{Binding Display}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Marker}" Margin="10,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Classes="card stripe-blue">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="body" Text="Tvoje odpověď:" FontWeight="SemiBold"/>
+                            <TextBlock Classes="body" Text="{Binding GivenText}" MaxWidth="580"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="body" Text="Správná odpověď:" FontWeight="SemiBold"/>
+                            <TextBlock Classes="correct" Text="{Binding CorrectText}" MaxWidth="580"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="note" IsVisible="{Binding HasNote}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="📌" VerticalAlignment="Top"/>
+                        <TextBlock Classes="body" Text="{Binding NoteText}" MaxWidth="700"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+            <Button Grid.Column="0" Content="◀ Předchozí" Command="{Binding PreviousCommand}" IsEnabled="{Binding CanGoBack}" Padding="16,10"/>
+            <Button Grid.Column="2" Classes="s-blue" Content="Zpět na výsledky" Command="{Binding BackCommand}" Padding="16,10"/>
+            <Button Grid.Column="3" Classes="c-red" Content="Další ▶" Command="{Binding NextCommand}" IsEnabled="{Binding CanGoNext}" Padding="20,10" MinWidth="140"/>
+        </Grid>
+    </Grid>
+</UserControl>

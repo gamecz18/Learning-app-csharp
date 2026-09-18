@@ -1,0 +1,71 @@
+Otázka: Co znamená zkratka TDM?
+A) Time Division Multiplex – časový multiplex
+B) Transfer Data Mode – režim přenosu dat
+C) Tone Division Modulation – tónová modulace
+D) Terminal Data Multiplex – terminálový multiplex
+Odpověď: A
+Poznámka: TDM = časový multiplex, FDM = frekvenční multiplex, CDM = kódový multiplex. (slide 7)
+---
+Otázka: Co znamená písmeno „A“ ve zkratkách FDMA, TDMA a CDMA?
+A) Analog – analogový přenos
+B) Access – vícenásobný přístup pomocí daného multiplexu
+C) Asynchronous – asynchronní přenos
+D) Antenna – anténní systém
+Odpověď: B
+Poznámka: FDMA/TDMA/CDMA = vícenásobný přístup (Multiple Access) pomocí frekvenčního, časového nebo kódového multiplexu. (slide 7)
+---
+Otázka: Kolik duplexních rádiových kanálů (RK) má GSM v pásmu 900 MHz?
+A) 8
+B) 124
+C) 374
+D) 1024
+Odpověď: B
+Poznámka: Pásmo 900 MHz: 124 duplexních RK, pásmo 1800 MHz: 374 duplexních RK. (slide 9)
+---
+Otázka: Jaká je šířka jednoho rádiového kanálu u GSM?
+A) 25 kHz
+B) 45 MHz
+C) 200 kHz
+D) 1 MHz
+Odpověď: C
+Poznámka: Šířka jednoho RK u GSM je 200 kHz. (slide 9)
+---
+Otázka: Z kolika časových slotů (TS) se skládá jeden rámec u TDM v GSM?
+A) 4
+B) 8
+C) 16
+D) 124
+Odpověď: B
+Poznámka: Každý rámec se skládá z 8 TS, jeden TS náleží jednomu terminálu, tedy max. 8 hovorů na 1 rádiový kanál. (slide 10)
+---
+Otázka: Kolik hovorů maximálně může současně probíhat na jednom rádiovém kanálu GSM?
+Odpověď: 8
+Poznámka: V každém rámci má každý telefon přiřazen jeden TS, rámec má 8 TS → max. 8 hovorů na 1 RK. (slide 10)
+---
+Otázka: Čím se liší FDD od TDD?
+A) FDD přijímá a vysílá na odlišných frekvencích, TDD na stejné frekvenci se střídáním v čase
+B) FDD používá kódové dělení, TDD frekvenční dělení
+C) FDD je pouze pro data, TDD pouze pro hlas
+D) FDD je starší analogová technologie, TDD je digitální
+Odpověď: A
+Poznámka: FDD = Frequency Division Duplex (např. GSM 900 s odstupem 45 MHz), TDD = Time Division Duplex (vysílání a příjem se střídají v čase). (slide 11)
+---
+Otázka: Jaký je frekvenční odstup mezi uplinkem a downlinkem u GSM 900 MHz (FDD)?
+A) 10 MHz
+B) 20 MHz
+C) 45 MHz
+D) 200 kHz
+Odpověď: C
+Poznámka: UL 890–915 MHz, DL 935–960 MHz, odstup 45 MHz. (slide 11)
+---
+Otázka: Které frekvenční pásmo P-GSM je určeno pro směr mobil → základnová stanice (uplink)?
+A) 890–915 MHz
+B) 935–960 MHz
+C) 1710–1785 MHz
+D) 800–850 MHz
+Odpověď: A
+Poznámka: UL (Up Link) 890–915 MHz, DL (Down Link) 935–960 MHz. (slide 11)
+---
+Otázka: Jak se nazývá multiplex, který používá kódové dělení?
+Odpověď: CDM | CDMA | Code Division Multiplex
+Poznámka: CDM = Code Division Multiplex, multiplex pomocí kódového dělení. (slide 7)

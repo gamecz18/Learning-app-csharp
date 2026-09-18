@@ -1,0 +1,63 @@
+Otázka: Jak se dělí firewally podle provedení?
+A) Hardwarové (jednoúčelová zařízení) a softwarové (programy pod OS)
+B) Vnitřní a vnější
+C) Aktivní a pasivní
+D) Statické a dynamické
+Odpověď: A
+Poznámka: Dále podle funkce: paketové, stavové, aplikační, hloubkové a inteligentní. (slide 127)
+---
+Otázka: Na jakém principu pracuje paketový firewall?
+A) Kontroluje obsah komunikace na aplikační vrstvě
+B) Povoluje nebo zakazuje komunikaci na určitých portech (TCP/UDP, 4. vrstva) nebo adresách (IP, 3. vrstva)
+C) Pamatuje si stav spojení
+D) Kontroluje výskyt známých řetězců
+Odpověď: B
+Poznámka: Paketový firewall nekontroluje legálnost a obsah komunikace, dnes součástí routerů jako access listy. (slide 128)
+---
+Otázka: Jak se paketové firewally typicky realizují na směrovačích?
+Odpověď: access listy | access list | ACL | access-list
+Poznámka: Dnes jsou paketové firewally součástí routerů – access listy. (slide 128)
+---
+Otázka: Co je charakteristické pro stavový firewall?
+A) Kontroluje obsah paketů
+B) Pamatuje si stav spojení (stavovou inspekci) na 3. a 4. vrstvě OSI – i u bezstavových protokolů UDP a ICMP
+C) Pracuje pouze na 2. vrstvě
+D) Obsahuje klientskou i serverovou část aplikace
+Odpověď: B
+Poznámka: Stavová inspekce = základní systém ochrany na 3. a 4. vrstvě; vlastní obsah komunikace není kontrolován. (slide 129)
+---
+Otázka: Co je aplikační firewall?
+A) Běžné proxy zařízení (viz NAT a PAT), které obsahuje klientskou i serverovou část dané aplikace
+B) Firewall kontrolující porty
+C) Hardwarový firewall
+D) Firewall pouze pro e-mail
+Odpověď: A
+Poznámka: Aplikační firewall = proxy; nově navázané spojení dodržuje standardy, obsah paketů není kontrolován. (slide 130)
+---
+Otázka: Které služby jsou podle skript nejvíce napadány?
+A) FTP (port 21) a SSH (port 22)
+B) HTTP (TCP port 80) a HTTPS (TCP port 443)
+C) SMTP (port 25) a POP3 (port 110)
+D) DNS (port 53)
+Odpověď: B
+Poznámka: Hloubkové a inteligentní firewally – nejvíce napadány HTTP (80) a HTTPS (443). (slide 131)
+---
+Otázka: Co dělají hloubkové a inteligentní firewally navíc oproti stavovým?
+A) Nic, jsou to synonyma
+B) Kontrolují provoz na výskyt známých řetězců a ověřují dodržování standardů protokolů a aplikací
+C) Pouze překládají adresy
+D) Fungují pouze na 2. vrstvě
+Odpověď: B
+Poznámka: Jsou postaveny na stavové inspekci, navíc kontrolují obsah (známé řetězce) a dodržování standardů. (slide 131)
+---
+Otázka: Které typy firewallů NEKONTROLUJÍ vlastní obsah komunikace (paketů)?
+A) Pouze paketové
+B) Paketové, stavové i aplikační
+C) Pouze hloubkové
+D) Všechny kontrolují obsah
+Odpověď: B
+Poznámka: Paketové, stavové ani aplikační obsah nekontrolují; obsah kontrolují až hloubkové a inteligentní firewally. (slide 128–131)
+---
+Otázka: Na kterých vrstvách OSI pracuje stavová inspekce?
+Odpověď: 3. a 4. | 3 a 4 | síťové a transportní | třetí a čtvrté
+Poznámka: Stavová inspekce pracuje na 3. a 4. vrstvě OSI. (slide 129)

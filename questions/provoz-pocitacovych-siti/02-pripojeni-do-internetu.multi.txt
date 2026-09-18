@@ -1,0 +1,255 @@
+Otázka: Co vyjadřuje stupeň agregace (overbooking) u připojení do Internetu?
+A) Poměr mezi očekávanou skutečnou zátěží a součtem teoretických maximálních zátěží
+B) Počet uživatelů připojených na jeden DSLAM
+C) Poměr rychlosti downloadu a uploadu
+D) Počet slučovaných telefonních linek při bondingu
+Odpověď: A
+Poznámka: Uvádí se jako poměr 1:X, kde X ≥ 1. Např. 4 linky po 2 Gb/s sdílející 4 Gb/s = agregace 1:2. (slide 13)
+---
+Otázka: Co je FUP?
+A) Fair Use Policy – omezení rychlosti nebo jiné restrikce po překročení limitu přenesených dat
+B) Fast Uplink Protocol – protokol pro rychlejší upload
+C) Fixed User Port – pevný port uživatele na DSLAMu
+D) Frequency Usage Plan – plán využití frekvencí
+Odpověď: A
+Poznámka: FUP = Fair Use Policy, omezení po překročení stanoveného limitu do konce období (týden, měsíc). (slide 14)
+---
+Otázka: Kterou položku v hlavičce 3. vrstvy OSI využívá QoS u směrovačů a L3/L4 přepínačů?
+A) TTL (Time To Live)
+B) ToS (Type of Service)
+C) VID (VLAN Identifier)
+D) MTU (Maximum Transmission Unit)
+Odpověď: B
+Poznámka: QoS garantuje přenosovou kapacitu, maximální zpoždění (latenci) nebo rozptyl zpoždění (jitter). Využívá položku ToS v hlavičce IP. (slide 14)
+---
+Otázka: Jaká je praktická maximální délka telefonní linky pro DSL připojení?
+A) 300 m
+B) 1 km
+C) 3,5 km
+D) 10 km
+Odpověď: C
+Poznámka: DSL funguje prakticky až do 3,5 km – při nejnižší rychlosti a nejkvalitnějším vedení. (slide 15)
+---
+Otázka: K čemu slouží splitter u DSL připojení?
+A) Rozděluje datový tok mezi více počítačů
+B) Odděluje analogové telefonní hovory PSTN (300 Hz – 3,4 kHz) od DSL dat
+C) Zesiluje signál na dlouhé telefonní lince
+D) Spojuje dvě telefonní linky (bonding)
+Odpověď: B
+Poznámka: Splitter = oddělovač telefonních hovorů (PSTN, 300 Hz až 3,4 kHz) od DSL dat. (slide 15)
+---
+Otázka: S jakým zařízením komunikuje DSL modem na straně poskytovatele?
+A) BRAS
+B) DSLAM (DSL Access Multiplexer)
+C) CMTS
+D) OLT
+Odpověď: B
+Poznámka: DSL modem komunikuje s DSLAM nebo posledním rDSLAM (remote DSLAM) v cestě signálu. (slide 17)
+---
+Otázka: Jaký je rozdíl mezi ADSL a SDSL?
+A) ADSL má odlišnou šířku pásma pro DL a UL, SDSL má stejnou
+B) ADSL je pro firmy, SDSL pro domácnosti
+C) ADSL používá optiku, SDSL metaliku
+D) ADSL je novější než SDSL
+Odpověď: A
+Poznámka: ADSL = Asymmetric DSL (soukromí i firemní zákazníci), SDSL = Symmetric DSL (firemní zákazníci), variantou SDSL je SHDSL. (slide 19)
+---
+Otázka: Jaká je maximální rychlost downlinku u VDSL2 35b (Super VDSL) a do jaké vzdálenosti od DSLAM?
+A) 100 Mb/s do 1 km
+B) 500 Mb/s do 300 m
+C) 1 Gb/s do 100 m
+D) 50 Mb/s do 3,5 km
+Odpověď: B
+Poznámka: VDSL2 35b: max. DL až 500 Mb/s do 300 m od DSLAM/rDSLAM pomocí bondingu (spojení dvou telefonních linek). O2: 500/100 Mb/s. (slide 20)
+---
+Otázka: Co znamená „bonding“ u VDSL2?
+Odpověď: spojení dvou telefonních linek | spojení dvou linek | sloučení dvou telefonních linek
+Poznámka: Bonding = spojení dvou telefonních linek pro dosažení vyšší rychlosti. (slide 20)
+---
+Otázka: Jakým standardem IEEE je standardizován Ethernet v první míli (EFM)?
+A) IEEE 802.3ah
+B) IEEE 802.1Q
+C) IEEE 802.11ac
+D) IEEE 802.3ac
+Odpověď: A
+Poznámka: EFM (Ethernet in the First Mile) = IEEE 802.3ah, podporuje tři řešení: EFMF (optika dvoubodově), EFMP (pasivní optická síť), EFMC (metalika). (slide 22)
+---
+Otázka: Jakou rychlost a dosah má dvoubodový optický spoj EFMF?
+A) 100 Mbit/s do 2 km
+B) 1 Gbit/s do 10 km
+C) 10 Mbit/s do 750 m
+D) 2 Mbit/s do 2700 m
+Odpověď: B
+Poznámka: EFMF (EFM Fiber) až 1 Gbit/s do 10 km. EFMC: 10Base-TS (EoV, 10 Mbit/s, 750 m) a 2Base-TL (SDSL, 2 Mbit/s, 2700 m). (slide 22)
+---
+Otázka: Jakou impedanci má koaxiální kabel používaný u CATV připojení?
+A) 50 Ω
+B) 75 Ω
+C) 100 Ω
+D) 120 Ω
+Odpověď: B
+Poznámka: CATV (Community Access Television): koaxiální kabel 75 Ω, šroubovací F-konektor, přenosová metoda CableDSL. (slide 24)
+---
+Otázka: Jaké generaci mobilních sítí odpovídá EDGE?
+A) 2. generace
+B) 2 ½. generace
+C) 2 ¾. generace
+D) 3. generace
+Odpověď: C
+Poznámka: EDGE (Enhanced Data Rates for Global Evolution) = 2¾ G, max. 59,2 kb/s na slot. Předchůdce GPRS = 2½ G. (slide 27)
+---
+Otázka: Jakou modulaci používají kódovací schémata MCS5 až MCS9 u EDGE?
+A) GMSK
+B) 8-PSK
+C) QAM-64
+D) OFDM
+Odpověď: B
+Poznámka: MCS1–MCS4 používají GMSK, MCS5–MCS9 používají 8-PSK. (slide 27)
+---
+Otázka: Jaký je maximální dosah základnové stanice GSM v pásmu 900 MHz?
+A) 8 km
+B) 15 km
+C) 35 km
+D) 70 km
+Odpověď: C
+Poznámka: Dosah až 35 km/900 MHz, 8 km/1800 MHz. V Evropě pásma 900 a 1800 MHz, v Americe 850 a 1900 MHz. (slide 30)
+---
+Otázka: Jaká pásma GSM se používají na amerických kontinentech?
+Odpověď: 850 a 1900 MHz | 850 a 1900 | 850/1900 MHz
+Poznámka: Evropa 900 a 1800 MHz, Amerika 850 a 1900 MHz. (slide 30)
+---
+Otázka: Jakou přístupovou metodu používá LTE pro downlink?
+A) OFDMA
+B) SC-FDMA
+C) CDMA
+D) TDMA
+Odpověď: A
+Poznámka: LTE: DL OFDMA (Orthogonal Frequency Division Multiple Access), UL SC-FDMA (Single Carrier FDMA). (slide 31)
+---
+Otázka: Jaká je teoretická přenosová rychlost LTE (bez Advanced) v downlinku s MIMO 4x4?
+A) 100 Mb/s
+B) 300 Mb/s
+C) 1 Gb/s
+D) 3 Gb/s
+Odpověď: B
+Poznámka: LTE: až 300 Mb/s DL (MIMO 4x4) a 170 Mb/s UL, latence do 30 ms. LTE-Advanced: 3 Gb/s DL, 1 Gb/s UL, latence 10 ms. (slide 31–32)
+---
+Otázka: Jak se v LTE řeší hlasové hovory a SMS?
+A) Přes klasický GSM okruh
+B) Přes VoLTE (Voice over LTE)
+C) LTE hovory nepodporuje vůbec
+D) Přes satelitní spojení
+Odpověď: B
+Poznámka: LTE přenáší jen data, hovory a SMS jdou přes VoLTE. (slide 31)
+---
+Otázka: Jaký je maximální dosah LTE v pásmu 900 MHz?
+A) 1,4 km
+B) 3,2 km
+C) 8 km
+D) 35 km
+Odpověď: B
+Poznámka: Max. dosah 3,2 km v pásmu 900 MHz a jen 1,4 km v pásmu 2600 MHz. V ČR se dále používají pásma 800, 1800, 2100 MHz. (slide 31)
+---
+Otázka: Jakou teoretickou rychlost a latenci má LTE-Advanced Pro (4½ G)?
+A) 300 Mb/s DL, latence 30 ms
+B) 3 Gb/s DL, latence 10 ms
+C) > 3 Gb/s DL s 32 agregacemi nosných, latence 2 ms
+D) 20 Gb/s DL, latence 1 ms
+Odpověď: C
+Poznámka: LTE-Advanced Pro: > 3 Gb/s DL s použitím 32 agregací nosných, latence 2 ms. (slide 32)
+---
+Otázka: Jaká je teoretická přenosová rychlost a latence 5G?
+A) 3 Gb/s a 10 ms
+B) 10 Gb/s a 5 ms
+C) 20 Gb/s a 1 ms
+D) 100 Gb/s a 0,1 ms
+Odpověď: C
+Poznámka: 5G: až 20 Gb/s DL, latence 1 ms, HW a SW nadstavba na LTE, standardizace dokončena 2018 (3GPP). (slide 33)
+---
+Otázka: Která asociace stojí za technickou standardizací 5G?
+Odpověď: 3GPP | 3rd Generation Partnership Project
+Poznámka: 3GPP = 3rd Generation Partnership Project, standardizace dokončena 2018. (slide 33)
+---
+Otázka: V jakých pásmech proběhla v ČR v roce 2020 aukce frekvencí pro 5G?
+A) 700 MHz, 3,4 a 3,6 GHz
+B) 800 MHz a 2600 MHz
+C) 900 a 1800 MHz
+D) 26 GHz a 60 GHz
+Odpověď: A
+Poznámka: Aukce frekvencí v ČR v pásmech 700 MHz, 3,4 a 3,6 GHz v roce 2020. (slide 33)
+---
+Otázka: Jaká dostupnost sítě je jednou z 8 podmínek 5G sítě?
+A) 99 %
+B) 99,9 %
+C) 99,999 %
+D) 100 %
+Odpověď: C
+Poznámka: 8 podmínek 5G: 1–10 Gb/s v reálném provozu, odezva 1 ms, 1000× více kapacity na BTS, 10–100× více zařízení, dostupnost 99,999 %, 100% pokrytí, 90% snížení energie vysílačů, až 10 let výdrže baterií u IoT. (slide 34)
+---
+Otázka: Jaké parametry má služba Starlink v ČR (spuštěna 2022)?
+A) 10/4 Mb/s, latence 600 ms
+B) 50–200 Mb/s DL, 10–20 Mb/s UL, latence 20–40 ms
+C) 492/492 kbit/s, latence 1 s
+D) 1 Gb/s symetricky, latence 5 ms
+Odpověď: B
+Poznámka: Starlink (SpaceX): 50–200 Mb/s DL, 10–20 Mb/s UL, latence 20–40 ms, rychlost závisí na počtu uživatelů. (slide 37)
+---
+Otázka: Která z uvedených možností je výhodou satelitního připojení?
+A) Nízká cena zařízení a služeb
+B) Nízká latence vhodná pro online hry
+C) Jediné skutečné 100% pokrytí a funkčnost i při krizových situacích
+D) Nevyžaduje přímý výhled na satelit
+Odpověď: C
+Poznámka: Výhody: 100% pokrytí, rychlost instalace, jedna veřejná/privátní IP i telefonní síť, plošná distribuce (IP multicast), globální mobilní služby, funkční i při krizových situacích. (slide 38)
+---
+Otázka: Která nevýhoda satelitního připojení již NEPLATÍ pro službu Starlink?
+A) Vysoká cena zařízení a služeb
+B) Vyžaduje přímý výhled na satelit
+C) Nevhodné pro aplikace citlivé na zpoždění
+D) Dostupnost služby minimálně 99,5 % ročně
+Odpověď: C
+Poznámka: Pro Starlink neplatí: nevhodnost pro aplikace citlivé na zpoždění, omezené přenosové kapacity, problém s vysokorychlostním mobilním připojením. (slide 39)
+---
+Otázka: Jaká je maximální přenosová rychlost a vzdálenost u přenosu dat po rozvodech 230 V (powerline)?
+A) 100 Mb/s, 50 m
+B) 1,2 Gb/s, 200 m (prakticky až 300 m)
+C) 10 Gb/s, 1 km
+D) 54 Mb/s, 100 m
+Odpověď: B
+Poznámka: Powerline: až 1,2 Gb/s, max. 200 m (prakticky 300 m), CSMA/CA, 84 nosných v pásmu 4,3–20,9 MHz, šifrování 128bit AES (dříve 56bit DES). (slide 40)
+---
+Otázka: Jakou přístupovou metodu používá přenos dat po rozvodech 230 V?
+A) CSMA/CD
+B) CSMA/CA
+C) Token Ring
+D) TDMA
+Odpověď: B
+Poznámka: Powerline používá CSMA/CA, 84 nosných v pásmu 4,3–20,9 MHz, pracuje na 1. a 2. vrstvě OSI. (slide 40)
+---
+Otázka: Jakým šifrováním jsou dnes chráněna data u powerline (230 V) adaptérů?
+A) 56bit DES
+B) 128bit AES
+C) WPA2
+D) RSA 2048
+Odpověď: B
+Poznámka: Dříve 56bit DES, nyní 128bit AES. (slide 40)
+---
+Otázka: Proč signál powerline (230 V) neprojde mezi dvěma fázemi nebo přes některé elektroměry?
+A) Kvůli různému napětí na fázích
+B) Signál neprojde přes trafo – je nutno použít signálový bočník
+C) Kvůli šifrování AES
+D) Kvůli jinému kmitočtu sítě 50 Hz
+Odpověď: B
+Poznámka: Signál neprojde přes trafo – mezi dvěma fázemi a některými typy elektroměrů. Nutno použít signálový bočník. (slide 40)
+---
+Otázka: Na kterých vrstvách modelu OSI pracuje technologie přenosu po rozvodech 230 V?
+Odpověď: 1. a 2. | 1 a 2 | fyzická a linková | první a druhá
+Poznámka: Powerline pracuje na 1. (fyzické) a 2. (linkové) vrstvě modelu OSI. (slide 40)
+---
+Otázka: Jaké maximální rychlosti nabízí UPC (Vodafone) přes CATV?
+A) 100 Mb/s DL, 10 Mb/s UL
+B) 1000 Mb/s DL, 50 Mb/s UL (v některých lokalitách až 2000 Mb/s DL)
+C) 500 Mb/s DL, 100 Mb/s UL
+D) 10 Gb/s symetricky
+Odpověď: B
+Poznámka: UPC (Vodafone) – do 1000 Mb/s DL, 50 Mb/s UL, v některých lokalitách až 2000 Mb/s DL. (slide 24)

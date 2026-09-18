@@ -1,0 +1,367 @@
+Otázka: Co dnes označuje pojem EGPs (Exterior Gateway Protocols)?
+A) Pouze původní protokol EGP
+B) Generické označení pro všechny protokoly zajišťující komunikaci mezi autonomními systémy
+C) Protokoly uvnitř AS
+D) Protokoly pro DNS
+Odpověď: B
+Poznámka: Původní EGP byl šitý na centralizovaný Internet (jen stromová struktura). Dnes se používá BGP. (slide 207–208)
+---
+Otázka: Na jakém principu pracuje BGP?
+A) Vector-distance
+B) Link-state
+C) Path-vector
+D) Statické směrování
+Odpověď: C
+Poznámka: BGP (Border Gateway Protocol) – path vector, připouští obecné propojení AS, podporuje CIDR, verze BGP-4 pro IPv4 a BGP-MP pro IPv6. (slide 208)
+---
+Otázka: Jaké verze BGP se používají pro IPv4 a IPv6?
+A) BGP-2 a BGP-3
+B) BGP-4 pro IPv4 a BGP-MP pro IPv6
+C) BGPv1 a BGPng
+D) BGP a BGPv6
+Odpověď: B
+Poznámka: Dnes BGP-4 (IPv4) a BGP-MP (IPv6). (slide 208)
+---
+Otázka: Co jsou IGPs (Interior Gateway Protocols)?
+A) Protokoly pro směrování mezi AS
+B) Protokoly pro aktualizaci směrovacích informací uvnitř autonomního systému
+C) Protokoly pro DHCP
+D) Protokoly pro NAT
+Odpověď: B
+Poznámka: Příklady: RIP (vector distance), OSPF a IS-IS (link state). (slide 209–210)
+---
+Otázka: Která firma vyvinula protokol RIP?
+A) Cisco
+B) Xerox (středisko PARC)
+C) IBM
+D) Microsoft
+Odpověď: B
+Poznámka: RIP vyvinut firmou Xerox v PARC, používal se již v ARPANETu, vhodný pro malé až střední sítě. (slide 210)
+---
+Otázka: Jaký algoritmus používá RIPv1?
+A) Dijkstrův algoritmus
+B) Bellmanův-Fordův algoritmus
+C) Algoritmus SPF
+D) Kruskalův algoritmus
+Odpověď: B
+Poznámka: RIP je typu vector-distance, Bellman-Ford. (slide 211)
+---
+Otázka: Jaká je metrika RIP a jaká je její maximální hodnota?
+A) Šířka pásma, max. 100
+B) Počet přeskoků (hop count), max. 15; 16 = nekonečno (nedostupná síť)
+C) Zpoždění v ms, max. 255
+D) Cena linky, max. 65535
+Odpověď: B
+Poznámka: Metrika je pevná – počet přeskoků, max. 15. 16 přeskoků = nedostupná síť. (slide 211)
+---
+Otázka: Kolik přeskoků je v RIP považováno za nekonečno?
+Odpověď: 16
+Poznámka: Max. 15 přeskoků, 16 = nekonečno – nedostupná síť. (slide 211)
+---
+Otázka: Jak často RIPv1 vysílá aktualizace a po jaké době bez update jsou cesty přes daný směrovač označeny jako nekonečné?
+A) Každých 10 s, po 60 s
+B) Každých 30 s, po 180 s
+C) Každých 60 s, po 300 s
+D) Každých 5 s, po 30 s
+Odpověď: B
+Poznámka: Update každých 30 s; když do 180 s nepřijde update, cesty jsou označeny metrikou 16; po dalších 120 s jsou odstraněny (garbage collector). (slide 211–212)
+---
+Otázka: Po jaké době jsou v RIPv1 nedostupné cesty (metrika 16) odstraněny z tabulky?
+Odpověď: 120 sekund | 120 s | 120 | po 120 sekundách
+Poznámka: Po 180 s bez update označení metrikou 16, po dalších 120 s odstranění. (slide 212)
+---
+Otázka: Jak RIPv1 rozesílá aktualizace?
+A) Multicastem na 224.0.0.9
+B) Broadcastem jen k přímým sousedům – zatěžuje síť
+C) Unicastem všem směrovačům v AS
+D) Přes TCP spojení
+Odpověď: B
+Poznámka: RIPv1 posílá updaty broadcastem přímým sousedům. RIPv2 používá multicast 224.0.0.9. (slide 212, 217)
+---
+Otázka: Které tvrzení o RIPv1 je pravdivé?
+A) Zná celou topologii sítě
+B) Nevidí dál než ke svým sousedům – dozvídá se jen o dostupnosti cílových sítí a metrice
+C) Uvažuje alternativní cesty se stejnou metrikou
+D) Používá Dijkstrův algoritmus
+Odpověď: B
+Poznámka: RIP nemá informace o topologii; alternativní cesty se stejnou metrikou ignoruje – nahradí cestu pouze cestou s nižší metrikou (proti oscilacím). (slide 213)
+---
+Otázka: Na jakém transportním protokolu a portu běží RIPv1?
+A) TCP, port 179
+B) UDP, port 520
+C) IP protokol číslo 89
+D) UDP, port 53
+Odpověď: B
+Poznámka: RIP je implementován jako aplikace (démon routed), běží nad UDP na portu 520, paket max. 512 B, max. 25 informací o směrování. (slide 214)
+---
+Otázka: Jak se jmenuje démon implementující RIP v unixových systémech?
+Odpověď: routed
+Poznámka: Démon routed – stačí spustit, naplní směrovací tabulky, nemusí se konfigurovat. (slide 214)
+---
+Otázka: Jaká je maximální velikost RIP paketu a kolik informací o směrování obsahuje?
+A) 1500 B, 100 informací
+B) 512 B, max. 25 informací
+C) 64 B, 1 informace
+D) 4096 B, 255 informací
+Odpověď: B
+Poznámka: Max. 512 bytů, max. 25 informací o směrování. (slide 214)
+---
+Otázka: Které nové vlastnosti přinesl RIPv2 (1993)?
+A) Dijkstrův algoritmus a areas
+B) Podpora masek a CIDR, Next Hop Specification, autentizace, multicast na 224.0.0.9
+C) Path vector a atributy
+D) Podpora pouze IPv6
+Odpověď: B
+Poznámka: RIPv1 neumí různě velké podsítě v jedné třídě. RIPv2 vkládá nová data do nevyužitých částí zpráv RIPv1 – může koexistovat. (slide 216–217)
+---
+Otázka: Na jakou multicastovou adresu posílá RIPv2 své zprávy?
+Odpověď: 224.0.0.9
+Poznámka: 224.0.0.9 je vyhrazena pro RIPv2 (RIPv2 Response). (slide 217)
+---
+Otázka: Jak se jmenuje verze RIP pro IPv6?
+A) RIPv3
+B) RIPng (RIP next generation)
+C) RIP-MP
+D) RIPsec
+Odpověď: B
+Poznámka: RIPng (RIPv6) z roku 1997, má jiný formát zpráv. (slide 217)
+---
+Otázka: Jaký algoritmus používá OSPF?
+A) Bellmanův-Fordův
+B) Dijkstrův algoritmus (SPF – Shortest Path First)
+C) Path-vector
+D) Floydův-Warshallův
+Odpověď: B
+Poznámka: OSPF = Open Shortest Path First, otevřená verze SPF, specifikace od IETF, typ link-state. (slide 218)
+---
+Otázka: Odkud pochází specifikace OSPF?
+Odpověď: IETF | Internet Engineering Task Force
+Poznámka: OSPF specifikace jsou veřejně přístupné, pochází od IETF. (slide 218)
+---
+Otázka: Co obsahuje paket LSU (Link State Update) v OSPF?
+A) Celou směrovací tabulku
+B) LSA (Link State Advertisement) – údaje o dostupnosti sousedů a ohodnocení linek (typ, cena vypočtená z rychlosti)
+C) Seznam autonomních systémů
+D) Hello zprávu
+Odpověď: B
+Poznámka: LSU s LSA jsou rozesílány všem uzlům, každý má úplnou topologii a počítá „za sebe“ – chyba ovlivní jen jeho. (slide 218–219)
+---
+Otázka: Které tvrzení o OSPF je pravdivé?
+A) Nepodporuje alternativní cesty
+B) Podporuje alternativní cesty, různé cesty pro různé druhy provozu a load balancing
+C) Používá metriku počet přeskoků max. 15
+D) Rozesílá celé směrovací tabulky
+Odpověď: B
+Poznámka: OSPF podporuje alternativní cesty a load balancing. (slide 219)
+---
+Otázka: Jak se nazývá páteřní oblast v OSPF?
+A) Area 1
+B) Area 0 (backbone)
+C) Core area
+D) Level 2
+Odpověď: B
+Poznámka: AS se rozdělí na disjunktní oblasti (areas), jedna je páteřní – Area 0. Topologie oblasti se nešíří mimo ni. (slide 220)
+---
+Otázka: Jaké typy směrovačů rozlišuje OSPF podle oblastí?
+A) Level 1, Level 2, Level 1-2
+B) Interní, páteřní (backbone), na rozhraní (area border), hraniční (boundary)
+C) Core a non-core
+D) Master a slave
+Odpověď: B
+Poznámka: Interní – v rámci oblasti; páteřní – v Area 0; area border – v oblasti i páteři; boundary – v páteři, vyměňují informace s jinými AS pomocí BGP. (slide 221)
+---
+Otázka: Který OSPF směrovač vyměňuje směrovací informace s jinými AS pomocí BGP?
+A) Interní
+B) Area Border
+C) Hraniční (Boundary)
+D) Backbone
+Odpověď: C
+Poznámka: Hraniční (Boundary) směrovač je v páteřní oblasti a komunikuje s jinými AS pomocí BGP. (slide 221)
+---
+Otázka: Jak často a na jakou adresu posílá OSPF směrovač Hello pakety?
+A) Každých 30 s na 224.0.0.9
+B) Každých 10 s na multicastovou adresu 224.0.0.5
+C) Každých 60 s broadcastem
+D) Každých 10 s na 224.0.0.6
+Odpověď: B
+Poznámka: Hello pakety každých 10 s na 224.0.0.5 udržují databázi přímých sousedů. (slide 223)
+---
+Otázka: Jaké tři databáze/tabulky si udržuje každý OSPF směrovač?
+A) ARP cache, DNS cache, NAT tabulku
+B) Databázi přímých sousedů, topologickou databázi a směrovací tabulku
+C) Tabulku AS, path vector a atributy
+D) Master, slave a hint zónu
+Odpověď: B
+Poznámka: Databáze sousedů (každý jinou, Hello), topologická databáze (všichni v oblasti stejnou, výpočet nejkratších cest), směrovací tabulka. (slide 223)
+---
+Otázka: Jak jsou přenášeny OSPF pakety (LSP)?
+A) Přes TCP port 179
+B) Přes UDP port 520
+C) Přímo v IP paketech vlastním protokolem na síťové vrstvě (IP číslo 89)
+D) Přes ICMP
+Odpověď: C
+Poznámka: OSPF nepoužívá TCP, má vlastní protokol s IP číslem 89. (slide 224)
+---
+Otázka: Jaké IP číslo protokolu má OSPF?
+Odpověď: 89
+Poznámka: LSP se vkládají přímo do IP paketů, IP číslo protokolu 89. (slide 224)
+---
+Otázka: Kolik druhů LSP paketů má OSPF a jaké?
+A) 3: Hello, Update, Ack
+B) 5: Hello, DBD (Database Description), LSR (Link State Request), LSU (Link State Update), LSAck (Link State Acknowledgement)
+C) 2: Request a Response
+D) 4: Open, Update, Keepalive, Notification
+Odpověď: B
+Poznámka: 5 druhů LSP: Hello, DBD, LSR, LSU (obsahuje LSA), LSAck. (slide 224)
+---
+Otázka: Jak často OSPF směrovač opakuje své sousedství pomocí LSA, pokud ke změnám nedochází?
+A) Každých 10 sekund
+B) Každých 30 sekund
+C) Každých 30 minut
+D) Každou hodinu
+Odpověď: C
+Poznámka: Při změně topologie se LSA šíří ihned; bez změn každých 30 minut. (slide 227)
+---
+Otázka: K čemu slouží DR a BDR v OSPF?
+A) K šifrování LSA
+B) K eliminaci duplicitních paketů při záplavovém šíření LSA – směrovač pošle LSA na DR/BDR (224.0.0.6), DR pošle všem (224.0.0.5)
+C) K překladu adres
+D) K propojení s jiným AS
+Odpověď: B
+Poznámka: DR = Designated Router, BDR = Backup Designated Router. LSA se šíří jako inteligentní broadcast (záplava). (slide 229)
+---
+Otázka: Na jakou multicastovou adresu posílá OSPF směrovač LSA určené pro DR a BDR?
+Odpověď: 224.0.0.6
+Poznámka: Na DR a BDR: 224.0.0.6; DR pak všem směrovačům: 224.0.0.5. (slide 229)
+---
+Otázka: Která verze OSPF podporuje IPv6?
+A) OSPFv2
+B) OSPFv3
+C) OSPFng
+D) OSPF-MP
+Odpověď: B
+Poznámka: OSPFv2 (1991) jen IPv4, OSPFv3 (1997) pro IPv6. (slide 230)
+---
+Otázka: Čím se IS-IS liší od OSPF z hlediska přenosu?
+A) IS-IS používá TCP
+B) IS-IS využívá linkovou vrstvu modelu OSI (ne IP) a je neutrální k typu síťových adres – snadno nasazen pro IPv6 bez nové verze
+C) IS-IS používá vector-distance
+D) IS-IS nepoužívá Dijkstrův algoritmus
+Odpověď: B
+Poznámka: OSPF byl vytvořen pro IP a využívá ho; IS-IS jede nad linkovou vrstvou, proto pro IPv6 nepotřeboval novou verzi (na rozdíl od OSPFv3). (slide 231)
+---
+Otázka: Jaké úrovně směrovačů rozlišuje IS-IS?
+A) Interní, backbone, area border, boundary
+B) Level 1 (v rámci oblasti), Level 2 (mezi oblastmi), Level 1-2 (obojí)
+C) Core a non-core
+D) Master a slave
+Odpověď: B
+Poznámka: L1 si vyměňují informace jen mezi sebou, L2 mezi oblastmi (jen s L2), L1-2 propojují L1 s L2. (slide 232–233)
+---
+Otázka: Proč je IS-IS oblíbený u poskytovatelů Internetu?
+A) Protože je jednodušší na konfiguraci
+B) Je méně „upovídaný“, lépe se škáluje a podporuje více směrovačů v oblasti než OSPF
+C) Protože je proprietární
+D) Protože nepotřebuje oblasti
+Odpověď: B
+Poznámka: IS-IS podporuje větší sítě při stejných prostředcích. (slide 233)
+---
+Otázka: Čím se liší struktura oblastí IS-IS od OSPF?
+A) IS-IS nemá oblasti
+B) IS-IS nevyžaduje Area 0 jako páteř – páteř tvoří směrovače Level 2, zatímco OSPF má všechny oblasti připojené na Area 0
+C) IS-IS vyžaduje více páteřních oblastí
+D) Nijak, jsou stejné
+Odpověď: B
+Poznámka: OSPF = hvězdicová struktura kolem Area 0; IS-IS = páteř z L2 směrovačů a větve L1-2 a L1. (slide 234)
+---
+Otázka: S jakým grafem pracuje BGP při hledání cest?
+A) S grafem propojení jednotlivých směrovačů a sítí
+B) S grafem propojení autonomních systémů
+C) S grafem DNS domén
+D) S grafem VLAN
+Odpověď: B
+Poznámka: Cesta (AS PATH) = posloupnost čísel AS, přes které se lze k cílové síti dostat. (slide 238)
+---
+Otázka: Proč BGP nemá jednoznačnou metriku jako IGP?
+A) Protože je starší
+B) Protože směruje přes cizí AS s různými zájmy a obchodními podmínkami – uplatňuje se směrovací politika (routing policy)
+C) Protože nepodporuje CIDR
+D) Protože používá jen statické cesty
+Odpověď: B
+Poznámka: Směrovací politika určuje např. kterým AS povolit tranzit, kterou linkou provoz odchází/vstupuje. (slide 239–240)
+---
+Otázka: Jak se v BGP konfigurují sousední směrovače?
+A) Vyhledávají se automaticky jako u IGP
+B) Manuálně – včetně transformací nad cestami předávanými mezi sousedy
+C) Přes DHCP
+D) Přes DNS
+Odpověď: B
+Poznámka: U IGP se sousedé hledají automaticky, u BGP se konfigurují manuálně (peer směrovače). (slide 241)
+---
+Otázka: Přes jaký protokol a port si BGP směrovače vyměňují směrovací informace (zprávy UPDATE)?
+A) UDP, port 520
+B) TCP, port 179
+C) IP protokol 89
+D) UDP, port 53
+Odpověď: B
+Poznámka: Spolehlivá výměna přes TCP port 179. Po navázání spojení kompletní výměna, poté jen inkrementální. (slide 243)
+---
+Otázka: Na jakém TCP portu běží BGP?
+Odpověď: 179
+Poznámka: BGP používá TCP port 179. (slide 243)
+---
+Otázka: Jak často BGP směrovač testuje dostupnost sousedů a čím?
+A) Každých 10 s pomocí Hello
+B) Obvykle 1× za minutu pomocí keepalive zpráv
+C) Každých 30 s broadcastem
+D) Každých 30 minut pomocí LSA
+Odpověď: B
+Poznámka: Při nedostupnosti souseda se odstraní všechny cesty přes něj a informují se ostatní sousedé. (slide 244)
+---
+Otázka: Jaký je rozdíl mezi EBGP a IBGP?
+A) EBGP je pro IPv6, IBGP pro IPv4
+B) EBGP = vazba mezi BGP směrovači v různých AS, IBGP = vazba mezi BGP směrovači v tomtéž AS
+C) EBGP je starší verze IBGP
+D) Není žádný rozdíl
+Odpověď: B
+Poznámka: Hraniční směrovače téhož AS jsou dostupné přes vnitřní infrastrukturu (IGP), proto IBGP. (slide 245)
+---
+Otázka: Kolik typů atributů definuje BGP?
+A) 2
+B) 5
+C) 13
+D) 255
+Odpověď: C
+Poznámka: 13 typů atributů; některé povinné, některé nepovinné, některým nemusí rozumět každá implementace (dále se nepředávají). (slide 247)
+---
+Otázka: Co obsahuje povinný atribut AS_PATH (č. 2)?
+A) Adresu dalšího směrovače
+B) Řetězec čísel AS, přes které vede cesta – každý AS přidá své číslo na začátek
+C) Metriku cesty
+D) Číslo portu
+Odpověď: B
+Poznámka: Základ path-vectoru. Pokud se cesta dostane do AS, jehož číslo už v AS_PATH je, zahodí se (odstranění smyček). Preferuje se kratší AS_PATH. (slide 248–249)
+---
+Otázka: Jak BGP odstraňuje smyčky?
+A) Pomocí TTL
+B) AS zahazuje cesty, které v AS_PATH již obsahují jeho vlastní číslo
+C) Pomocí Dijkstrova algoritmu
+D) Pomocí split horizon
+Odpověď: B
+Poznámka: Číslo AS se v path-vectoru může objevit nejvýše jednou. (slide 242, 248)
+---
+Otázka: Jak BGP vybírá mezi cestami lišícími se pouze v AS_PATH?
+Odpověď: kratší AS_PATH | cestu s kratším AS_PATH | menší počet AS | nejmenší počet AS
+Poznámka: Volí se cesta s kratším AS_PATH – procházející menším počtem autonomních systémů. (slide 242, 249)
+---
+Otázka: Co obsahuje povinný atribut NEXT_HOP (č. 3) v BGP?
+A) Adresu hraničního směrovače, který informaci o cestě zaslal (směrovač z cizího AS)
+B) Adresu cílové sítě
+C) Číslo AS
+D) MAC adresu souseda
+Odpověď: A
+Poznámka: NEXT_HOP nemusí být přímým sousedem; IBGP musí znát cestu k němu – často se propagují i adresy spojovacích linek mezi AS. (slide 251–253)
+---
+Otázka: Které číslo atributu má NEXT_HOP v BGP?
+Odpověď: 3
+Poznámka: Atribut č. 2 = AS_PATH, atribut č. 3 = NEXT_HOP, oba povinné. (slide 248, 251)

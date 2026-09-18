@@ -1,0 +1,111 @@
+Otázka: Jakého protokolu je DHCP nástupcem a s kterým je zpětně kompatibilní?
+A) ARP
+B) BootP (Bootstrap Protocol)
+C) RARP
+D) ICMP
+Odpověď: B
+Poznámka: DHCP (Dynamic Host Configuration Protocol) vznikl 1993 jako nástupce BootP, je s ním zpětně kompatibilní, princip klient-server, RFC 1531. (slide 77)
+---
+Otázka: Jak přiděluje síťové parametry BootP?
+A) Dynamicky z rozsahu adres
+B) Pouze staticky – správce vytváří tabulku dvojic MAC adresa/IP adresa
+C) Náhodně
+D) Podle jména počítače
+Odpověď: B
+Poznámka: BootP přiděluje jen staticky. DHCP statické přidělování převzal a navíc umí dynamicky z definovaného rozsahu na stanovenou dobu. (slide 77)
+---
+Otázka: Kdy se typicky obnovuje výpůjčka (lease) IP adresy u DHCP?
+A) Až po vypršení celé doby výpůjčky
+B) Typicky po polovině pronajaté doby (pokud je zařízení aktivní)
+C) Každých 30 sekund
+D) Při každém restartu DHCP serveru
+Odpověď: B
+Poznámka: Během stanovené doby se výpůjčka obnovuje – typicky po půli pronajaté doby. (slide 77)
+---
+Otázka: Ve kterém RFC je popsán DHCP?
+Odpověď: RFC 1531 | 1531
+Poznámka: RFC = Request for Comments – technické a organizační poznámky okolo Internetu. (slide 77)
+---
+Otázka: Které parametry je třeba mimo rozsahy IP adres nadefinovat na DHCP serveru?
+A) Pouze masku sítě
+B) Masku sítě, IP adresu brány, IP adresy DNS serverů, doménu, dobu výpůjčky, případně WINS/NTP a dvojice MAC/IP pro statické přidělení
+C) Pouze IP adresy DNS serverů a bránu
+D) MAC adresy všech přepínačů v síti
+Odpověď: B
+Poznámka: Maska, brána, DNS, WINS/NTP (pokud jsou), doména (např. fai.utb.cz), doba výpůjčky, dvojice MAC/IP pro statické přidělování. (slide 78)
+---
+Otázka: Proč se u důležitých serverů doporučuje nastavit síťové parametry ručně a nevyužívat DHCP?
+A) DHCP nepodporuje servery
+B) Pro případ výpadku DHCP serveru – hrozí nepřipojení důležitých zařízení do sítě
+C) Ruční nastavení je rychlejší
+D) DHCP nepřiděluje adresy DNS serverů
+Odpověď: B
+Poznámka: Při výpadku DHCP by se důležité servery nemusely připojit do sítě. (slide 79)
+---
+Otázka: Kdy je vhodné u koncového zařízení použít statické přidělení dvojice MAC/IP na DHCP serveru?
+A) Když má zařízení záznam A/AAAA/PTR ve statickém DNS a má být dostupné pomocí doménového jména
+B) Když je zařízení mobilní
+C) Nikdy, DHCP statické přidělení nepodporuje
+D) Pouze u IPv6
+Odpověď: A
+Poznámka: Zařízení se záznamem v DNS musí mít stále stejnou IP adresu. (slide 78)
+---
+Otázka: Jak probíhá komunikace DHCP klienta a serveru na úrovni MAC adres?
+A) Pouze unicast
+B) Kombinace broadcastu (klient nezná server) a unicastu
+C) Pouze multicast
+D) Přes anycast
+Odpověď: B
+Poznámka: Komunikace mezi DHCP klientem a serverem probíhá broadcastem a unicastem na úrovni MAC adres. (slide 80)
+---
+Otázka: Co je nutné nastavit na směrovači, pokud DHCP server obsluhuje více sítí a je umístěn na samostatném serveru za směrovačem?
+A) Povolit na rozhraní směrovače přenos DHCP broadcastů – broadcast se převede na unicast s adresou DHCP serveru
+B) Vypnout NAT
+C) Nastavit statické cesty ke všem klientům
+D) Zapnout na směrovači vlastní DHCP server
+Odpověď: A
+Poznámka: Na rozhraní směrovače (např. Fa0/0) je třeba povolit přenos DHCP broadcastů (DHCP relay). Broadcast DHCP je převeden na unicast. (slide 82)
+---
+Otázka: Jakým protokolem získává host v IPv6 prefix globální unicastové adresy od routeru bez DHCP serveru?
+A) ARP
+B) ICMPv6
+C) DHCPv4
+D) BootP
+Odpověď: B
+Poznámka: Bez DHCP serveru host obdrží od routeru (ICMPv6) prefix /64 a link-local adresu brány, část pro hosta si vygeneruje algoritmem EUI-64 nebo náhodně. (slide 83)
+---
+Otázka: Jakou délku má prefix globální unicastové adresy, který host obdrží od routeru v IPv6?
+Odpověď: /64 | 64
+Poznámka: Host obdrží prefix a jeho délku (/64), část pro hosta si vygeneruje algoritmem EUI-64 nebo generátorem náhodných čísel. (slide 83)
+---
+Otázka: Jakým algoritmem si host v IPv6 může vygenerovat část adresy pro hosta?
+A) EUI-64 nebo generátorem náhodných čísel
+B) MD5
+C) CRC-32
+D) Dijkstrovým algoritmem
+Odpověď: A
+Poznámka: EUI-64 (z MAC adresy) nebo náhodný generátor. (slide 83)
+---
+Otázka: Co dělá bezstavový DHCP server v IPv6?
+A) Přiděluje globální unicastové adresy a eviduje výpůjčky
+B) Nepřiděluje ani neeviduje adresy, poskytuje jen ostatní informace (DNS servery, doména…)
+C) Přiděluje pouze link-local adresy
+D) Nahrazuje router při směrování
+Odpověď: B
+Poznámka: Bezstavový DHCP: adresu host získá od routeru (prefix) + EUI-64/náhodně, zbylé informace (DNS, doména) z bezstavového DHCP serveru po odkazu z routeru. (slide 84)
+---
+Otázka: Co dělá stavový DHCP server v IPv6?
+A) Přiděluje globální unicastové adresy hostům a eviduje výpůjčky – je analogií DHCP serveru IPv4
+B) Poskytuje pouze adresy DNS serverů
+C) Nahrazuje ICMPv6
+D) Přiděluje pouze link-local adresy brány
+Odpověď: A
+Poznámka: Stavový DHCPv6 přidělí veškeré parametry kromě link-local adresy brány, kterou host dostane od routeru. (slide 85)
+---
+Otázka: Kterou informaci získá IPv6 host vždy od routeru, i při použití stavového DHCP serveru?
+A) Adresy DNS serverů
+B) Link-local adresu brány (routeru)
+C) Název domény
+D) Adresu NTP serveru
+Odpověď: B
+Poznámka: Link-local adresu brány obdrží host vždy od routeru; vše ostatní může dodat stavový DHCP server. (slide 85)

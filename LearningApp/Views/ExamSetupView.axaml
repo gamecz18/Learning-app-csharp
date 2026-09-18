@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.ExamSetupView"
+             x:DataType="vm:ExamSetupViewModel">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="680" Margin="28,22" Spacing="16">
+
+            <Border Classes="hero hero-exam">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="⏱" FontSize="32" VerticalAlignment="Center"/>
+                        <TextBlock Classes="h1 onaccent" Text="Zkouška nanečisto" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Classes="onaccent-muted" Text="{Binding InfoText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card stripe-amber">
+                <StackPanel Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Classes="body" Text="Počet otázek" VerticalAlignment="Center"/>
+                        <NumericUpDown Grid.Column="1" Value="{Binding QuestionCount}" Minimum="1" Maximum="{Binding MaxCount}" Increment="5" Width="150" FormatString="0"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Classes="body" Text="Časový limit v minutách (0 = bez limitu)" VerticalAlignment="Center"/>
+                        <NumericUpDown Grid.Column="1" Value="{Binding Minutes}" Minimum="0" Maximum="300" Increment="5" Width="150" FormatString="0"/>
+                    </Grid>
+                    <CheckBox Content="Pouze ABCD otázky" IsChecked="{Binding OnlyAbcd}"/>
+                </StackPanel>
+            </Border>
+
+            <Button Classes="big c-amber" Content="▶  Spustit zkoušku" Command="{Binding StartCommand}"/>
+            <Button Classes="big s-red" Content="◀  Zpět do menu" Command="{Binding BackCommand}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

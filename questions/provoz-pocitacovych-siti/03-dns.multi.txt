@@ -1,0 +1,247 @@
+Otázka: K čemu slouží DNS (Domain Name System)?
+A) K dynamickému přidělování IP adres
+B) Ke vzájemným převodům mezi doménovými jmény a IP adresami
+C) K překladu privátních adres na veřejné
+D) K šifrování přenosu pošty
+Odpověď: B
+Poznámka: DNS slouží k přímým i obráceným (reverzním) převodům, je založen na principu klient-server. (slide 44)
+---
+Otázka: Která organizace spravuje kořenovou doménu [.]?
+A) CZ.NIC
+B) IANA (zastřešuje ICANN)
+C) IETF
+D) NIX.CZ
+Odpověď: B
+Poznámka: Kořenovou doménu spravuje IANA (Internet Assigned Numbers Authority), zastřešuje ji ICANN se sídlem v USA. (slide 47)
+---
+Otázka: Kdo spravuje doménu cz?
+Odpověď: CZ.NIC | CZNIC | CZ NIC
+Poznámka: CZ.NIC – zájmové sdružení právnických osob (poskytovatelů Internetu), provozuje registr doménových jmen pod doménou cz. (slide 47)
+---
+Otázka: Jaký je rozdíl mezi iterativním a rekurzivním vyřizováním DNS dotazu?
+A) Iterativní server odkáže klienta na jiný DNS server, rekurzivní server sám zjistí konečnou odpověď
+B) Iterativní se používá jen pro IPv6, rekurzivní pro IPv4
+C) Iterativní dotaz jde přes TCP, rekurzivní přes UDP
+D) Iterativní dotaz vrací pouze reverzní záznamy
+Odpověď: A
+Poznámka: Iterativní – pokud nezná odpověď, odkáže klienta jinam. Rekurzivní – server sám zjišťuje odpověď a klientovi sdělí až konečný výsledek. (slide 48)
+---
+Otázka: Který typ DNS serveru jako jediný udržuje správce ručně a musí být pro každou doménu právě jeden?
+A) Sekundární
+B) Primární
+C) Pomocný (caching)
+D) Kořenový
+Odpověď: B
+Poznámka: Primární server určuje obsah domény, obsahuje datové soubory, je autoritativní. Sekundární je záloha (také autoritativní), pomocný (caching) dává neautoritativní odpovědi. (slide 50)
+---
+Otázka: Je sekundární DNS server autoritativní pro danou doménu?
+A) Ano, ale jeho správce nemá právo obsah domény měnit
+B) Ne, poskytuje pouze neautoritativní odpovědi z cache
+C) Ano, a může obsah domény libovolně měnit
+D) Pouze pokud primární server není dostupný
+Odpověď: A
+Poznámka: Sekundární server je autoritativní, ale nemůže měnit obsah – jen kopíruje data z primárního. Při změně primární server vynuluje čítač refresh na sekundárním. (slide 51)
+---
+Otázka: Jaké odpovědi poskytuje pomocný (caching) DNS server?
+A) Autoritativní
+B) Neautoritativní (bez záruky)
+C) Pouze reverzní
+D) Pouze pro kořenovou doménu
+Odpověď: B
+Poznámka: Caching server si pamatuje odpovědi, které jím prošly, a poskytuje je bez záruky. (slide 52)
+---
+Otázka: Jakým příkazem lze pod Windows vypsat obsah DNS cache resolveru?
+Odpověď: ipconfig /displaydns | ipconfig displaydns
+Poznámka: ipconfig /displaydns vypíše obsah cache resolveru na stanici. (slide 52)
+---
+Otázka: Co je resolver v DNS?
+A) Konkrétní program, který běží jako služba name serveru
+B) Soustava knihovních funkcí linkovaných s aplikacemi (www, telnet, ftp, ssh…), která pokládá dotazy name serverům
+C) Zónový soubor s kořenovými servery
+D) Reverzní záznam typu PTR
+Odpověď: B
+Poznámka: Klientská část DNS = resolver (knihovní funkce), serverová část = name server. Na name serveru musí být obě složky, na ostatních uzlech stačí resolver. (slide 53)
+---
+Otázka: Kolik kořenových DNS serverů existuje (podle jmen)?
+A) 7 (A až G)
+B) 13 (A.ROOT-SERVERS.NET až M.ROOT-SERVERS.NET)
+C) 26 (A až Z)
+D) 100
+Odpověď: B
+Poznámka: A.ROOT-SERVERS.NET až M.ROOT-SERVERS.NET (13 jmen), fyzicky je serverů se stejným jménem po světě více – BGP zajistí kontakt na nejbližší. Seznam je v souboru named.root. (slide 54)
+---
+Otázka: Co znamená zkratka BIND?
+A) Basic Internet Name Daemon
+B) Berkeley Internet Name Domain
+C) Binary Internet Name Database
+D) Broadcast Internet Name Directory
+Odpověď: B
+Poznámka: BIND = nejčastěji implementovaný DNS software na UNIXu/Linuxu, aktuálně verze 9. Serverová část je démon named, klientská část jsou knihovny (resolver). (slide 56)
+---
+Otázka: Jak se jmenuje démon serverové části BINDu?
+Odpověď: named
+Poznámka: Serverová část BINDu je implementována jako démon named. (slide 56)
+---
+Otázka: Které tři konfigurační soubory používá klientská část BINDu (resolver)?
+A) /etc/resolv.conf, /etc/host.conf, /etc/hosts
+B) /etc/named.conf, /etc/named.root, /etc/named.hosts
+C) /etc/dns.conf, /etc/hostname, /etc/network
+D) /etc/resolver, /etc/dhcp.conf, /etc/hosts
+Odpověď: A
+Poznámka: resolv.conf (doména + IP adresy DNS serverů), host.conf (pořadí zdrojů: order hosts bind), hosts (lokální databáze IP – jméno – alias). (slide 57–59)
+---
+Otázka: Co obsahuje soubor /etc/resolv.conf?
+A) Lokální databázi převodů IP adresa – doménové jméno
+B) Název domény, ve které je počítač, a IP adresy DNS serverů (nameserver)
+C) Pořadí prohledávání zdrojů (order hosts bind)
+D) Seznam kořenových serverů
+Odpověď: B
+Poznámka: Příklad: domain fai.utb.cz / nameserver 195.178.88.66 / nameserver 195.113.144.233. Servery se kontaktují v uvedeném pořadí. (slide 57–58)
+---
+Otázka: Jaký konfigurační soubor používá name server v BIND 8 a 9?
+A) named.boot
+B) named.conf
+C) resolv.conf
+D) host.conf
+Odpověď: B
+Poznámka: named.boot používaly starší verze (BIND 4), named.conf je novější verze s odlišnou syntaxí pro BIND 8 a 9. (slide 60)
+---
+Otázka: Který příkaz konfiguračního souboru named.conf definuje zónu (jméno, typ, datový soubor)?
+A) options
+B) zone
+C) include
+D) logging
+Odpověď: B
+Poznámka: options = celková konfigurace, zone = definice zóny (jméno zóny se přenáší do zónového souboru přes @), include = vložení souboru, logging = protokolování. (slide 61)
+---
+Otázka: Jaký typ zóny v BINDu obsahuje seznam kořenových jmenných serverů?
+A) master
+B) slave
+C) hint
+D) root
+Odpověď: C
+Poznámka: master = primární zóna, slave = sekundární zóna (kopie, seznam masters), hint = seznam kořenových serverů (součást instalace). (slide 62)
+---
+Otázka: Jaký zónový soubor slouží pro reverzní převody a jak se jmenuje reverzní doména pro síť 195.178.89.0?
+A) named.hosts, doména 195.178.89.rev
+B) named.rev, doména 89.178.195.in-addr.arpa
+C) named.root, doména arpa.195.178.89
+D) named.conf, doména 195.178.89.in-addr.arpa
+Odpověď: B
+Poznámka: named.rev mapuje IP adresy na jména; reverzní doména se zapisuje s obráceným pořadím bajtů + in-addr.arpa (Address and Routing Parameter Area). named.hosts je pro přímé převody. (slide 63)
+---
+Otázka: Jaké položky obsahuje záznam (zdrojový formát) v zónovém souboru?
+A) jméno, platnost (TTL), třída, typ, data
+B) jméno, IP adresa, maska, brána
+C) seriál, refresh, retry, expiry, minimum
+D) mname, rname, typ, data
+Odpověď: A
+Poznámka: jméno (relativní k aktuální doméně, pokud nekončí tečkou), platnost = TTL v sekundách, třída (IN = Internet), typ (povinný), data. (slide 64–66)
+---
+Otázka: Co udává TTL (Time-to-live) u záznamu v zónovém souboru?
+A) Počet přeskoků, po kterém je paket zahozen
+B) Dobu v sekundách, po kterou smí záznam zůstat ve vyrovnávací paměti jiného serveru
+C) Dobu platnosti výpůjčky IP adresy
+D) Interval dotazování sekundárního serveru na primární
+Odpověď: B
+Poznámka: Pokud TTL není uveden, použije se hodnota poslední položky ze záznamu SOA (minimum). (slide 65)
+---
+Otázka: Jaká třída záznamu se používá pro informace v Internetu?
+Odpověď: IN | INternet
+Poznámka: Třída IN (INternet). Třída se dědí po předchozím záznamu, pokud není uvedena. (slide 65)
+---
+Otázka: Který typ DNS záznamu označuje začátek dat zóny a definuje parametry celé zóny?
+A) NS
+B) SOA
+C) MX
+D) CNAME
+Odpověď: B
+Poznámka: SOA = Start of Authority. (slide 67)
+---
+Otázka: Který typ DNS záznamu udává, kam doručovat poštu pro danou doménu?
+A) MX
+B) NS
+C) PTR
+D) HINFO
+Odpověď: A
+Poznámka: MX = Mail Exchanger. (slide 67)
+---
+Otázka: Který typ DNS záznamu přiřazuje ke jménu hosta adresu IPv6?
+A) A
+B) AAAA
+C) PTR
+D) A6
+Odpověď: B
+Poznámka: A = IPv4, AAAA (4× Address) = IPv6. (slide 67)
+---
+Otázka: Který typ DNS záznamu přiřazuje IP adrese jméno hosta (reverzní záznam)?
+Odpověď: PTR | Pointer
+Poznámka: PTR (Pointer) = reverzní záznam. (slide 68)
+---
+Otázka: Který typ DNS záznamu definuje alias jména hosta?
+A) HINFO
+B) CNAME
+C) NS
+D) SOA
+Odpověď: B
+Poznámka: CNAME = Canonical Name (alias), HINFO = Host Information (HW a OS hosta), NS = Name Server (autoritativní server domény). (slide 67–68)
+---
+Otázka: Co dělá direktiva $ORIGIN v zónovém souboru?
+A) Nastavuje minimální TTL pro všechny záznamy
+B) Definuje od své pozice jinou aktuální doménu, která se automaticky přidává zprava ke jménům nekončícím tečkou
+C) Vkládá na svou pozici uvedený soubor
+D) Definuje e-mail správce domény
+Odpověď: B
+Poznámka: Direktivy: $TTL (minimální TTL), $ORIGIN (aktuální doména, přepíše @), $INCLUDE (vloží soubor). (slide 69)
+---
+Otázka: Jak se v položce rname hlavičky zónového souboru (SOA) zapisuje e-mailová adresa správce?
+A) Normálně, např. dnsmaster@utb.cz
+B) Znak @ je nahrazen tečkou, např. dnsmaster.utb.cz.
+C) V hranatých závorkách
+D) Do rname se e-mail nezapisuje
+Odpověď: B
+Poznámka: Znak @ má v zónovém souboru jiný význam – dosadí se za něj doménové jméno z příkazu zone. mname = jméno primárního serveru. (slide 70)
+---
+Otázka: Proč je nutné po změně zónového souboru zvýšit sériové číslo (seriál)?
+A) Aby démon named a sekundární servery akceptovaly změny
+B) Kvůli šifrování zóny
+C) Aby se změnila TTL hodnota
+D) Není nutné, seriál je pouze informativní
+Odpověď: A
+Poznámka: Seriál je důležitý pro akceptaci změn démonem named – po změně je nutné jej zvýšit. (slide 70)
+---
+Otázka: Co znamená položka refresh v hlavičce zónového souboru?
+A) Periodu dotazování sekundárního serveru na změny v primární zóně (v sekundách)
+B) Dobu, za kterou se má sekundární zóna vyřadit
+C) Periodu opakování přístupu, pokud byla primární zóna nedostupná
+D) TTL pro negativní cachování
+Odpověď: A
+Poznámka: refresh = perioda dotazování, retry = perioda opakování při nedostupnosti, expiry = doba vyřazení sekundární zóny bez kontaktu, minimum = TTL pro negativní cachování. (slide 70–71)
+---
+Otázka: Jaký je současný význam položky minimum v SOA záznamu?
+A) Minimální velikost zónového souboru
+B) TTL pro negativní cachování – doba, po kterou si cachovací servery pamatují, že záznam neexistuje
+C) Minimální počet sekundárních serverů
+D) Minimální délka doménového jména
+Odpověď: B
+Poznámka: minimum = TTL pro negativní cachování. (slide 71)
+---
+Otázka: Jakým příkazem se ověřuje funkčnost DNS systému (Windows i Linux)?
+Odpověď: nslookup
+Poznámka: nslookup v řádkovém nebo dialogovém režimu, např. nslookup www.utb.cz vrátí Non-authoritative answer s IP adresou. (slide 72)
+---
+Otázka: Kdo naplňuje databázi převodů u DDNS (dynamický DNS)?
+A) Správce domény ručně
+B) Sám DDNS server na základě IP adres zaslaných zařízeními (např. kamerou)
+C) Kořenový DNS server
+D) DHCP server ISP
+Odpověď: B
+Poznámka: DDNS – zařízení s dynamickou veřejnou adresou (např. kamera.dyndns.org) posílá svou IP adresu DDNS serveru, ten ji vrací tazatelům. (slide 73–75)
+---
+Otázka: Jak probíhá překlad jména kamera.dyndns.org, pokud DNS server ISP odpověď nezná?
+A) ISP DNS → kořenový server → DNS server domény org → DDNS server dyndns.org → vrácení IP adresy
+B) ISP DNS → DHCP server → kamera
+C) Resolver se ptá přímo kamery
+D) Překlad není možný, dynamické adresy se nepřekládají
+Odpověď: A
+Poznámka: Kořenový server zná servery TLD (včetně org), server org zná server dyndns.org, ten vrátí aktuální IP kamery. (slide 73–74)

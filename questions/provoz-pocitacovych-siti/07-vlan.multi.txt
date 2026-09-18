@@ -1,0 +1,119 @@
+Otázka: K čemu slouží VLAN?
+A) K šifrování provozu v LAN
+B) K logickému rozdělení sítě nezávisle na fyzickém uspořádání – logické LAN na fyzické LAN
+C) K propojení sítí přes Internet
+D) K překladu IP adres
+Odpověď: B
+Poznámka: VLAN = Virtual LAN (802.3ac), VLANy jsou logické LAN na fyzické LAN. (slide 105)
+---
+Otázka: Co je přístupový (access) port přepínače?
+A) Port pro připojení koncových uzlů, může být přiřazen jen k jedné VLAN
+B) Port zařazený do více VLAN
+C) Port pro správu přepínače
+D) Port s rychlostí 10 Gb/s
+Odpověď: A
+Poznámka: Výjimkou je IP telefon s připojeným PC – port je pak v simulaci trunku se dvěma VLAN (telefonní a datová). (slide 105)
+---
+Otázka: Co je trunk port?
+A) Port pro připojení jednoho koncového zařízení
+B) Port, který je zařazen do více VLAN – informace o VLAN se přenáší tagem v rámci
+C) Port bez přiřazené VLAN
+D) Záložní port
+Odpověď: B
+Poznámka: Trunk = port ve více VLAN, tag (4 B) je vložen do MAC rámce za zdrojovou MAC adresu. (slide 105)
+---
+Otázka: O kolik bajtů je rozšířen Ethernetový rámec tagem 802.1Q a kam se tag vkládá?
+A) O 2 B na začátek rámce
+B) O 4 B za zdrojovou MAC adresu
+C) O 8 B za typ rámce
+D) O 4 B na konec rámce před FCS
+Odpověď: B
+Poznámka: 4 B vložené za zdrojovou MAC adresu. (slide 105, 115–116)
+---
+Otázka: Z jakých dvou částí se skládá tag IEEE 802.1Q?
+A) TPI (Tag Protocol Identifier, 2 B) a TCI (Tag Control Info, 2 B)
+B) VID a MAC
+C) Preambule a FCS
+D) Pri a CFI
+Odpověď: A
+Poznámka: TPI = Tag Protocol Identifier (Type), TCI = Tag Control Info (obsahuje Pri, CFI a VID). (slide 116)
+---
+Otázka: Kolik bitů má identifikátor VLAN (VID) a kolik VLAN teoreticky umožňuje?
+A) 8 bitů, 256 VLAN
+B) 12 bitů, 4096 VLAN
+C) 16 bitů, 65536 VLAN
+D) 10 bitů, 1024 VLAN
+Odpověď: B
+Poznámka: VID = 12 bitů, teoreticky 4096 VLAN na jedné fyzické LAN. (slide 116)
+---
+Otázka: Kolik bitů má VID v tagu 802.1Q?
+Odpověď: 12
+Poznámka: VID – identifikátor VLAN, 12 bitů, teoreticky 4096 VLAN. (slide 116)
+---
+Otázka: V jaké VLAN jsou ve výchozím stavu přepínače všechny porty?
+A) VLAN 0
+B) VLAN 1
+C) VLAN 100
+D) Žádné, VLAN se musí nastavit ručně
+Odpověď: B
+Poznámka: Ve výchozím stavu jsou všechny porty přístupové (netagované rámce) a zařazeny do VLAN 1. (slide 107)
+---
+Otázka: Co je nutné, pokud chceme směrovat mezi VLANami?
+A) Použít pro VLANy různé IP rozsahy (subsítě) a směrovač nebo L3 přepínač
+B) Stejnou subsíť pro všechny VLANy
+C) Pouze L2 přepínač
+D) Vypnout tagování
+Odpověď: A
+Poznámka: Pro různé VLANy různé subsítě; směrování zajistí směrovač nebo L3 přepínač. (slide 106–107)
+---
+Otázka: Které z uvedených je důvodem vzniku VLAN?
+A) Zvýšení počtu broadcastů v síti
+B) Seskupování uživatelů podle organizační struktury nebo služeb a snížení broadcastů
+C) Zvýšení počtu potřebných přepínačů
+D) Náhrada směrovačů
+Odpověď: B
+Poznámka: Důvody: seskupování podle organizační struktury, podle služeb, snížení broadcastů. (slide 110)
+---
+Otázka: Které z tvrzení o výhodách VLAN je pravdivé?
+A) Snižují potřebný počet portů na přepínačích
+B) Zjednodušují správu – k přesunu zařízení do jiné sítě stačí překonfigurovat port přepínače
+C) Zvětšují broadcastovou doménu
+D) Nahrazují potřebu IP adres
+Odpověď: B
+Poznámka: Výhody: zjednodušená správa, vyšší zabezpečení, oddělení speciálního provozu (management VLAN 1, VoIP VLAN 150), nižší HW náročnost (nesnižuje počet portů, ale lépe využívá přepínače), větší výkon, menší broadcastová doména. (slide 110–111)
+---
+Otázka: Která VLAN se většinou používá pro management sítě?
+Odpověď: VLAN 1 | 1
+Poznámka: Management sítě – většinou VLAN 1, VoIP – VLAN 150. (slide 111)
+---
+Otázka: Podle čeho lze zařazovat komunikaci do VLAN?
+A) Pouze podle portu na přepínači
+B) Podle portu, zdrojové MAC adresy, protokolu (3. vrstva) nebo autentizace (IEEE 802.1x, RADIUS)
+C) Pouze podle IP adresy
+D) Podle DNS jména
+Odpověď: B
+Poznámka: Port (ruční konfigurace), MAC adresa (tabulka), protokol (TCP/IP, IPX/SPX, AppleTalk), autentizace 802.1x s RADIUS serverem. (slide 112)
+---
+Otázka: Jaký protokol se používá pro zařazení uživatele do VLAN na základě autentizace?
+A) IEEE 802.1Q
+B) IEEE 802.1x (RADIUS server)
+C) IEEE 802.3ah
+D) IEEE 802.11
+Odpověď: B
+Poznámka: Uživatel se ověří pomocí IEEE 802.1x (RADIUS) a je přiřazen do VLANy. (slide 112)
+---
+Otázka: Jak se propojují izolované VLANy na více L2 přepínačích?
+A) Přes směrovač
+B) Pomocí trunku – odpovídající porty přepínačů musí být nastaveny do trunku
+C) Pomocí NATu
+D) Pomocí DHCP relay
+Odpověď: B
+Poznámka: L2 přepínače propojeny trunkem; propojené VLANy pak směruje směrovač nebo L3 přepínač připojený do trunku. (slide 113)
+---
+Otázka: Jaký je rozdíl mezi L2 a L3 přepínačem z hlediska VLAN?
+A) L2 přepínač drží VLANy izolované, L3 přepínač umožní směrování mezi VLANy
+B) L2 přepínač umí VLAN, L3 ne
+C) L3 přepínač nepodporuje trunk
+D) Není rozdíl
+Odpověď: A
+Poznámka: L2 – izolované VLANy, L3 – směrování mezi VLANy. (slide 113)

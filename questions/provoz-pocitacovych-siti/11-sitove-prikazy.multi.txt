@@ -1,0 +1,63 @@
+Otázka: K čemu slouží příkaz ping?
+A) K trasování cesty paketu přes směrovače
+B) K ověření funkčnosti vzdáleného nebo lokálního síťového rozhraní (např. ping 127.0.0.1)
+C) K výpisu DNS serveru
+D) K práci se směrovací tabulkou
+Odpověď: B
+Poznámka: ping (Windows i Linux) pro IPv4 i IPv6. (slide 139)
+---
+Otázka: Jakou adresu použijete pro ping lokálního síťového rozhraní (loopback) v IPv4?
+Odpověď: 127.0.0.1 | localhost
+Poznámka: ping 127.0.0.1 ověřuje funkčnost lokálního rozhraní. (slide 139)
+---
+Otázka: Proč může první ping na vzdálený uzel skončit „time out“?
+A) Protože firewall vždy zahodí první paket
+B) Pokud není známa MAC adresa dalšího rozhraní, směrovač ping pakety zahodí a teprve poté zjistí MAC adresu pomocí ARP a uloží ji do ARP cache
+C) Protože DNS ještě nepřeložil jméno
+D) Protože TTL je příliš vysoké
+Odpověď: B
+Poznámka: Ping pakety se na směrovači zahazují, dokud není MAC adresa zjištěna pomocí ARP. (slide 139)
+---
+Otázka: Jaký příkaz slouží ve Windows k trasování cesty paketu přes směrovače?
+A) traceroute
+B) tracert
+C) trace
+D) pathping
+Odpověď: B
+Poznámka: tracert (Windows), traceroute (Linux), pro IPv4 i IPv6. (slide 139)
+---
+Otázka: Jaký příkaz slouží v Linuxu k trasování cesty paketu přes směrovače?
+Odpověď: traceroute
+Poznámka: traceroute (Linux), tracert (Windows). (slide 139)
+---
+Otázka: K čemu slouží příkaz nslookup?
+A) K výpisu IP konfigurace rozhraní
+B) K výpisu výchozího DNS serveru a ověření DNS převodů (jméno → IP i IP → jméno)
+C) K trasování paketů
+D) Ke vkládání statických cest
+Odpověď: B
+Poznámka: nslookup (Windows i Linux) pro IPv4 i IPv6. (slide 140)
+---
+Otázka: Jaký příkaz vypíše IP konfiguraci lokálních síťových rozhraní ve Windows?
+A) ifconfig
+B) ipconfig
+C) iwconfig
+D) netstat
+Odpověď: B
+Poznámka: ipconfig (Windows), ifconfig (Linux), iwconfig (Linux, bezdrátové sítě). (slide 140)
+---
+Otázka: Jaký příkaz v Linuxu slouží pro konfiguraci bezdrátových síťových rozhraní?
+Odpověď: iwconfig
+Poznámka: ifconfig = běžná rozhraní, iwconfig = bezdrátová (Linux). (slide 140)
+---
+Otázka: Jaký příkaz slouží pro práci se směrovací tabulkou na PC včetně vkládání statických cest?
+A) route print
+B) ipconfig /all
+C) arp -a
+D) netsh
+Odpověď: A
+Poznámka: route print (Windows i Linux) pro IPv4 i IPv6. (slide 140)
+---
+Otázka: Jaký příkaz vypíše IP konfiguraci síťových rozhraní v Linuxu (kabelová rozhraní)?
+Odpověď: ifconfig
+Poznámka: ifconfig (Linux), ipconfig (Windows). (slide 140)

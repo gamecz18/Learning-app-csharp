@@ -1,0 +1,95 @@
+Otázka: Co znamená zkratka UPS?
+A) Universal Power System
+B) Uninterruptible Power Supply
+C) Unified Power Source
+D) Utility Power Switch
+Odpověď: B
+Poznámka: UPS = Uninterruptible Power Supply, nepřerušitelný zdroj napájení. (slide 133)
+---
+Otázka: Jaký typ akumulátorů se používá v UPS?
+A) Li-ion
+B) Olověné VRLA (Valve Regulated Lead Acid) – bezúdržbové, ventilem řízené
+C) NiMH
+D) NiCd
+Odpověď: B
+Poznámka: Pb (Pb-PbO2) VRLA akumulátory, Sb nahrazeno Ca pro menší vývin H2 a O2. Dělí se na AGM (Absorbent Glass Mat) a gelové. (slide 133)
+---
+Otázka: Na jaké dva typy se dělí VRLA akumulátory?
+A) AGM a gelové
+B) Suché a mokré
+C) Trakční a startovací
+D) Lithiové a sodíkové
+Odpověď: A
+Poznámka: AGM (Absorbent Glass Mat) a gelové akumulátory. (slide 133)
+---
+Otázka: Jakým prvkem bylo v olověných akumulátorech UPS nahrazeno antimon (Sb) a proč?
+A) Vápníkem (Ca) – pro menší vývin H2 a O2
+B) Niklem (Ni) – pro vyšší kapacitu
+C) Zinkem (Zn) – pro nižší cenu
+D) Lithiem (Li) – pro nižší hmotnost
+Odpověď: A
+Poznámka: Sb nahrazeno Ca i pro menší vývin H2 a O2. (slide 133)
+---
+Otázka: V jakých jednotkách se udává výkon UPS a kapacita akumulátoru?
+A) Výkon ve W, kapacita ve Wh
+B) Výkon ve VA, kapacita v Ah
+C) Výkon v A, kapacita ve V
+D) Výkon v kW, kapacita v J
+Odpověď: B
+Poznámka: Výkon UPS ve VA, kapacita akumulátoru v Ah. (slide 133)
+---
+Otázka: Přes jaká rozhraní komunikuje software UPS se serverem (pro řízené ukončení činnosti)?
+A) COM, USB a Ethernet
+B) Pouze USB
+C) Bluetooth a Wi-Fi
+D) HDMI
+Odpověď: A
+Poznámka: Při Ethernetu lze ukončovat OS na více serverech z jedné UPS (na UPS musí být připojen i switch). (slide 133)
+---
+Otázka: Jaké jsou tři základní topologie (typy) UPS?
+A) Off-line, line-interactive, on-line
+B) Statická, dynamická, hybridní
+C) AGM, gelová, lithiová
+D) Boost, buck, bypass
+Odpověď: A
+Poznámka: Off-line, line-interactive (s AVR), on-line. (slide 134–135)
+---
+Otázka: Co je AVR u line-interactive UPS?
+A) Automatic Voltage Regulator – jedno trafo s funkcemi boost a buck
+B) Advanced Virtual Router
+C) Automatický záložní ventil
+D) Alternativní vysokofrekvenční regulátor
+Odpověď: A
+Poznámka: AVR = Automatic Voltage Regulator – jedno trafo; boost = korekce podpětí, buck = korekce přepětí, bypass = reakce na přetížení. (slide 134)
+---
+Otázka: Co znamená funkce „boost“ u line-interactive UPS?
+A) Korekce přepětí
+B) Korekce podpětí
+C) Reakce na přetížení
+D) Rychlé nabíjení akumulátoru
+Odpověď: B
+Poznámka: boost = korekce podpětí, buck = korekce přepětí, bypass = reakce na přetížení. (slide 134)
+---
+Otázka: Co znamená funkce „buck“ u line-interactive UPS?
+Odpověď: korekce přepětí | korekci přepětí | snížení přepětí
+Poznámka: buck = korekce přepětí, boost = korekce podpětí. (slide 134)
+---
+Otázka: K čemu slouží bypass u UPS?
+Odpověď: reakce na přetížení | přetížení | reakci na přetížení
+Poznámka: bypass = reakce na přetížení. (slide 134)
+---
+Otázka: Jak pracuje on-line UPS při napájení ze sítě 230 V?
+A) Zátěž je napájena přímo ze sítě, akumulátor se nabíjí
+B) Stejnosměrný proud jde z usměrňovače přímo do střídače; akumulátor se nabíjí jen když není 100% nabitý
+C) Zátěž je napájena stále z akumulátoru
+D) UPS je vypnutá
+Odpověď: B
+Poznámka: Aby nebyl Pb akumulátor stále dobíjen (škodlivé), vede se DC z usměrňovače přímo do střídače. (slide 135)
+---
+Otázka: Proč není u on-line UPS akumulátor trvale dobíjen?
+A) Pro úsporu energie
+B) Trvalé dobíjení je pro Pb akumulátory škodlivé
+C) Protože střídač to neumožňuje
+D) Kvůli přehřívání trafa
+Odpověď: B
+Poznámka: Pro Pb akumulátory je trvalé dobíjení škodlivé, nabíjí se jen když není 100% nabitý. (slide 135)

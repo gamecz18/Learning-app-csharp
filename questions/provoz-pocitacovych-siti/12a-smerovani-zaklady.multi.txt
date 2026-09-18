@@ -1,0 +1,243 @@
+Otázka: Co označuje zápis 192.168.0.0/23?
+A) Jednu IP adresu hosta
+B) Blok adres (CIDR blok) – část vlevo je adresa bloku, číslo 23 je délka prefixu
+C) Rozsah portů
+D) Adresu brány s maskou 255.255.255.0
+Odpověď: B
+Poznámka: Délka prefixu = počet bitů prefixu = počet jedničkových bitů masky zleva. Prefix je síťová část adresy sloužící ke směrování. (slide 143)
+---
+Otázka: Co je „prefix“ v kontextu CIDR?
+A) Počet bitů masky
+B) Síťová část adresy sloužící ke směrování paketů
+C) Adresa brány
+D) Číslo autonomního systému
+Odpověď: B
+Poznámka: Prefix = síťová část adresy. Délka prefixu (např. 23) se někdy nepřesně nazývá jen prefix nebo CIDR prefix, v Cisco akademii subsíťová maska. (slide 143–144)
+---
+Otázka: Co striktně vzato znamená směrování?
+A) Přenos rámců na linkové vrstvě
+B) Volba směru pro další předání paketu
+C) Překlad IP adres
+D) Přidělování IP adres
+Odpověď: B
+Poznámka: Ve skutečnosti zahrnuje výpočet optimální cesty (hledání nejkratší cesty v grafu), vedení směrovacích tabulek, předávání paketů (forwarding) a udržování/aktualizaci směrovacích informací. (slide 145–146)
+---
+Otázka: Jak se nazývá činnost spočívající v používání výsledků výpočtu cest při předávání paketů?
+Odpověď: forwarding | předávání paketů
+Poznámka: Forwarding = předávání paketů podle „podkladů“ ve směrovací tabulce. (slide 146)
+---
+Otázka: Které tvrzení o statickém směrování je pravdivé?
+A) Automaticky reaguje na změny v síti
+B) Vyžaduje ruční konfiguraci směrovacích tabulek, nereaguje na změny v síti
+C) Používá protokol RIP
+D) Používá se ve většině velkých sítí
+Odpověď: B
+Poznámka: Statické směrování – obsah tabulek se nemění, pracné a náchylné k chybám. Používá se výjimečně: implicitní cesty, neinzerované směry (firewally), speciální politiky, obrana proti nekorektním informacím. (slide 148–149)
+---
+Otázka: Které dvě základní varianty dynamického směrování existují?
+A) Statické a implicitní
+B) Vector-distance a link-state
+C) Přímé a nepřímé
+D) Interní a externí
+Odpověď: B
+Poznámka: Vector-distance – sousedé si předávají celé tabulky, hůře škálovatelné, přestává se používat. Link-state – předávají se jen údaje o průchodnosti cest k sousedům, lépe škálovatelné. (slide 150)
+---
+Otázka: Na jakém principu je budován Internet?
+A) Na principu jediné velké sítě
+B) Na principu katenetu – soustavy vzájemně propojených sítí oddělených směrovači
+C) Na principu hvězdicové topologie
+D) Na principu okruhového přepojování
+Odpověď: B
+Poznámka: Katenet = soustava propojených sítí. Forwarding zajišťuje IP, aktualizaci směrovacích informací RIP, OSPF, … (slide 151)
+---
+Otázka: Jak se nazývá hostitelský počítač připojený do více sítí současně?
+Odpověď: multihomed host | multihomed | multihomed-host
+Poznámka: Hosty by neměly fungovat jako směrovače (multihomed hosts) a směrovače by neměly plnit další funkce. (slide 153)
+---
+Otázka: Kdy jde o přímé doručování?
+A) Když odesilatel a příjemce jsou ve stejné IP síti (stejná síťová část adresy)
+B) Když paket prochází přes jeden směrovač
+C) Když se používá implicitní cesta
+D) Když je cílová adresa broadcast
+Odpověď: A
+Poznámka: U přímého doručování odpadá volba směru, o doručení se postará linková vrstva (po ARP). Nepřímé = různé sítě, odesilatel musí zvolit směrovač. (slide 155)
+---
+Otázka: Jakým protokolem odesilatel převede IP adresu příjemce na linkovou adresu při přímém doručování?
+A) DNS
+B) ARP (Address Resolution Protocol)
+C) ICMP
+D) DHCP
+Odpověď: B
+Poznámka: Address Resolution pomocí ARP → získá linkovou (MAC) adresu, síťová vrstva předá paket linkové vrstvě. (slide 157)
+---
+Otázka: Jak probíhá nepřímé doručování?
+A) Odesilatel pošle paket broadcastem všem
+B) Odesilatel zjistí, že příjemce je v jiné síti, podle směrovací tabulky zvolí směrovač a paket mu odešle (to už je přímé doručení)
+C) Odesilatel se dotáže DNS na cestu
+D) Paket je zahozen
+Odpověď: B
+Poznámka: Nepřímé doručení = volba odchozího směru (směrovače) ze směrovací tabulky, samotné předání směrovači je přímé doručení. (slide 160)
+---
+Otázka: Co je CIDR?
+A) Classless Inter-Domain Routing – beztřídní přidělování adres s prefixem libovolné délky (od roku 1993)
+B) Class-based Internet Domain Registry
+C) Protokol pro dynamické přidělování adres
+D) Cisco Internal Distance Routing
+Odpověď: A
+Poznámka: CIDR řeší úbytek IP adres (přesně velké skupiny adres) a nárůst směrovacích tabulek (agregace). Nahrazuje třídy A, B, C. (slide 162)
+---
+Otázka: Od kterého roku se používá CIDR?
+Odpověď: 1993
+Poznámka: CIDR řeší problém úbytku IP adres od roku 1993. (slide 162)
+---
+Otázka: Jak se jinak nazývá princip CIDR pro směrování (inverzní k subnettingu)?
+A) Subnetting
+B) Supernetting
+C) Multihoming
+D) Peering
+Odpověď: B
+Poznámka: Supernetting – posun hranice mezi síťovou částí a adresou uzlu doleva, agregace sousedních sítí do nadsítě (supernet). (slide 163)
+---
+Otázka: Co vznikne agregací bloků 192.168.0.0/24 a 192.168.1.0/24?
+A) 192.168.0.0/22
+B) 192.168.0.0/23
+C) 192.168.0.0/25
+D) 192.168.1.0/23
+Odpověď: B
+Poznámka: Dva bloky /24 sloučené do 1 bloku /23 – hranice se posune o 1 bit doleva. (slide 164)
+---
+Otázka: Do jakého jednoho CIDR bloku lze agregovat sítě 192.168.4.0/24 až 192.168.7.0/24?
+A) 192.168.4.0/22
+B) 192.168.4.0/23
+C) 192.168.0.0/22
+D) 192.168.4.0/21
+Odpověď: A
+Poznámka: 4 sousední bloky /24 (4, 5, 6, 7 = 000001xx) → jeden blok /22. (slide 168)
+---
+Otázka: Co se nachází ve směrovací tabulce jako informace o cestě k cíli?
+A) Úplná cesta až k cíli
+B) Pouze „next hop“ – adresa nejbližšího směrovače
+C) MAC adresa cíle
+D) Číslo autonomního systému cíle
+Odpověď: B
+Poznámka: Ve směrovací tabulce není úplná cesta, ale jen next hop. (slide 165)
+---
+Otázka: Jak se zapisuje implicitní cesta (default route) ve směrovací tabulce?
+A) 255.255.255.255/32
+B) 0.0.0.0/0
+C) 127.0.0.1/8
+D) 192.168.0.0/16
+Odpověď: B
+Poznámka: Implicitní cesta 0.0.0.0/0 (ostatní) vede „nahoru“, např. do Internetu, používá se u stromovité topologie. (slide 169–170)
+---
+Otázka: Co je „host-specific route“?
+A) Cesta s délkou prefixu /32 týkající se jednotlivého uzlu
+B) Implicitní cesta
+C) Cesta k celému autonomnímu systému
+D) Cesta pro broadcast
+Odpověď: A
+Poznámka: Např. 192.168.6.99/32, využití při redundantním připojení serveru. Měly by se používat jen výjimečně – zvětšují tabulky a musí se vyhodnocovat jako první. (slide 171–173)
+---
+Otázka: Jaké je pravidlo pro prohledávání směrovacích tabulek?
+A) Od nejméně konkrétního k nejvíce konkrétnímu
+B) Od nejvíce konkrétního k nejméně konkrétnímu – nejprve položka s největší délkou prefixu
+C) V pořadí, v jakém byly položky přidány
+D) Náhodně
+Odpověď: B
+Poznámka: Nejprve největší délka prefixu (host-specific /32), nakonec default route /0. Při stejné délce se řadí podle hodnot bajtů vzestupně zleva doprava. (slide 174)
+---
+Otázka: Co udělá směrovač podle základního algoritmu směrování, pokud nenajde vhodnou položku ani implicitní cestu?
+A) Pošle paket broadcastem
+B) Paket zahodí a generuje ICMP zprávu „Destination Unreachable“
+C) Paket uloží do fronty
+D) Paket vrátí odesilateli beze změny
+Odpověď: B
+Poznámka: Algoritmus: 1) přímo připojená síť → přímé doručení, 2) prohledávat tabulku podle délky prefixu, 3) default route, 4) zahodit + ICMP Destination Unreachable. (slide 175–176)
+---
+Otázka: Jaká je role hostitelských počítačů ve směrování?
+A) Aktivně se účastní aktualizace směrovacích informací
+B) Volí směr podle vlastní směrovací tabulky, ale neúčastní se aktivně aktualizace směrovacích informací
+C) Žádná, směrování řeší jen směrovače
+D) Vedou úplnou topologii sítě
+Odpověď: B
+Poznámka: Počítače aplikují základní algoritmus směrování; když se chovají špatně, směrovač je poučí. (slide 178)
+---
+Otázka: Jakou ICMP zprávu pošle směrovač X hostu A, když zjistí, že A měl paket poslat přes vhodnější směrovač Y?
+A) ICMP Echo Reply
+B) ICMP Redirect („datagramy pro uzel B příště posílej přes směrovač Y“)
+C) ICMP Destination Unreachable
+D) ICMP Time Exceeded
+Odpověď: B
+Poznámka: Směrovač X datagram sám doručí přes Y a hostu A pošle ICMP Redirect; host A by si měl Y zanést do tabulky. (slide 179–181)
+---
+Otázka: Jak fungovalo směrování v raném Internetu?
+A) Všechny směrovače měly úplnou informaci
+B) Existovaly core gateways s úplnou informací o topologii a non-core gateways s neúplnou informací (default route do core)
+C) Používal se BGP
+D) Směrování bylo pouze statické
+Odpověď: B
+Poznámka: 2-úrovňová stromová struktura. Core gateways centrálně spravovány; non-core znaly jen sítě „pod sebou“ a inzerovaly je ke core. (slide 185–187)
+---
+Otázka: Jaký protokol sloužil pro komunikaci mezi centrálními směrovači (core gateways) v raném Internetu?
+A) EGP
+B) GGP (Gateway-to-Gateway Protocol)
+C) BGP
+D) RIP
+Odpověď: B
+Poznámka: GGP mezi core gateways, EGP (Exterior Gateway Protocol) mezi core a non-core. IP směrovačům se říkalo „IP Gateways“. Problém: nedostatečná škálovatelnost. (slide 189)
+---
+Otázka: Co je autonomní systém (AS)?
+A) Síť bez připojení k Internetu
+B) Oblast Internetu, která lokalizuje detailní směrovací informace uvnitř sebe a navenek zveřejňuje jen informace o dostupnosti (rozsahy CIDR bloků)
+C) Samostatný směrovač
+D) Kořenový DNS server
+Odpověď: B
+Poznámka: AS má vlastní ID (registrace IANA), vlastní směrovací politiku, malý počet vstupních/výstupních bodů. V září 2022 přes 110 tis. AS. (slide 193–196)
+---
+Otázka: Kdo registruje čísla autonomních systémů?
+Odpověď: IANA | Internet Assigned Numbers Authority
+Poznámka: AS mají své ID, registrace IANA. (slide 193)
+---
+Otázka: Kolik autonomních systémů bylo registrováno v září 2022?
+A) Přes 1 tisíc
+B) Přes 10 tisíc
+C) Přes 110 tisíc
+D) Přes 1 milion
+Odpověď: C
+Poznámka: V září 2022 přes 110 tis. AS. (slide 193)
+---
+Otázka: Co je peering?
+A) Přímé propojení autonomních systémů obcházející implicitní propojení přes páteřní sítě
+B) Přidělování IP adres providerům
+C) Překlad adres mezi AS
+D) Výměna DNS zón
+Odpověď: A
+Poznámka: V ČR peering provozuje sdružení NIX.CZ (Neutral Internet eXchange). (slide 197)
+---
+Otázka: Které sdružení provozuje peering v ČR?
+Odpověď: NIX.CZ | NIX | Neutral Internet eXchange
+Poznámka: NIX.CZ – zájmové sdružení právnických osob poskytovatelů Internetových služeb. (slide 197)
+---
+Otázka: Jaký byl důsledek dřívějšího přidělování celých síťových adres systémem „kdo první přišel“?
+A) IP adresy byly závislé na místě připojení
+B) Pro každou síťovou adresu musela být samostatná položka ve směrovací tabulce – tabulky páteřních směrovačů přetékaly
+C) Adresy se nikdy nevyčerpaly
+D) Směrovací tabulky byly malé
+Odpověď: B
+Poznámka: IP adresy byly nezávislé na způsobu připojení. CIDR umožnil agregaci – IP adresy se stávají závislými na místě připojení. (slide 200–202)
+---
+Otázka: Jaký je důsledek mechanismu CIDR pro uživatele při změně providera?
+A) Žádný, adresy zůstávají
+B) Uživatelé musí změnit IP adresy svých uzlů
+C) Musí změnit MAC adresy
+D) Musí si zaregistrovat vlastní AS
+Odpověď: B
+Poznámka: Přidělovatelem jsou i provideři (registrovaní u regionálních přidělovatelů) – hierarchické přidělování CIDR bloků. (slide 205–206)
+---
+Otázka: Co CIDR vyřešil a co nikoli?
+A) Zcela odstranil úbytek IP adres
+B) Zpomalil úbytek adres a zredukoval směrovací tabulky, ale příčina nebyla odstraněna a tabulky jsou stále velké – nutná další řešení (AS)
+C) Odstranil potřebu směrovacích tabulek
+D) Nahradil IPv4 za IPv6
+Odpověď: B
+Poznámka: Autonomní systémy zavádí další stupeň agregace směrovacích informací. (slide 204)

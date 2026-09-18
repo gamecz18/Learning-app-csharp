@@ -1,0 +1,87 @@
+Otázka: Jaký protokol se používá pro odesílání zpráv z poštovního klienta na server a mezi poštovními servery?
+A) POP3
+B) IMAP4
+C) SMTP
+D) HTTP
+Odpověď: C
+Poznámka: SMTP = Simple Mail Transfer Protocol. (slide 88)
+---
+Otázka: Na jakém portu probíhá nešifrovaný přenos SMTP?
+A) 25
+B) 110
+C) 143
+D) 465
+Odpověď: A
+Poznámka: SMTP nešifrovaně port 25 (primárně server-server, možno STARTTLS), šifrovaně port 465 (klient-server, vždy šifrovaný). (slide 88–89)
+---
+Otázka: Na jakém portu probíhá vždy šifrovaný přenos SMTP určený pro komunikaci klient-server?
+Odpověď: 465
+Poznámka: Port 465 je určen pro klient-server a je vždy šifrovaný. Port 25 je primárně server-server. (slide 89)
+---
+Otázka: Jak lze šifrovat SMTP komunikaci na portu 25?
+A) Pomocí STARTTLS, pokud je šifrování povoleno na obou stranách
+B) Na portu 25 šifrovat nelze
+C) Pomocí IPsec
+D) Pomocí POP3S
+Odpověď: A
+Poznámka: Přenos na portu 25 může být šifrovaný, pokud je povolen STARTTLS na obou stranách. (slide 89)
+---
+Otázka: Které dva protokoly slouží pro příjem pošty poštovním klientem ze serveru?
+A) SMTP a HTTP
+B) POP3 a IMAP4
+C) FTP a TFTP
+D) SNMP a NTP
+Odpověď: B
+Poznámka: POP3 = Post Office Protocol rev 3, IMAP4 = Internet Message Access Protocol rev 4. (slide 91)
+---
+Otázka: Jaké porty používá POP3 pro nešifrovaný a šifrovaný přenos?
+A) 25 a 465
+B) 110 a 995
+C) 143 a 993
+D) 80 a 443
+Odpověď: B
+Poznámka: POP3: 110 nešifrovaný, 995 šifrovaný. IMAP4: 143 nešifrovaný, 993 šifrovaný. (slide 91)
+---
+Otázka: Jaké porty používá IMAP4 pro nešifrovaný a šifrovaný přenos?
+A) 110 a 995
+B) 143 a 993
+C) 25 a 465
+D) 21 a 22
+Odpověď: B
+Poznámka: IMAP4: 143 nešifrovaný, 993 šifrovaný. (slide 91)
+---
+Otázka: Na jakém portu běží šifrovaný POP3?
+Odpověď: 995
+Poznámka: POP3 nešifrovaný 110, šifrovaný 995. (slide 91)
+---
+Otázka: Na jakém portu běží šifrovaný IMAP4?
+Odpověď: 993
+Poznámka: IMAP4 nešifrovaný 143, šifrovaný 993. (slide 91)
+---
+Otázka: Co udělá POP3 ve výchozím nastavení se zprávou na serveru po jejím stažení?
+A) Ponechá ji na serveru
+B) Smaže ji ze serveru
+C) Označí ji jako přečtenou
+D) Přesune ji do archivu
+Odpověď: B
+Poznámka: POP3 ve výchozím nastavení po stažení zprávu na serveru smaže. IMAP4 ji ponechá. (slide 91)
+---
+Otázka: Jaká je hlavní výhoda IMAP4 oproti POP3?
+A) Je rychlejší
+B) Ponechá zprávy na serveru, takže lze mít stejný stav zpráv na více klientech
+C) Nepotřebuje přihlašovací jméno a heslo
+D) Umí odesílat poštu
+Odpověď: B
+Poznámka: IMAP4 po stažení zprávu ponechá na serveru; smazání na jednom klientu se projeví na serveru i na všech ostatních klientech. (slide 93)
+---
+Otázka: Co se stane u IMAP4, když uživatel smaže zprávu na jednom z klientů?
+A) Zpráva zůstane na serveru i na ostatních klientech
+B) Zpráva se smaže na serveru a při připojení i na všech dalších klientech (lze ale nastavit i mazání jen lokálně)
+C) Zpráva se přesune do POP3 schránky
+D) Server odešle upozornění správci
+Odpověď: B
+Poznámka: Při vymazání na kterémkoliv klientu se zpráva maže na serveru a bezprostředně na všech dalších klientech. Lze nastavit mazání jen na konkrétním klientovi. (slide 93)
+---
+Otázka: Na jakém principu je založena elektronická pošta?
+Odpověď: klient-server | klient server | client-server
+Poznámka: E-mail je založen na principu klient-server. Proti neoprávněnému použití je chráněna přihlašovacím jménem a heslem. (slide 88)

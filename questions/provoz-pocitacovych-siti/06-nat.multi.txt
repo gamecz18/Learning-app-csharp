@@ -1,0 +1,95 @@
+Otázka: Co je NAT?
+A) Network Address Translator – překládá („mění za chodu“) IP adresy na rozhraní privátní sítě a Internetu
+B) Network Access Terminal – koncové zařízení sítě
+C) Name Address Table – tabulka DNS jmen
+D) Network Authentication Token – ověřovací token
+Odpověď: A
+Poznámka: NAT vznikl 1994 (RFC 1631), překládá lokální (privátní, RFC 1918) adresy na veřejné (unikátní). (slide 96)
+---
+Otázka: Ve kterém RFC jsou definovány privátní (vícenásobně použitelné) IP adresy?
+A) RFC 1531
+B) RFC 1631
+C) RFC 1918
+D) RFC 2616
+Odpověď: C
+Poznámka: RFC 1918 (1996) = privátní adresy, RFC 1631 = NAT, RFC 1531 = DHCP. (slide 96)
+---
+Otázka: Ve kterém roce vznikl NAT?
+Odpověď: 1994
+Poznámka: NAT 1994, RFC 1631. (slide 96)
+---
+Otázka: Které z tvrzení o NATu je pravdivé?
+A) NAT vždy šetří veřejné IP adresy bez ohledu na typ
+B) NAT poskytuje zabezpečení – privátní adresy „nejsou vidět“ ve vnější síti
+C) NAT lze provozovat pouze na dedikovaném HW
+D) NAT pracuje pouze s IPv6
+Odpověď: B
+Poznámka: NAT šetří IP adresy jen u některých typů (ne u statického 1:1). Je součástí proxyserverů, routerů, AP. Příklady: Linux IPTables, Windows WinRoute. (slide 96)
+---
+Otázka: Jaký příklad softwarového NATu pro Linux je uveden ve skriptech?
+A) WinRoute
+B) IPTables
+C) pfSense
+D) Squid
+Odpověď: B
+Poznámka: Linux – IPTables, Windows – WinRoute. (slide 96)
+---
+Otázka: Jaké vlastnosti má statický NAT 1:1?
+A) Privátní adresy pevně přiřazeny k vnějším, porty se nemění, nešetří veřejné adresy, privátní adresy mohou být přístupné z Internetu
+B) Všechny privátní adresy jsou překládány na jednu veřejnou adresu
+C) Privátní adresy se přiřazují dynamicky, šetří veřejné adresy
+D) Mění se čísla portů a šetří se adresy
+Odpověď: A
+Poznámka: Statický NAT 1:1 – pevné přiřazení, porty beze změny, nešetří adresy, vnitřní zařízení mohou být dostupná zvenku. (slide 97)
+---
+Otázka: Jak se liší dynamický NAT 1:1 od statického NAT 1:1?
+A) Dynamický mění čísla portů
+B) Dynamický přiřazuje privátní adresy k vnějším dynamicky, může šetřit veřejné adresy (pokud je jich méně), privátní adresy nejsou přístupné z Internetu
+C) Dynamický se používá jen pro IPv6
+D) Není mezi nimi rozdíl
+Odpověď: B
+Poznámka: Dynamický NAT 1:1 – porty se nemění, může šetřit adresy, není přístup zvenku. (slide 97)
+---
+Otázka: Jak se jinak označuje NAT 1:N?
+Odpověď: PAT | Port Address Translator | Port Address Translation
+Poznámka: NAT 1:N = PAT (Port Address Translator) – všechny privátní adresy jsou překládány na 1 vnější adresu (adresa síťové karty do Internetu). (slide 98)
+---
+Otázka: Kdy PAT (NAT 1:N) mění číslo zdrojového portu?
+A) Vždy u každého paketu
+B) Když odchází 2 a více paketů se stejným zdrojovým portem od různých zařízení, aniž by se vrátily odpovědi
+C) Nikdy, porty se u PAT nemění
+D) Pouze u UDP
+Odpověď: B
+Poznámka: Cisco směrovač připočte ke zdrojovému portu 1 (např. 50000 → 50001). Pokud kolize nenastane, port se nemění. (slide 98)
+---
+Otázka: Jak lze u PAT zpřístupnit server na privátní adrese z Internetu?
+A) Pomocí port forwardingu nebo příkazů na směrovači
+B) Není to možné
+C) Pomocí DHCP
+D) Pomocí VLAN
+Odpověď: A
+Poznámka: Port forwarding propojí vnitřní adresu s veřejnou adresou v Internetu. (slide 98)
+---
+Otázka: Který typ NATu nešetří veřejné IP adresy?
+A) Statický NAT 1:1
+B) Dynamický NAT 1:1
+C) PAT
+D) Všechny typy šetří
+Odpověď: A
+Poznámka: Statický NAT 1:1 nešetří veřejné adresy – každá privátní má pevně svou veřejnou. (slide 97)
+---
+Otázka: Jaký záznam vznikne v NAT tabulce při NAT 1:1, když zařízení 192.168.1.22 posílá paket do Internetu a je přeloženo na 195.75.16.75?
+A) 195.75.16.75/192.168.1.22
+B) 192.168.1.1/195.75.16.65
+C) 192.168.1.22:50000/195.75.16.65:50001
+D) Žádný, NAT 1:1 tabulku nepoužívá
+Odpověď: A
+Poznámka: Při odpovědi z Internetu se podle záznamu v NAT tabulce přeloží veřejná cílová adresa 195.75.16.75 zpět na 192.168.1.22. (slide 99)
+---
+Otázka: V příkladu PAT je paket ze zdroje 192.168.1.22:50000 přeložen na 195.75.16.65:50001. Jak vypadá odpověď z www serveru 194.196.10.43 před překladem zpět?
+A) zdroj 194.196.10.43:80, cíl 195.75.16.65:50001
+B) zdroj 194.196.10.43:80, cíl 192.168.1.22:50000
+C) zdroj 195.75.16.65:50001, cíl 194.196.10.43:80
+D) zdroj 192.168.1.22:50000, cíl 194.196.10.43:80
+Odpověď: A
+Poznámka: Odpověď přijde na veřejnou adresu a port, NAT ji podle NAT/PAT tabulky přeloží na 192.168.1.22:50000. (slide 101, 103)

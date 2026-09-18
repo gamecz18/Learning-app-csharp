@@ -1,0 +1,75 @@
+Otázka: K čemu slouží VPN?
+A) K logickému rozdělení LAN
+B) Ke vzájemnému propojení počítačů nebo celých sítí pomocí veřejné (nedůvěryhodné) sítě, např. Internetu
+C) K překladu adres
+D) K přidělování IP adres
+Odpověď: B
+Poznámka: VPN = Virtual Private Network. Síťový tunel = virtuální linka mezi počítači/sítěmi, komunikace jako v uzavřené privátní síti. (slide 118)
+---
+Otázka: Které protokoly se používají pro VPN na linkové vrstvě?
+A) IPsec a GRE
+B) PPTP a L2TP
+C) SSL a TLS
+D) SMTP a POP3
+Odpověď: B
+Poznámka: Linková vrstva: PPTP (Point-to-Point Tunneling Protocol) a L2TP (Layer 2 Tunneling Protocol), přenos dat po Ethernetu. (slide 119)
+---
+Otázka: Které protokoly se používají pro VPN na síťové (internetové) vrstvě?
+A) PPTP a L2TP
+B) IPoverIP, IPsec a GRE
+C) SSL a TLS
+D) HTTP a HTTPS
+Odpověď: B
+Poznámka: GRE (Generic Routing Encapsulation) vyvinulo Cisco. (slide 120)
+---
+Otázka: Kdo vyvinul protokol GRE?
+Odpověď: Cisco
+Poznámka: GRE = Generic Routing Encapsulation, vyvinulo Cisco, používá se pro VPN na síťové vrstvě. (slide 120)
+---
+Otázka: Které protokoly se používají pro VPN na transportní a aplikační vrstvě?
+A) IPsec a GRE
+B) SSL a jeho nástupce TLS
+C) PPTP a L2TP
+D) IPoverIP
+Odpověď: B
+Poznámka: SSL (Secure Socket Layer) a nástupce TLS (Transport Layer Security). SSL 3.0 a TLS 1.0 jsou v zásadě stejné, ale navzájem nespolupracují. (slide 120)
+---
+Otázka: Jaký je vztah mezi SSL 3.0 a TLS 1.0?
+A) Jsou zcela odlišné a nesouvisející protokoly
+B) Jsou v zásadě stejné s drobnými rozdíly, ale navzájem nespolupracují
+C) TLS 1.0 je starší než SSL 3.0
+D) Jsou plně kompatibilní
+Odpověď: B
+Poznámka: Mezi SSL 3.0 a TLS 1.0 jsou drobné rozdíly, v zásadě jsou stejné, i když nespolupracují. (slide 120)
+---
+Otázka: Co plní funkci VPN „serveru“ při vzdáleném připojení do firmy?
+A) Pouze dedikovaný VPN koncentrátor
+B) VPN koncentrátor, router nebo firewall (včetně „chytrých“ firewallů) – plní funkci síťové brány, zajišťuje zabezpečení a šifrování
+C) DNS server
+D) DHCP server
+Odpověď: B
+Poznámka: VPN server = síťová brána zprostředkovávající připojení, zabezpečení a šifrování. K němu se připojují VPN klienti z Internetu. (slide 123)
+---
+Otázka: Co znamená zkratka POP v kontextu propojení sítí pomocí VPN?
+A) Post Office Protocol
+B) Point Of Presence
+C) Private Overlay Path
+D) Packet Over Port
+Odpověď: B
+Poznámka: POP = Point-Of-Presence u propojení sítí pomocí VPN. (slide 125)
+---
+Otázka: Co je síťový tunel?
+A) Fyzický kabel mezi dvěma budovami
+B) Virtuální linka vytvořená prostřednictvím standardního síťového spojení, v rámci které se navazují další síťová spojení
+C) Port na přepínači
+D) Záznam v DNS
+Odpověď: B
+Poznámka: Tunel = virtuální linka mezi dvěma počítači, počítačem a sítí nebo sítěmi. (slide 118)
+---
+Otázka: Na kterých vrstvách TCP/IP modelu lze realizovat VPN?
+A) Pouze na síťové vrstvě
+B) Na linkové, síťové (internetové) i transportní/aplikační vrstvě
+C) Pouze na aplikační vrstvě
+D) Pouze na fyzické vrstvě
+Odpověď: B
+Poznámka: Linková (PPTP, L2TP), síťová (IPoverIP, IPsec, GRE), transportní/aplikační (SSL/TLS). (slide 119–120)

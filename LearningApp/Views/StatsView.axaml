@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.StatsView"
+             x:DataType="vm:StatsViewModel">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Margin="28,22" Spacing="16">
+
+            <Border Classes="hero">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Grid.Column="0" Text="📊" FontSize="32" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Classes="h1 onaccent" Text="Statistiky"/>
+                            <TextBlock Classes="onaccent-muted" Text="{Binding OverallText}"/>
+                        </StackPanel>
+                        <Button Grid.Column="2" Classes="ghost" Content="◀ Menu" Command="{Binding BackCommand}" Padding="14,9" VerticalAlignment="Center"/>
+                    </Grid>
+                    <WrapPanel>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipAnswers}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipAccuracy}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipSeen}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipDue}"/></Border>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Leitner boxes -->
+            <Border Classes="card stripe-purple">
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="h2" FontSize="16" Text="Rozložení do boxů (opakování s rozestupy)"/>
+                    <ItemsControl ItemsSource="{Binding BoxRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BoxRow">
+                                <Grid ColumnDefinitions="150,*,50" Margin="0,3" ColumnSpacing="10">
+                                    <TextBlock Grid.Column="0" Classes="body" FontSize="13" Text="{Binding Label}" VerticalAlignment="Center"/>
+                                    <ProgressBar Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding Percent}"
+                                                 Foreground="{Binding Accent}" Height="12" CornerRadius="6" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Classes="body" Text="{Binding Count}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Topics -->
+            <Border Classes="card stripe-blue">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="h2" FontSize="16" Text="Podle témat"/>
+                    <Grid ColumnDefinitions="Auto,*,90,90,110,90" ColumnSpacing="8" Margin="0,4,0,2">
+                        <TextBlock Grid.Column="1" Classes="tag" Text="Téma"/>
+                        <TextBlock Grid.Column="2" Classes="tag" Text="Viděno" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="3" Classes="tag" Text="Naučeno" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Classes="tag" Text="Úspěšnost" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="5" Classes="tag" Text="K opakování" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding TopicRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TopicStatsRow">
+                                <Grid ColumnDefinitions="Auto,*,90,90,110,90" ColumnSpacing="8" Margin="0,4">
+                                    <Border Grid.Column="0" Width="5" Height="18" CornerRadius="3" Background="{Binding Accent}" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="1" Spacing="3">
+                                        <TextBlock Classes="body" Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding LearnedPercent}" Height="5" CornerRadius="3" Classes="blue"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Classes="body" Text="{Binding SeenText}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Classes="body" Text="{Binding LearnedText}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="4" Classes="body" Text="{Binding AccuracyText}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                               Classes.score-good="{Binding IsGood}" Classes.score-ok="{Binding IsOk}" Classes.score-bad="{Binding IsBad}"/>
+                                    <TextBlock Grid.Column="5" Classes="body" Text="{Binding DueText}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Hardest questions -->
+            <Border Classes="card stripe-red" IsVisible="{Binding HasHard}">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="h2" FontSize="16" Text="Nejtěžší otázky"/>
+                    <ItemsControl ItemsSource="{Binding HardRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HardQuestionRow">
+                                <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,5" ColumnSpacing="10">
+                                    <Border Grid.Column="0" Width="5" Height="30" CornerRadius="3" Background="{Binding Accent}" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock Classes="tag" Text="{Binding Topic}"/>
+                                        <TextBlock Classes="body" Text="{Binding Text}"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Classes="body" Text="{Binding CountText}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                <Button Classes="s-red" Content="🗑 Vymazat statistiky" Padding="14,10" Command="{Binding ResetCommand}" IsVisible="{Binding !ConfirmReset}"/>
+                <Button Classes="c-red" Content="Opravdu smazat vše?" Padding="14,10" Command="{Binding ResetCommand}" IsVisible="{Binding ConfirmReset}"/>
+                <Button Content="Zrušit" Padding="14,10" Command="{Binding CancelResetCommand}" IsVisible="{Binding ConfirmReset}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
