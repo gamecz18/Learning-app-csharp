@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.QuizView"
+             x:DataType="vm:QuizViewModel"
+             Focusable="True">
+
+    <Grid RowDefinitions="Auto,*,Auto" MaxWidth="860" Margin="28,20">
+
+        <!-- Coloured header band -->
+        <Border Grid.Row="0" Classes="hero hero-slim" Classes.hero-exam="{Binding IsExam}">
+            <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Classes="h2 onaccent" Text="{Binding Title}"/>
+                        <TextBlock Classes="onaccent-muted" FontSize="12" Text="{Binding TopicText}"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Classes="chip" VerticalAlignment="Center">
+                        <TextBlock Classes="onaccent" FontSize="13" Text="{Binding AnsweredSummary}"/>
+                    </Border>
+                    <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center" IsVisible="{Binding HasTimer}"
+                            Background="#33000000">
+                        <TextBlock Classes="onaccent" FontSize="15" FontWeight="Bold" Text="{Binding TimeText}"/>
+                    </Border>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <ProgressBar Grid.Column="0" Classes="on-accent" Minimum="0" Maximum="100"
+                                 Value="{Binding ProgressValue}" Height="7" CornerRadius="4" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Classes="onaccent-muted" FontSize="12" Text="{Binding ProgressText}" VerticalAlignment="Center"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Body -->
+        <ScrollViewer Grid.Row="1" Margin="0,16,0,12">
+            <StackPanel Spacing="14">
+                <Border Classes="card stripe-red">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="{Binding QuestionIcon}" FontSize="22" VerticalAlignment="Top"/>
+                        <TextBlock Classes="question" Text="{Binding QuestionText}" MaxWidth="720"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ABCD options -->
+                <ItemsControl ItemsSource="{Binding Options}" IsVisible="{Binding !IsOpen}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OptionItem">
+                            <Border Classes="option"
+                                    Classes.selected="{Binding IsSelected}"
+                                    Classes.correct="{Binding ShowCorrect}"
+                                    Classes.wrong="{Binding ShowWrong}"
+                                    Classes.disabled="{Binding IsLocked}"
+                                    PointerPressed="OnOptionPressed">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17"
+                                            Background="{Binding BadgeBrush}" Margin="0,0,14,0" VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding Letter}" FontWeight="Bold" FontSize="15" Foreground="White"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Classes="body" FontSize="15.5" Text="{Binding Text}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Open answer -->
+                <StackPanel IsVisible="{Binding IsOpen}" Spacing="10">
+                    <TextBox x:Name="AnswerBox" Text="{Binding OpenAnswer}" PlaceholderText="Napiš odpověď a stiskni Enter…"
+                             IsEnabled="{Binding CanEditAnswer}" FontSize="16" Padding="14,11"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsPractice}">
+                        <Button Classes="c-blue" Content="Zkontrolovat" Padding="16,9" Command="{Binding CheckCommand}" IsEnabled="{Binding CanCheck}"/>
+                        <Button Classes="s-green" Content="Přijmout jako správné" Padding="16,9" Command="{Binding OverrideCommand}" IsVisible="{Binding ShowOverride}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Feedback -->
+                <Border Classes="card" IsVisible="{Binding HasFeedback}"
+                        Classes.stripe-green="{Binding IsFeedbackCorrect}"
+                        Classes.stripe-red="{Binding !IsFeedbackCorrect}">
+                    <TextBlock Classes="body" FontSize="16" Text="{Binding FeedbackText}"
+                               Classes.correct="{Binding IsFeedbackCorrect}" Classes.wrong="{Binding !IsFeedbackCorrect}"/>
+                </Border>
+
+                <Border Classes="note" IsVisible="{Binding HasNote}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="📌" VerticalAlignment="Top"/>
+                        <TextBlock Classes="body" Text="{Binding NoteText}" MaxWidth="700"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+            <Button Grid.Column="0" Content="◀ Předchozí" Command="{Binding PreviousCommand}" IsEnabled="{Binding CanGoBack}" Padding="16,10"/>
+            <Button Grid.Column="2" Classes="s-red" Content="Ukončit" Command="{Binding QuitCommand}" Padding="16,10"/>
+            <Button Grid.Column="3" Classes="c-red" Content="{Binding NextText}" Command="{Binding NextCommand}"
+                    IsEnabled="{Binding CanGoNext}" Padding="20,10" MinWidth="140" FontWeight="SemiBold"/>
+        </Grid>
+    </Grid>
+</UserControl>

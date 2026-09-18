@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.MenuView"
+             x:DataType="vm:MenuViewModel">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="820" Margin="28,22" Spacing="16">
+
+            <!-- Hero band -->
+            <Border Classes="hero">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Grid.Column="0" Text="🎓" FontSize="38" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Classes="h1 onaccent" Text="Learning App"/>
+                            <TextBlock Classes="onaccent-muted" Text="{Binding StatsText}"/>
+                        </StackPanel>
+                        <Button Grid.Column="2" Classes="ghost" Content="📁 Témata" Padding="14,9"
+                                Command="{Binding ShowFileSelectionCommand}" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <WrapPanel>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipQuestions}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipTopics}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipDue}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipWeak}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipLearned}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding ChipAccuracy}"/></Border>
+                    </WrapPanel>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Classes="onaccent-muted" FontSize="12" Text="Postup učení (otázky v boxu 3 a výš)"/>
+                        <ProgressBar Classes="on-accent" Minimum="0" Maximum="100" Value="{Binding LearnedPercent}" Height="8" CornerRadius="4"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="wrong" Text="{Binding Message}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <!-- Učení -->
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="2,6,0,0">
+                <Border Classes="section-bar" Background="{StaticResource AccentRed}"/>
+                <TextBlock Classes="h2" Text="Učení" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button Classes="big c-red" Content="🔁  Opakovat, co je dnes na řadě"
+                    Command="{Binding StartDueCommand}" IsEnabled="{Binding HasDue}"/>
+            <Grid ColumnDefinitions="*,10,*">
+                <Button Grid.Column="0" Classes="big c-amber" Content="🎯  Slabé otázky"
+                        Command="{Binding StartWeakCommand}" IsEnabled="{Binding HasWeak}"/>
+                <Button Grid.Column="2" Classes="big c-purple" Content="🃏  Kartičky"
+                        Command="{Binding StartFlashcardsCommand}" IsEnabled="{Binding HasQuestions}"/>
+            </Grid>
+
+            <!-- Procvičování -->
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="2,10,0,0">
+                <Border Classes="section-bar" Background="{StaticResource AccentBlue}"/>
+                <TextBlock Classes="h2" Text="Procvičování" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,10,*,10,*">
+                <Button Grid.Column="0" Classes="big c-blue" Content="📚  Všechny"
+                        Command="{Binding StartAllCommand}" IsEnabled="{Binding HasQuestions}"/>
+                <Button Grid.Column="2" Classes="big s-teal" Content="🔤  Jen ABCD"
+                        Command="{Binding StartAbcdCommand}" IsEnabled="{Binding HasAbcd}"/>
+                <Button Grid.Column="4" Classes="big s-green" Content="📝  Jen otevřené"
+                        Command="{Binding StartOpenCommand}" IsEnabled="{Binding HasOpen}"/>
+            </Grid>
+            <Button Classes="big c-wine" Content="⏱  Zkouška nanečisto (bez nápovědy, s časem)"
+                    Command="{Binding ShowExamSetupCommand}" IsEnabled="{Binding HasQuestions}"/>
+
+            <!-- Přehledy -->
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="2,10,0,0">
+                <Border Classes="section-bar" Background="{StaticResource AccentTeal}"/>
+                <TextBlock Classes="h2" Text="Přehledy" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,10,*">
+                <Button Grid.Column="0" Classes="big s-blue" Content="📖  Prohlížet otázky"
+                        Command="{Binding ShowBrowseCommand}" IsEnabled="{Binding HasQuestions}"/>
+                <Button Grid.Column="2" Classes="big s-purple" Content="📊  Statistiky"
+                        Command="{Binding ShowStatsCommand}"/>
+            </Grid>
+
+            <!-- Nastavení -->
+            <Border Classes="card stripe-teal" Margin="0,10,0,0">
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="h2" Text="Nastavení kola" FontSize="16"/>
+                    <TextBlock Classes="muted" Text="{Binding SelectionText}"/>
+                    <TextBlock Classes="muted" Text="{Binding AccuracyText}"/>
+                    <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="10">
+                        <CheckBox Grid.Column="0" Content="Míchat otázky" IsChecked="{Binding ShuffleQuestions}"/>
+                        <CheckBox Grid.Column="1" Content="Míchat odpovědi A–D" IsChecked="{Binding ShuffleOptions}"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock Classes="body" Text="Otázek v kole (0 = vše):" VerticalAlignment="Center"/>
+                            <NumericUpDown Value="{Binding QuestionsPerRound}" Minimum="0" Maximum="1000" Increment="5" Width="120" FormatString="0"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Classes="tag" Text="{Binding DirectoryText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                        <Button Grid.Column="1" Content="Změnit složku…" Click="OnChangeDirectoryClick"/>
+                        <Button Grid.Column="2" Content="Znovu načíst" Command="{Binding ReloadCommand}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Classes="tag" HorizontalAlignment="Center" Margin="0,4,0,0"
+                       Text="V kvízu: A–D nebo 1–4 = odpověď · Enter = zkontrolovat / další · ← → navigace · Esc = zpět"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

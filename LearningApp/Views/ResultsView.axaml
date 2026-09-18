@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.ResultsView"
+             x:DataType="vm:ResultsViewModel">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="800" Margin="28,22" Spacing="16">
+
+            <Border Classes="hero">
+                <StackPanel Spacing="12" HorizontalAlignment="Center">
+                    <TextBlock Classes="onaccent-muted" Text="{Binding Title}" HorizontalAlignment="Center"/>
+                    <TextBlock Classes="onaccent" FontSize="52" FontWeight="Bold" Text="{Binding PercentText}" HorizontalAlignment="Center"/>
+                    <TextBlock Classes="onaccent" FontSize="18" Text="{Binding ScoreText}" HorizontalAlignment="Center"/>
+                    <ProgressBar Classes="on-accent" Minimum="0" Maximum="100" Value="{Binding Percent}" Height="10" Width="380" CornerRadius="5"/>
+                    <TextBlock Classes="onaccent" FontSize="17" Text="{Binding Verdict}" HorizontalAlignment="Center"/>
+                    <WrapPanel HorizontalAlignment="Center">
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding CorrectCountText}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding WrongCountText}"/></Border>
+                        <Border Classes="chip"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding TimeText}"/></Border>
+                        <Border Classes="chip" IsVisible="{Binding HasSkipped}"><TextBlock Classes="onaccent" FontSize="13" Text="{Binding SkippedText}"/></Border>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card stripe-blue" IsVisible="{Binding HasMultipleTopics}">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="h2" FontSize="16" Text="Podle témat"/>
+                    <ItemsControl ItemsSource="{Binding TopicRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TopicRow">
+                                <Grid ColumnDefinitions="Auto,*,140,70" Margin="0,4" ColumnSpacing="10">
+                                    <Border Grid.Column="0" Width="5" Height="18" CornerRadius="3" Background="{Binding Accent}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Classes="body" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                    <ProgressBar Grid.Column="2" Minimum="0" Maximum="100" Value="{Binding Percent}" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                                 Classes.good="{Binding IsGood}" Classes.ok="{Binding IsOk}" Classes.bad="{Binding IsBad}"/>
+                                    <TextBlock Grid.Column="3" Classes="body" Text="{Binding CountText}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,10,*">
+                <Button Grid.Column="0" Classes="big c-red" Content="🎯  Zopakovat chybné" Command="{Binding RetryWrongCommand}" IsEnabled="{Binding HasWrong}"/>
+                <Button Grid.Column="2" Classes="big s-red" Content="❌  Projít chyby" Command="{Binding ReviewWrongCommand}" IsEnabled="{Binding HasWrong}"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,10,*">
+                <Button Grid.Column="0" Classes="big s-blue" Content="📋  Projít všechny odpovědi" Command="{Binding ReviewAllCommand}"/>
+                <Button Grid.Column="2" Classes="big s-teal" Content="🔄  Spustit znovu" Command="{Binding RetryAllCommand}"/>
+            </Grid>
+            <Button Classes="big c-wine" Content="🏠  Zpět do menu" Command="{Binding MenuCommand}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

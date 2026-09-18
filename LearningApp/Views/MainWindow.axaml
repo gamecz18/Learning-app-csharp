@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LearningApp.ViewModels"
+        x:Class="LearningApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/app.ico"
+        Title="Learning App"
+        Width="1040" Height="760"
+        MinWidth="760" MinHeight="560"
+        Background="{DynamicResource AppBackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+
+    <ContentControl Content="{Binding CurrentPage}" />
+
+</Window>

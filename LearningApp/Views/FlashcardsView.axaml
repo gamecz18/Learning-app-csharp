@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             x:Class="LearningApp.Views.FlashcardsView"
+             x:DataType="vm:FlashcardsViewModel"
+             Focusable="True">
+
+    <Grid RowDefinitions="Auto,*,Auto" MaxWidth="860" Margin="28,20">
+
+        <Border Grid.Row="0" Classes="hero hero-slim hero-flash">
+            <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Classes="h2 onaccent" Text="{Binding Title}"/>
+                        <TextBlock Classes="onaccent-muted" FontSize="12" Text="{Binding TopicText}"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Classes="chip" VerticalAlignment="Center">
+                        <TextBlock Classes="onaccent" FontSize="13" Text="{Binding BoxText}"/>
+                    </Border>
+                    <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center">
+                        <TextBlock Classes="onaccent" FontSize="13" Text="{Binding ProgressText}"/>
+                    </Border>
+                </Grid>
+                <ProgressBar Classes="on-accent" Minimum="0" Maximum="100" Value="{Binding ProgressValue}" Height="7" CornerRadius="4"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="0,16,0,12">
+            <StackPanel Spacing="14">
+
+                <Border Classes="card stripe-purple" IsVisible="{Binding IsFinished}">
+                    <StackPanel Spacing="14">
+                        <TextBlock Classes="h2" Text="{Binding SummaryText}"/>
+                        <Button Classes="big c-purple" Content="🔁  Zopakovat, co jsem nevěděl/a"
+                                Command="{Binding RepeatUnknownCommand}" IsVisible="{Binding HasUnknown}"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Spacing="14" IsVisible="{Binding !IsFinished}">
+                    <Border Classes="card stripe-purple" Padding="24" MinHeight="150">
+                        <StackPanel Spacing="14">
+                            <TextBlock Classes="question" FontSize="21" Text="{Binding FrontText}"/>
+                            <TextBlock Classes="muted" Text="{Binding OptionsText}" IsVisible="{Binding HasOptions}" FontSize="14"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Classes="big c-purple" Content="👁  Ukázat odpověď  (Enter / mezerník)"
+                            Command="{Binding RevealCommand}" IsVisible="{Binding !IsRevealed}"/>
+
+                    <StackPanel Spacing="14" IsVisible="{Binding IsRevealed}">
+                        <Border Classes="card stripe-green" Padding="20">
+                            <TextBlock Classes="question" Foreground="#2E9E4F" Text="{Binding BackText}"/>
+                        </Border>
+                        <Border Classes="note" IsVisible="{Binding HasNote}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="📌" VerticalAlignment="Top"/>
+                                <TextBlock Classes="body" Text="{Binding NoteText}" MaxWidth="700"/>
+                            </StackPanel>
+                        </Border>
+                        <Grid ColumnDefinitions="*,10,*">
+                            <Button Grid.Column="0" Classes="big c-red" Content="❌  Nevěděl/a jsem  (1)" Command="{Binding UnknownCommand}"/>
+                            <Button Grid.Column="2" Classes="big c-green" Content="✅  Věděl/a jsem  (2)" Command="{Binding KnownCommand}"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Classes="s-purple" Content="◀ Zpět do menu" Command="{Binding BackCommand}" Padding="16,10" HorizontalAlignment="Left"/>
+    </Grid>
+</UserControl>

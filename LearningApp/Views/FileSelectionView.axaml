@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LearningApp.ViewModels"
+             xmlns:m="using:LearningApp.Models"
+             x:Class="LearningApp.Views.FileSelectionView"
+             x:DataType="vm:FileSelectionViewModel">
+
+    <Grid RowDefinitions="Auto,*,Auto" MaxWidth="820" Margin="28,20">
+
+        <StackPanel Grid.Row="0" Spacing="12">
+            <Border Classes="hero hero-slim">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <TextBlock Grid.Column="0" Text="📁" FontSize="26" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Classes="h2 onaccent" Text="Výběr témat"/>
+                        <TextBlock Classes="onaccent-muted" FontSize="12" Text="Zaškrtni soubory, ze kterých se berou otázky. Výběr se pamatuje."/>
+                    </StackPanel>
+                    <Button Grid.Column="2" Classes="ghost" Content="Vybrat vše" Command="{Binding SelectAllCommand}" Padding="12,8" VerticalAlignment="Center"/>
+                    <Button Grid.Column="3" Classes="ghost" Content="Zrušit výběr" Command="{Binding DeselectAllCommand}" Padding="12,8" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Classes="wrong" Text="Nebyly nalezeny žádné soubory s otázkami (*.single.txt, *.multi.txt)."
+                       IsVisible="{Binding !HasFiles}"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="0,14">
+            <ItemsControl ItemsSource="{Binding Files}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="m:QuestionFile">
+                        <Border Classes="card" Margin="0,4" Padding="14,10" BorderThickness="5,1,1,1" BorderBrush="{Binding Accent}">
+                            <CheckBox IsChecked="{Binding IsSelected}">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Classes="body" Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                    <TextBlock Classes="tag" Text="{Binding CountText}"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Classes="big c-red" Content="✔  Potvrdit a zpět do menu" Command="{Binding ConfirmCommand}"/>
+    </Grid>
+</UserControl>
