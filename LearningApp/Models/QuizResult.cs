@@ -24,8 +24,8 @@ public sealed class QuizResult
     public required Question Question { get; init; }
     /// <summary>What the user answered, in a human readable form ("B) text" or the typed text). Empty when skipped.</summary>
     public required string GivenAnswer { get; init; }
-    /// <summary>Original option letter chosen (ABCD) or null.</summary>
-    public string? GivenLetter { get; init; }
+    /// <summary>Option letters chosen (original letters from the file); empty for open questions.</summary>
+    public IReadOnlyList<string> GivenLetters { get; init; } = [];
     public required bool IsCorrect { get; init; }
     public bool WasOverridden { get; init; }
     public bool WasSkipped => string.IsNullOrEmpty(GivenAnswer);

@@ -1,0 +1,300 @@
+Otázka: Na obrázku je nakreslena struktura:
+Obrázek: obrazky/q040.png
+A) synchronizačních kanálů
+B) provozních kanálů
+C) signalizačních kanálů
+D) zpětnovazebních kanálů
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 40 (str. 6).
+---
+Otázka: Jak se jmenuje DNS služba pod UNIXem?
+A) BIND
+B) DNS
+C) RESOLV
+D) NAMED
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 53 (str. 8).
+---
+Otázka: Pokud DNS server sám nezná odpověď na DNS dotaz a klientovi posílá odkaz na další DNS server, jedná se o ... postup (slovo v kladném významu):
+Odpověď: iterativní
+Poznámka: Otázka z testu PPS, č. 54 (str. 8).
+---
+Otázka: Jak se jmenuje démon na Linuxu, který zabezpečuje DNS server:
+A) NAMED
+B) BIND
+C) RESOLV
+D) DNS
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 55 (str. 8).
+---
+Otázka: DNS resolver je obsažen:
+A) jen na DNS serveru
+B) jen na kořenových DNS serverech
+C) jen na pracovní stanici v DNS systému
+D) na DNS serveru i na pracovní stanci v DNS systému
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 56 (str. 8).
+---
+Otázka: Pokud DNS server nezná odpověď na DNS dotaz, ale sám se ujme jeho vyřízení a klientovi posílá až výslednou odpověď, jedná se o ... postup (slovo v kladném:
+Odpověď: významu): rekurzivní
+Poznámka: Otázka z testu PPS, č. 57 (str. 8).
+---
+Otázka: Jaké typy zón používá BIND 8:
+A) hint
+B) master
+C) slave
+D) primary
+E) secondary
+F) cache
+Odpověď: A, B, C
+Poznámka: Otázka z testu PPS, č. 58 (str. 9).
+---
+Otázka: Z kterých souborů se skládá démon DNS serveru na Linuxu:
+A) host.conf
+B) named.root
+C) hosts
+D) named.local e. named.conf
+E) named.hosts
+F) resolv.conf
+Odpověď: B, D, E
+Poznámka: Otázka z testu PPS, č. 59 (str. 9).
+---
+Otázka: Z kterých souborů se skládá resolver na Linuxu:
+A) hosts
+B) named.conf
+C) hosts.conf
+D) named.local
+E) named.root
+F) named.hosts
+G) resolve.conf
+Odpověď: C, G
+Poznámka: Otázka z testu PPS, č. 60 (str. 9).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na poštovní server v zónovém souboru DNS systému:
+A) MX
+B) PTR
+C) A
+D) SOA
+E) NS
+F) CNAME
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 61 (str. 9).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na DNS server v zónovém souboru DNS systému:
+A) MX
+B) PTR
+C) CNAME
+D) SOA
+E) NS
+F) A
+Odpověď: E
+Poznámka: Otázka z testu PPS, č. 62 (str. 9).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na IP adresu v zónovém souboru DNS systému:
+A) MX
+B) NS
+C) SOA
+D) PTR
+E) CNAME
+F) A
+Odpověď: F
+Poznámka: Otázka z testu PPS, č. 63 (str. 10).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na hlavičku v zónovém souboru DNS systému:
+A) A
+B) CNAME
+C) SOA
+D) NS
+E) PTR
+F) MX
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 64 (str. 10).
+---
+Otázka: Které typy informací obsahuje hlavička (SOA) zónového souboru služby BIND na Linuxu:
+A) sériové číslo
+B) délku intervalu, po kterém musí být údaj ze zónového souboru odstraněn z cache serverů
+C) délku intervalu, po kterém zruší sekundární server doménu, pokud se mu nepodařilo spojit s primárním serverem
+D) délku intervalu, pro opakovaný pokus o kontakt s primárním serverem
+E) délku intervalu, po kterém si má sekundární server zjistit na primárním, jestli nedošlo ke změnám v doméně
+F) e-mailovou adresu správce domény
+G) jméno primárního serveru pro doménu
+Odpověď: A, B, C, D, E, F, G
+Poznámka: Otázka z testu PPS, č. 65 (str. 10).
+---
+Otázka: Rekurzivní postup vyřízení DNS dotazu má v porovnání s iterativním tyto vlastnosti (usuzujte dle typického stavu dotazování na Internetu):
+A) tazatel si nemůže uložit získanou odpověď do Cache paměti
+B) opakované dotazy nezpůsobují vyšší síťový provoz v Internetu
+C) tazatel si může uložit získanou odpověď do Cache paměti
+D) opakované dotazy způsobují vyšší síťový provoz v Internetu
+E) více zatěžuje dotazovaný DNS server
+F) méně zatěžuje dotazovaný DNS server
+Odpověď: B, C, E
+Poznámka: Otázka z testu PPS, č. 66 (str. 10).
+---
+Otázka: Iterativní postup vyřízení DNS dotazu má v porovnání s rekurzivním tyto vlastnosti:
+A) nemůže uložit získanou odpověď do cache paměti
+B) opakované dotazy způsobují vyšší síťový provoz v Internetu
+C) opakované dotazy nezpůsobují vyšší síťový provoz v Internetu d. méně zatěžuje DNS server
+D) více zatěžuje DNS server
+E) může uložit získanou odpověď do cache paměti
+Odpověď: A, B, C
+Poznámka: Otázka z testu PPS, č. 67 (str. 10).
+---
+Otázka: Jaké typy DNS serverů znáte:
+A) záložní
+B) pomocný - caching
+C) primární
+D) sekundární
+Odpověď: B, C, D
+Poznámka: Otázka z testu PPS, č. 68 (str. 11).
+---
+Otázka: Jak se jmenuje sdružení poskytovatelů internetových služeb v ČR, které zajišťuje propojení jejich sítí:
+A) NIC
+B) NIX
+C) FIC
+D) FIX
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 93 (str. 15).
+---
+Otázka: DNS server BIND obsahuje tyto typy souborů:
+A) zónové soubory
+B) HTML soubory
+C) konfigurační soubor
+D) XML soubory
+Odpověď: A, C
+Poznámka: Otázka z testu PPS, č. 107 (str. 18).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na doménové jméno v reverzním zónovém záznamu souboru DNS systému:
+A) MX
+B) PTR
+C) SOA
+D) A
+E) CNAME
+F) NS
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 108 (str. 18).
+---
+Otázka: Jaké topologie používal raný Internet s kořenovými směrovači:
+A) do hvězdy
+B) sběrnicovou
+C) úplnou (mesh)
+D) páteřní
+E) neomezenou
+F) stromovou
+G) kruhovou
+Odpověď: A, B, C, D, F, G
+Poznámka: Otázka z testu PPS, č. 109 (str. 18).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na poštovní server v zónovém souboru DNS systému:
+Odpověď: MX
+Poznámka: Otázka z testu PPS, č. 110 (str. 18).
+---
+Otázka: Základ dynamického doménového jména si mohu zvolit:
+A) Musím použít ještě neexistující základ doménového jména
+B) Dle doménových jmen DDNS (dynamic DNS) poskytovatelů
+C) Libovolně
+D) Musím použít již existující statický základ
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 113 (str. 19).
+---
+Otázka: Níže uvedené řádky patří do:
+Obrázek: obrazky/q116.png
+A) ZÓNOVÉHO SOUBORU PRO PŘÍME PŘEVODY
+B) ZÓNOVÉHO SOUBORU PRO REVERZNÍ PŘEVODY
+C) KONFIGURAČNÍHO SOUBORU NAME SERVERU
+D) KONFIGURAČNÍHO SOUBORU RESOLVERU
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 116 (str. 19).
+---
+Otázka: Níže uvedené řádky patří do:
+Obrázek: obrazky/q117.png
+A) Zónového souboru pro reverzní převody
+B) Konfiguračního souboru resolveru
+C) Konfiguračního souboru name severu
+D) Zónového souboru pro přímé převody
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 117 (str. 19).
+---
+Otázka: Zařízení, která nemají staticko IP adresu (pohybují se po internet):
+A) Nemohoi mít funkční doménové jméno v kterémkoliv okamžiku ×
+B) Mohou mít funkční doménové jméno v kterémkoliv okamžku v DNS i DDNS
+C) Moho mít funkčí doménové jméno v kterémkoliv okamžiku pouze u DNS
+D) Mohou mít funkční doménové jméno v kterémkoliv okamžiku pouze v DDNS (Dynamic DNS)
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 135 (str. 21).
+---
+Otázka: Který příkaz slouží k ověření činnosti DNS serveru:
+A) ipconfig
+B) nslookup
+C) ping
+D) traceroute, tracert
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 143 (str. 23).
+---
+Otázka: Jaký parametr musí správce přidělit k IP adrese koncového zařízení v případě statíckého přidělování sítových parametrů na DHCP (Dynamic Host Configuration Protocol) serveru:
+A) IP adresu DNS serveru
+B) Ip adresu nejbližší brány
+C) ethernetovou adresu nejbližší brány
+D) MAC adresu koncového zařízení
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 147 (str. 24).
+---
+Otázka: Ke které verzi BINDu (Berkeley Internet Name Domain) patří níže uvedené řádky (číslo)? Zone „194.27.81. in-addr.arpa“{ Type slave; File „81.27.194.“; Masters {81.27.194.102.}:
+Obrázek: obrazky/q148.png
+Odpověď: 8
+Poznámka: Otázka z testu PPS, č. 148 (str. 24).
+---
+Otázka: Jakým typem záznamu je popsán odkaz na alias (přezdívku) v zónovém souboru DNS systému:
+Odpověď: CNAME
+Poznámka: Otázka z testu PPS, č. 193 (str. 27).
+---
+Otázka: Která verze BIND na Linuxu je dnes nejnovější (číslo):
+Odpověď: 9
+Poznámka: Otázka z testu PPS, č. 208 (str. 28).
+---
+Otázka: Který příkaz slouží k identifikaci DNS serveru, jež je dotazován Vaším resolverem:
+Odpověď: Nslookup
+Poznámka: Otázka z testu PPS, č. 221 (str. 30).
+---
+Otázka: Který příkaz slouží k ověření činnosti DNS serveru:
+Odpověď: Nslookup
+Poznámka: Otázka z testu PPS, č. 223 (str. 30).
+---
+Otázka: Na uvedeném obrázku fungují dotazy DNS serverů:
+Obrázek: obrazky/q244.png
+Odpověď: lokálního rekurzivně, kořenového iterativně
+Poznámka: Otázka z testu PPS, č. 244 (str. 33).
+---
+Otázka: Níže uvedené řádky patří www.fyzika IN CNAME fyzika pps2000 IN CNAME fyzika astra IN A 195.178.91.130 dulik-pc IN A 195.113.96.28:
+Obrázek: obrazky/q247.png
+Odpověď: K zónovému souboru
+Poznámka: Otázka z testu PPS, č. 247 (str. 34).
+---
+Otázka: Níže uvedené řádky patří zone "96.113.195.in-addr.arpa" { type master; file "195.113.96"; };:
+Obrázek: obrazky/q248.png
+Odpověď: Ke konfiguračnímu souboru name serveru
+Poznámka: Otázka z testu PPS, č. 248 (str. 34).
+---
+Otázka: Pokud DNS server sám nezná odpověď na DNS dotaz a klientovi posílá odkaz na další DNS server, jedná se o ... postup (slovo v kladném významu):
+Odpověď: Iterativní
+Poznámka: Otázka z testu PPS, č. 263 (str. 35).
+---
+Otázka: Zařízení, která nemají statickou IP adresu:
+Odpověď: Nemohou mít funkční doménové jméno v kterémkoliv okamžiku
+Poznámka: Otázka z testu PPS, č. 288 (str. 38).
+---
+Otázka: Které parametry musí přidělit DHCP server koncovému zařízení, aby mohlo pracovat ve více LAN pod protokolem TCP/IP připojením do internetu:
+Odpověď: IP adresa brány · IP adresa DNS serveru · IP adresa
+Poznámka: Otázka z testu PPS, č. 289 (str. 38).
+---
+Otázka: K čemu slouží IMAP4:
+Odpověď: K přenosu elektronické pošty
+Poznámka: Otázka z testu PPS, č. 292 (str. 38).
+---
+Otázka: Když používáme VPN k posílání citlivých firemních dat, tak šifrování:
+Odpověď: By mělo být
+Poznámka: Otázka z testu PPS, č. 321 (str. 40).
+---
+Otázka: Složení olověného akumulátoru:
+Odpověď: XYZ – Pb – XYZ (rovnice obsahující olovo)
+Poznámka: Otázka z testu PPS, č. 337 (str. 41).

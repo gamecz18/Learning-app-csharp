@@ -1,0 +1,63 @@
+Otázka: Jaké typy UPS znáte:
+A) On-line
+B) Buck-line
+C) Boost-line
+D) Off-line
+E) Line-interaktiv
+F) Power-line
+Odpověď: A, D, E
+Poznámka: Otázka z testu PPS, č. 80 (str. 13).
+---
+Otázka: V jakých jednotkách je uváděn výstupní výkon uUPS:
+A) Coulomb
+B) W
+C) VAr
+D) VA
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 81 (str. 13).
+---
+Otázka: Který typ UPS nejlépe stabilizuje podpětí a přepětí, aniž by odebíral energii z akumulátoru:
+A) Boost-line
+B) Off-line
+C) Buck-line
+D) On-line
+E) Power-line
+F) Line-interaktiv
+Odpověď: F
+Poznámka: Otázka z testu PPS, č. 82 (str. 13).
+---
+Otázka: Která UPS má při stejném výstupním výkonu [VA] „největší akumulátor“ a tím pádem i rozměry:
+A) Buck-line
+B) Line-interaktiv
+C) Off-line
+D) Boost-line
+E) On-line
+F) Power-line
+Odpověď: E
+Poznámka: Otázka z testu PPS, č. 104 (str. 17).
+---
+Otázka: Co signalizuje UPS, pokud ji zatížím nad stanovený výstupní výkon:
+Odpověď: Overload
+Poznámka: Otázka z testu PPS, č. 153 (str. 24).
+---
+Otázka: Kolik transformátorů má UPS se systémem AVR:
+Odpověď: 1
+Poznámka: Otázka z testu PPS, č. 203 (str. 28).
+---
+Otázka: Na obrázku vpravo je UPS typu:
+Obrázek: obrazky/q241.png
+Odpověď: On-line
+Poznámka: Otázka z testu PPS, č. 241 (str. 33).
+---
+Otázka: Obvod buck u UPS slouží ke korekci:
+Odpověď: Přepětí
+Poznámka: Otázka z testu PPS, č. 257 (str. 35).
+---
+Otázka: Pokud se u UPS aktivuje bypass, znamená to:
+Odpověď: Přetížení UPS
+Poznámka: Otázka z testu PPS, č. 264 (str. 35).
+---
+Otázka: UPS - na obrázku je znázorněn:
+Obrázek: obrazky/q275.png
+Odpověď: On-Line při vypnutém napájení ze sítě
+Poznámka: Otázka z testu PPS, č. 275 (str. 36).

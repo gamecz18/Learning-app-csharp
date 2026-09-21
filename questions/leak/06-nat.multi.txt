@@ -1,0 +1,82 @@
+Otázka: PAT můžeme popsat takto: PAT = NAT 1:N:
+A) nešetří veřejné adresy
+B) šetří veřejné adresy
+C) všechny privátní adresy jsou překládány na 1 vnější adresu
+D) privátní adresy nemohou být přístupné z vnější sítě
+E) čísla portů se nemění
+F) privátní adresy mohou být přístupné z vnější sítě
+G) mění se i čísla portů
+H) privátní adresy jsou pevně přiřazeny k vnějším adresám
+Odpověď: B, C, D, G
+Poznámka: Otázka z testu PPS, č. 70 (str. 11).
+---
+Otázka: Vnitřní privátní adresy jsou dostupné z vnější sítě u NATu:
+A) u žádného typu NATu
+B) pouze u dynamického NATu 1:1
+C) u všech typů NATu
+D) pouze u statického NATu 1:1
+E) pouze u dynamického NATu 1:N
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 71 (str. 11).
+---
+Otázka: Statický NAT 1:1 můžeme popsat takto:
+A) privátní adresy nemohou být přístupné z vnější sítě
+B) nešetří veřejné adresy
+C) čísla portů se nemění
+D) privátní adresy mohou být přístupné z vnější sítě
+E) mění se i čísla portů
+F) může šetřit veřejné adresy
+G) privátní adresy jsou pevně přiřazeny k vnějším adresám
+H) privátní adresy jsou dynamicky přiřazovány k vnějším adresám
+I) všechny privátní adresy jsou překládány na 1 vnější adresu
+Odpověď: B, C, D, G
+Poznámka: Otázka z testu PPS, č. 72 (str. 11).
+---
+Otázka: NAT můžeme charakterizovat následujícími vlastnostmi:
+A) poskytuje zabezpečení
+B) šetří veřejné IP adresy
+C) NAT je součástí proxyserverů
+D) používá se na rozhraní mezi privátní sítí a veřejným internetem
+Odpověď: A, B, C, D
+Poznámka: Otázka z testu PPS, č. 74 (str. 12).
+---
+Otázka: PAT je:
+A) NAT 1:N
+B) NAT N:1
+C) dynamický NAT 1:1
+D) statický NAT 1:1
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 75 (str. 12).
+---
+Otázka: Jak se jmenuje softwarová součást Windows Microsoft, která realizuje ve Windows NAT (1 slovo):
+Odpověď: WinRoute
+Poznámka: Otázka z testu PPS, č. 150 (str. 24).
+---
+Otázka: Dynamický NAT 1:1 můžeme popsat takto:
+Odpověď: Privátní adresy jsou dynamicky přiřazovány k vnějším adresám · Může šetřit veřejné adresy · Čísla portů se nemění · Privátní adresy nemohou být přístupné z vnější sítě
+Poznámka: Otázka z testu PPS, č. 156 (str. 25).
+---
+Otázka: Je NAT 1:N řešením v nedostatku IP veřejných adres ve verzi 4:
+Odpověď: Dočasným
+Poznámka: Otázka z testu PPS, č. 194 (str. 27).
+---
+Otázka: Které protokoly pracují na bázi algoritmu Vector-Path:
+Odpověď: BGP
+Poznámka: Otázka z testu PPS, č. 214 (str. 29).
+---
+Otázka: Níže uvedené řádky patří:
+Obrázek: obrazky/q249.png
+Odpověď: Ke konfiguračnímu souboru name serveru
+Poznámka: Otázka z testu PPS, č. 249 (str. 34).
+---
+Otázka: Plné znění zkratky NAT je:
+Odpověď: Network Address Translation
+Poznámka: Otázka z testu PPS, č. 260 (str. 35).
+---
+Otázka: V kterých zařízeních můžete najít NAT nebo PAT:
+Odpověď: Proxy serveru · Bezdrátovém AP · Směrovači
+Poznámka: Otázka z testu PPS, č. 276 (str. 36).
+---
+Otázka: V praxi se nejvíce používá typ NATu:
+Odpověď: 1:N
+Poznámka: Otázka z testu PPS, č. 277 (str. 36).

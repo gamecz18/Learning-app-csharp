@@ -1,0 +1,43 @@
+Otázka: Paketový firewall (typická činnost pro uvedený typ):
+A) kontroluje datovou část paketů na známé řetězce
+B) kontroluje stav spojení
+C) kontroluje porty
+D) navazuje nové spojení a v něm dodržuje komunikační standardy
+E) ověřuje dodržování standardů protokolů a standardů aplikací
+F) kontroluje IP adresy
+Odpověď: C, F
+Poznámka: Otázka z testu PPS, č. 76 (str. 12).
+---
+Otázka: . Hloubkový a inteligentní firewall (typická činnost pro uvedený typ):
+A) kontroluje datovou část paketů na známé řetězce
+B) kontroluje stav spojení
+C) navazuje nové spojení a v něm dodržuje komunikační standardy
+D) ověřuje dodržování standardů protokolů a standardů aplikací
+E) kontroluje porty
+F) kontroluje IP adresy
+Odpověď: A, D
+Poznámka: Otázka z testu PPS, č. 77 (str. 12).
+---
+Otázka: Stavový firewall (typická činnost pro uvedený typ):
+A) navazuje nové spojení a v něm dodržuje komunikační standardy
+B) kontroluje porty
+C) kontroluje stav spojení
+D) kontroluje datovou část paketů na známé řetězce
+E) ověřuje dodržování standardů protokolů a standardů aplikací
+F) kontroluje IP adresy
+Odpověď: B, C, F
+Poznámka: Otázka z testu PPS, č. 78 (str. 12).
+---
+Otázka: Aplikační firewall (typická činnost pro uvedený typ):
+A) ověřuje dodržování standardů protokolů a standardů aplikací
+B) kontroluje stav spojení
+C) kontroluje datovou část paketů na známé řetězce
+D) kontroluje porty
+E) navazuje nové spojení a v něm dodržuje komunikační standardy
+F) kontroluje IP adresy
+Odpověď: E
+Poznámka: Otázka z testu PPS, č. 79 (str. 12).
+---
+Otázka: Firewally dělíme na:
+Odpověď: Hardwarové · Softwarové
+Poznámka: Otázka z testu PPS, č. 157 (str. 25).

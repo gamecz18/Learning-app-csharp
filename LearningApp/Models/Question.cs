@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using Avalonia.Media;
 
 namespace LearningApp.Models;
 
@@ -9,6 +10,8 @@ public sealed record AnswerOption(string Letter, string Text);
 /// <summary>A single question loaded from a question file.</summary>
 public sealed class Question
 {
+    private static readonly char[] LetterSeparators = [',', ';', '+', ' ', '\t'];
+
     public Question(
         string text,
         IReadOnlyList<AnswerOption> options,
@@ -16,7 +19,8 @@ public sealed class Question
         string note,
         string sourceFile,
         string topic,
-        string group)
+        string group,
+        string? imagePath = null)
     {
         Text = text;
         Options = options;
@@ -25,12 +29,25 @@ public sealed class Question
         SourceFile = sourceFile;
         Topic = topic;
         Group = group;
+        ImagePath = imagePath;
 
-        AcceptedAnswers = options.Count == 0
-            ? correctAnswer.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            : [correctAnswer];
-        if (AcceptedAnswers.Count == 0)
+        if (options.Count > 0)
+        {
+            CorrectLetters = correctAnswer
+                .Split(LetterSeparators, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(s => s.TrimEnd(')', '.', ':').ToUpperInvariant())
+                .Where(s => options.Any(o => o.Letter == s))
+                .Distinct()
+                .ToList();
             AcceptedAnswers = [correctAnswer];
+        }
+        else
+        {
+            CorrectLetters = [];
+            var accepted = correctAnswer
+                .Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            AcceptedAnswers = accepted.Length > 0 ? accepted : [correctAnswer];
+        }
 
         Id = ComputeId(text);
     }
@@ -41,8 +58,14 @@ public sealed class Question
     /// <summary>Options in the order they appear in the file (A, B, C, ...). Empty for open questions.</summary>
     public IReadOnlyList<AnswerOption> Options { get; }
 
-    /// <summary>Letter of the correct option (ABCD) or the answer text (open question, may contain "|" alternatives).</summary>
+    /// <summary>Raw answer field from the file.</summary>
     public string CorrectAnswer { get; }
+
+    /// <summary>Letters of all correct options; empty for open questions.</summary>
+    public IReadOnlyList<string> CorrectLetters { get; }
+
+    /// <summary>True when more than one option has to be ticked.</summary>
+    public bool IsMultiChoice => CorrectLetters.Count > 1;
 
     /// <summary>Optional explanation shown after answering.</summary>
     public string Note { get; }
@@ -55,6 +78,14 @@ public sealed class Question
     /// <summary>Sub-folder (relative to the questions directory) the file lives in, or empty.</summary>
     public string Group { get; }
 
+    /// <summary>Full path of an illustration belonging to the question, or null.</summary>
+    public string? ImagePath { get; }
+
+    public bool HasImage => ImagePath is not null;
+
+    /// <summary>The illustration, loaded on first use.</summary>
+    public IImage? Image => ImageCache.Get(ImagePath);
+
     /// <summary>Stable identifier derived from the question text, used for progress tracking.</summary>
     public string Id { get; }
 
@@ -65,15 +96,19 @@ public sealed class Question
 
     public string PrimaryAnswer => AcceptedAnswers[0];
 
-    /// <summary>Text of the correct option for ABCD questions, or the primary answer for open ones.</summary>
+    /// <summary>Text of the correct option(s) for ABCD questions, or the primary answer for open ones.</summary>
     public string CorrectAnswerDisplay
     {
         get
         {
             if (IsOpen)
                 return PrimaryAnswer;
-            var opt = Options.FirstOrDefault(o => o.Letter == CorrectAnswer);
-            return opt is null ? CorrectAnswer : $"{opt.Letter}) {opt.Text}";
+            var parts = CorrectLetters
+                .Select(l => Options.FirstOrDefault(o => o.Letter == l))
+                .Where(o => o is not null)
+                .Select(o => $"{o!.Letter}) {o.Text}");
+            var joined = string.Join("\n", parts);
+            return joined.Length == 0 ? CorrectAnswer : joined;
         }
     }
 

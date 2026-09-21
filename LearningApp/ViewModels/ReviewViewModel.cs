@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LearningApp.Models;
@@ -40,6 +41,8 @@ public partial class ReviewViewModel : ViewModelBase
     [ObservableProperty] private string _correctText = "";
     [ObservableProperty] private string _noteText = "";
     [ObservableProperty] private bool _hasNote;
+    [ObservableProperty] private IImage? _questionImage;
+    [ObservableProperty] private bool _hasImage;
     [ObservableProperty] private bool _canGoBack;
     [ObservableProperty] private bool _canGoNext;
 
@@ -61,14 +64,16 @@ public partial class ReviewViewModel : ViewModelBase
         CorrectText = q.IsOpen ? string.Join("  |  ", q.AcceptedAnswers) : q.CorrectAnswerDisplay;
         NoteText = q.Note;
         HasNote = q.HasNote;
+        QuestionImage = q.Image;
+        HasImage = QuestionImage is not null;
         CanGoBack = index > 0;
         CanGoNext = index < _items.Count - 1;
 
         Options.Clear();
         foreach (var o in q.Options)
         {
-            var isCorrect = o.Letter == q.CorrectAnswer;
-            var isGivenWrong = !isCorrect && o.Letter == r.GivenLetter;
+            var isCorrect = q.CorrectLetters.Contains(o.Letter);
+            var isGivenWrong = !isCorrect && r.GivenLetters.Contains(o.Letter);
             Options.Add(new ReviewOption($"{o.Letter}) {o.Text}", isCorrect, isGivenWrong));
         }
     }

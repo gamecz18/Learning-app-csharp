@@ -1,0 +1,285 @@
+Otázka: Jaká je maximální přenosová rychlost ADSL2++ pro DL v Mb/s (celé číslo bez znaménka)?
+Odpověď: 40
+Poznámka: Otázka z testu PPS, č. 1 (str. 1).
+---
+Otázka: Je možné u ADSL připojení v témže okamžiku:
+A) pouze přenášet data do Internetu
+B) nepřerušovaně přenášet data do Internetu a zároveň telefonovat
+C) telefonovat i přenášet data do Internetu pomocí TDM
+D) pouze telefonovat
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 2 (str. 1).
+---
+Otázka: Jaká je maximální rychlost u přípojky pomocí 230V pro DL v Mb/s (celé číslo bez znaménka)?
+Odpověď: 85
+Poznámka: Otázka z testu PPS, č. 3 (str. 1).
+---
+Otázka: Má-li provider 4 účastníky s kapacitou linky 2Mb/s a sám má odchozí linku do Internetu o kapacitě 4Mb/s, jde o agregaci:
+A) 4:1
+B) 8:1
+C) 2:1
+D) 1:8
+E) 1:2
+F) 1:4
+Odpověď: E
+Poznámka: Otázka z testu PPS, č. 4 (str. 1).
+---
+Otázka: Připojení počítače pomocí pevné linky a analogového modemu se jmenuje:
+A) ATM
+B) ADSL
+C) Dial-up
+D) ISDN
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 6 (str. 1).
+---
+Otázka: Jakou rychlost má B kanál u ISDN:
+A) 384
+B) 1536
+C) 64
+D) 16
+E) 1920
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 7 (str. 1).
+---
+Otázka: ISDN BRA přípojka má tyto kanály:
+A) 5xH0 a 1D
+B) 2xB a 1D
+C) 1xH12 a 1D
+D) 30xB a 1D
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 8 (str. 1).
+---
+Otázka: Jaké přenosové technologie se používají pro přenos dat mezi adaptérem pro rozvody 230V a PC:
+A) COM
+B) USB
+C) Ethernet
+D) IrDA
+E) LPT
+Odpověď: B, C
+Poznámka: Otázka z testu PPS, č. 10 (str. 2).
+---
+Otázka: Jaké typy běžně používaných Dial-up modemů pro PC znáte:
+A) interní PCI
+B) interní AMR
+C) externí COM
+D) externí IEEE 1394
+E) PCMCIA
+F) externí USB
+G) interní AGP
+Odpověď: A, C, E, F
+Poznámka: Otázka z testu PPS, č. 12 (str. 2).
+---
+Otázka: Jaké přenosové technologie se používají pro přenos dat mezi kabelovým modemem a PC (CATV):
+A) Ethernet
+B) LPT
+C) USB
+D) COM
+E) IrDA
+Odpověď: A, C
+Poznámka: Otázka z testu PPS, č. 13 (str. 2).
+---
+Otázka: Na S/T sběrnici u ISDN je možné přímo připojit:
+A) ISDN modem
+B) ISDN telefon
+C) analogový telefon
+D) PC
+Odpověď: A, B
+Poznámka: Otázka z testu PPS, č. 14 (str. 2).
+---
+Otázka: Je možné u ISDN připojení v témže okamžiku na rozdíl od Dial- up:
+A) přenášet data po Internetu a zároveň telefonovat
+B) pouze telefonovat
+C) ISDN připojení je určeno pouze pro přenos dat, není možné přes něj vést hovory
+D) ISDN připojení je určeno pouze pro přenos hovorů, není možné přes něj přenášet data
+E) pouze přenášet data do Internetu
+Odpověď: A, B, E
+Poznámka: Otázka z testu PPS, č. 15 (str. 3).
+---
+Otázka: Připojení počítače pomocí pevné linky využívající S/T sběrnici se jmenuje:
+A) ATM
+B) ADSL
+C) ISDN
+D) Dial-up
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 16 (str. 3).
+---
+Otázka: Pro připojení PC a telefonu u ADSL potřebujeme:
+A) DSL modem
+B) splitter
+C) ISDN modem
+D) ukončovací zařízení NT- 1
+E) TA adaptér
+Odpověď: A, B
+Poznámka: Otázka z testu PPS, č. 17 (str. 3).
+---
+Otázka: Je možné provozovat na jedné telefonní lince ISDN i ADSL ve stejný okamžik:
+A) jen u některých verzí ADSL
+B) v daný okamžik buď ISDN nebo ADSL ve všech verzích ADSL
+C) nelze na jedné telefonní lince provozovat ISDN a ADSL
+D) u všech verzí ADSL
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 18 (str. 3).
+---
+Otázka: V kterém zařízení se oddělují signály pro PC a TV u přípojky CATV:
+A) signály obecně není nutné oddělovat
+B) v kabelovém modemu
+C) v externím splitteru
+D) v účastnické zásuvce
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 19 (str. 3).
+---
+Otázka: K připojení CATV potřebujete:
+A) analogový modem
+B) neupravenou televizní zásuvku
+C) splitter
+D) zařízení NT-1
+E) kabelový modem
+F) upravenou televizní zásuvku (vestavěný splitter)
+Odpověď: E, F
+Poznámka: Otázka z testu PPS, č. 20 (str. 3).
+---
+Otázka: Dnes je možné téměř vždy si ponechat IP adresu při přechodu mezi providery:
+Odpověď: Internetu: nepravda
+Poznámka: Otázka z testu PPS, č. 103 (str. 17).
+---
+Otázka: Přes které zařízení nemusí projít signál pro přípojku pomocí rozvodů 230V:
+A) jistič
+B) transformátor
+C) tavnou pojistku d.elektroměr
+Odpověď: B, C
+Poznámka: Otázka z testu PPS, č. 105 (str. 17).
+---
+Otázka: Které připojení do Internetu je tarifikováno impulsy.
+A) UTMS
+B) CATV
+C) GSM GPRS/EDGE
+D) ISDN
+E) LTE
+F) DSL
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 114 (str. 19).
+---
+Otázka: Jaká přístupová metoda se používá u přenosu síťových dat přes rozvody 230V:
+A) Aloha
+B) CSMS/CD
+C) CSMA/CA
+D) Token ring
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 125 (str. 20).
+---
+Otázka: Má-li provider 20 účastníků, každý s kapacitou linky 2Gb/s a sám má odchozí linku do Internetu o kapacitě 2 Gb/s, jde o?
+A) 1:25
+B) 1:10
+C) 1:20
+D) 1:2
+E) 1:5
+F) 1:1
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 128 (str. 21).
+---
+Otázka: Jaký typ přenosu je možný u VDSL/VDSL2?
+A) Pouze symetrický
+B) Asymetrický i symetrický
+C) Pouze asymetrický
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 131 (str. 21).
+---
+Otázka: Jakou maximální vzdálenost řádově v metrech můžete přenášet data pomocí rozvodů 230V?
+A) Stovky
+B) Desítky
+C) Tisíce
+D) Jednotky
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 134 (str. 21).
+---
+Otázka: Jaká je řadově maximální přenosová rychlost Dl u VDSL2 v Mb/s:
+A) jednotky
+B) stovky
+C) desítky
+D) tisíce
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 144 (str. 23).
+---
+Otázka: Které seřazení variant DSL od nejnižší po nejvyšší teoretickou hodnotu DL je správné (zleva doprava):
+A) VDSL2, VDSL, ADSL++, ADSL+, ADSL
+B) ADSL, ADSL+, ADSL++, VDSL, VDSL2
+C) VDSL, VDSL2, ADSL, ADSL+, ADSL++
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 149 (str. 24).
+---
+Otázka: Jaká je maximální přenosová rychlost ADSL2++ pro DL řádově v Mb/s:
+Odpověď: Desítky
+Poznámka: Otázka z testu PPS, č. 166 (str. 25).
+---
+Otázka: Jaká je maximální přenosová rychlost Dial-up pro DL v kb/s (celé číslo bez znaménka):
+Odpověď: 56
+Poznámka: Otázka z testu PPS, č. 167 (str. 25).
+---
+Otázka: Jaká je maximální přenosová rychlost u přípojky pomocí 230V pro DL řádově v Mb/s:
+Odpověď: Tisíce
+Poznámka: Otázka z testu PPS, č. 172 (str. 26).
+---
+Otázka: Jaká je maximální přenosová rychlost VDSL2 pro DL řádově v Mb/s:
+Odpověď: Stovky
+Poznámka: Otázka z testu PPS, č. 173 (str. 26).
+---
+Otázka: Jaká je maximální přenosová rychlost základní verze ADSL pro DL řádově v Mb/s:
+Odpověď: Jednotky
+Poznámka: Otázka z testu PPS, č. 174 (str. 26).
+---
+Otázka: Jaká je řádově maximální vzdálenost ADSL přípojky od ústředny s DSLAM u základní verze ADSL:
+Odpověď: Kilometry
+Poznámka: Otázka z testu PPS, č. 177 (str. 26).
+---
+Otázka: Jaká maximální přenosová rychlost DL (nabízená poskytovateli připojení) u CATV v ČR:
+Odpověď: Stovky Mb/s
+Poznámka: Otázka z testu PPS, č. 181 (str. 26).
+---
+Otázka: Jaké přenosové technologie se používají pro přenos dat mezi kabelovým modemem CATV (Cable Television) a PC:
+Odpověď: Ethernet · USB
+Poznámka: Otázka z testu PPS, č. 183 (str. 27).
+---
+Otázka: Jaké rychlosti v kb/s má D kanál u ISDN:
+Odpověď: 16 · 64
+Poznámka: Otázka z testu PPS, č. 184 (str. 27).
+---
+Otázka: Jakou rychlost má B kanál u ISDN (v kb/s):
+Odpověď: 64
+Poznámka: Otázka z testu PPS, č. 186 (str. 27).
+---
+Otázka: Které připojení do Internetu je tarifováno impulsy [ver.1]:
+Odpověď: ISDN
+Poznámka: Otázka z testu PPS, č. 215 (str. 29).
+---
+Otázka: Které připojení do Internetu je tarifováno impulsy [ver.2]:
+Odpověď: Dial-Up · ISDN
+Poznámka: Otázka z testu PPS, č. 216 (str. 29).
+---
+Otázka: Které síťové protokoly podporuje zařízení pro připojení přes rozvod přes 230V:
+Odpověď: TCP/IP · NetBEUI · IPX/SPX
+Poznámka: Otázka z testu PPS, č. 217 (str. 29).
+---
+Otázka: Které verze ADSL na obrázku mohou být provozovány současně s jiným typem digitálního přenosu dat na jedné telefonní lince:
+Obrázek: obrazky/q220.png
+Odpověď: ADSL2+ · ADSL2++ · ADSL
+Poznámka: Otázka z testu PPS, č. 220 (str. 29).
+---
+Otázka: QoS garantuje:
+Odpověď: Maximální přenosové zpoždění · Rozptyl přenosového zpoždění · Dostupnou přenosovou kapacitu
+Poznámka: Otázka z testu PPS, č. 270 (str. 36).
+---
+Otázka: Typicky je zvyšována výrazně rychlost u novějších verzí ADSL:
+Odpověď: u DL
+Poznámka: Otázka z testu PPS, č. 271 (str. 36).
+---
+Otázka: Na jakou maximální vzdálenost řádově v metrech můžeme přenášet data rozvodů 230V:
+Odpověď: Stovky
+Poznámka: Otázka z testu PPS, č. 287 (str. 37).
+---
+Otázka: U přenosu síťových dat přes síťové rozvody 230V je přenos:
+Odpověď: Vždy šifrovaný
+Poznámka: Otázka z testu PPS, č. 296 (str. 38).
+---
+Otázka: Definuj agregaci:
+Odpověď: Poměr mezi očekávanou skutečnou zátěží a součtem teoretických maximálních zátěží, uvádí se jako poměr 1:X
+Poznámka: Otázka z testu PPS, č. 323 (str. 40).

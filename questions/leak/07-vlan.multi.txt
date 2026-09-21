@@ -1,0 +1,43 @@
+Otázka: Pokud budu chtít směřovat data mezi dvěmi VLAN na jednom přepínači, musím použít:
+A) L2 přepínač napojený trunkem na směrovač
+B) L3 přepínač
+C) L2 přepínač napojený trunkem na L3 přepínač
+D) L2 přepínač napojený pomocí dvou netrankovaných linek na směrovač
+Odpověď: A, B, C, D
+Poznámka: Otázka z testu PPS, č. 141 (str. 23).
+---
+Otázka: Informace o VLAN se přenáší pomocí:
+Odpověď: Tagu
+Poznámka: Otázka z testu PPS, č. 158 (str. 25).
+---
+Otázka: Na přepínači L2 mohu směrovat data mezi VLAN:
+Odpověď: Nepravda
+Poznámka: Otázka z testu PPS, č. 242 (str. 33).
+---
+Otázka: Podle jakých kritérií zařazujeme komunikaci do VLAN:
+Odpověď: Podle autentizace - uživatel se ověří pomocí protokolu IEEE 802.1x (RADIUS server) a přiřadí do VLANy · Podle protokolu (3. vrstva OSI), TCP/IP, IPX/SPX, AppleTalk, ...
+Poznámka: Otázka z testu PPS, č. 261 (str. 35).
+---
+Otázka: Pokud budu chtít směrovat data mezi dvěmi VLAN na jednom přepínači, musím použít:
+Odpověď: L2 přepínač napojený trunkem na směrovač · L3 přepínač · L2 přepínač napojený pomocí dvou netrankovaných linek na směrovač · L2 přepínač napojený trunkem na L3 přepínač
+Poznámka: Otázka z testu PPS, č. 262 (str. 35).
+---
+Otázka: Zavedením VLAN se:
+Odpověď: Sníží počet broadcastů
+Poznámka: Otázka z testu PPS, č. 282 (str. 37).
+---
+Otázka: K čemu slouží VLAN:
+Odpověď: K logickému rozdělení sítě nezávisle na fyzickém uspořádání sítě
+Poznámka: Otázka z testu PPS, č. 291 (str. 38).
+---
+Otázka: Na přepínači L3 mohu data směřovat mezi VLAN:
+Odpověď: Pravda
+Poznámka: Otázka z testu PPS, č. 294 (str. 38).
+---
+Otázka: Pokud v jednom podniku chceme komunikovat mezi dvěma VLAN, adresy v obou sítích:
+Odpověď: Mohou být stejné
+Poznámka: Otázka z testu PPS, č. 324 (str. 40).
+---
+Otázka: Musí být dvě propojené VLAN odlišné adresy:
+Odpověď: Nemusí
+Poznámka: Otázka z testu PPS, č. 332 (str. 41).

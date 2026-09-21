@@ -3,7 +3,11 @@
 Desktopová aplikace pro učení pomocí otázek – přepis původní Python/tkinter verze do C# a Avalonia UI,
 rozšířený o opakování s rozestupy (spaced repetition), kartičky, zkoušku nanečisto a statistiky.
 
-Součástí je hotová sada ~230 otázek ke zkoušce **Provoz počítačových sítí** (UTB FAI), rozdělená podle kapitol skript.
+Součástí jsou dvě hotové sady otázek ke zkoušce **Provoz počítačových sítí** (UTB FAI):
+
+- `questions/provoz-pocitacovych-siti/` – 269 otázek vytvořených podle kapitol přednáškových skript,
+- `questions/leak/` – 338 otázek přepsaných z testu (PPS-Test-1_7.pdf) včetně 30 obrázků; poznámka u každé
+  otázky uvádí její číslo a stranu v původním testu.
 
 ## Spuštění
 
@@ -60,6 +64,26 @@ Odpověď: C
 Poznámka: IMAP4 nešifrovaný 143, šifrovaný 993. (slide 91)
 ```
 
+Otázka s více správnými odpověďmi – správná písmena se oddělí čárkou. V aplikaci se u ní zobrazí
+zaškrtávací políčka a uznají se jen tehdy, když sedí celá sada:
+
+```
+Otázka: Statický NAT 1:1 můžeme popsat takto:
+A) privátní adresy nemohou být přístupné z vnější sítě
+B) nešetří veřejné adresy
+C) čísla portů se nemění
+D) privátní adresy mohou být přístupné z vnější sítě
+Odpověď: B, C, D
+```
+
+K otázce lze přidat obrázek řádkem `Obrázek:` s cestou relativní k souboru s otázkami:
+
+```
+Otázka: Jaké směrování je uvedeno na obrázku (slovo):
+Obrázek: obrazky/q086.png
+Odpověď: přímé
+```
+
 Otevřená otázka (více přijatelných odpovědí oddělených `|`):
 
 ```
@@ -83,7 +107,9 @@ LearningApp/
   Views/         AXAML obrazovky (Menu, Quiz, Results, Review, Browse, Flashcards, Stats, …)
 questions/
   provoz-pocitacovych-siti/   otázky ke zkoušce podle kapitol skript
+  leak/                       otázky přepsané z testu + složka obrazky/
   ukazky/                     ukázkové soubory z původní aplikace
+tools/                        skripty, kterými byly otázky z testu vytěženy z PDF
 ```
 
 Architektura je MVVM (CommunityToolkit.Mvvm), UI téma Fluent.

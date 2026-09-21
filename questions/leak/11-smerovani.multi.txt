@@ -1,0 +1,336 @@
+Otázka: FUP je:
+A) omezení připojení na některé servery po překročení stanoveného limitu pro přenos dat do konce období
+B) omezení délky denního připojení po překročení stanoveného limitu pro přenos dat do konce období
+C) omezení denní doby, v které může být účastník připojen po překročení stanoveného limitu pro přenos dat do konce období
+D) omezení rychlosti přenosu dat po překročení stanoveného limitu pro přenos dat do konce období
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 9 (str. 2).
+---
+Otázka: Je možné u analogové telefonní linky v témže okamžiku provozovat následující druhy provozu v různých časových úsecích:
+A) linka slouží jen pro přenos dat, analogový telefon není možné připojit
+B) pouze přenášet data do Internetu
+C) přenášet data do Internetu a zároveň telefonovat
+D) pouze telefonovat
+Odpověď: B, D
+Poznámka: Otázka z testu PPS, č. 11 (str. 2).
+---
+Otázka: U protokolu OSPF:
+A) jen sousední směrovače si předávají celé své směrovací tabulky (obsahující „vzdálenostní vektory“)
+B) jen sousední směrovače si předávají údaje o průchodnosti cest k sousedům
+C) všechny směrovače si navzájem předávají celé své směrovací tabulky (obsahující „vzdálenostní vektory“)
+D) všechny směrovače navzájem si předávají jen údaje o průchodnosti cest k sousedům
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 48 (str. 7).
+---
+Otázka: Které protokoly pracují na bázi algoritmu Vector-distance:
+A) BGP
+B) OSPF
+C) RIP a IGRP
+D) RIP2
+Odpověď: C, D
+Poznámka: Otázka z testu PPS, č. 49 (str. 7).
+---
+Otázka: Které protokoly pracují na bázi algoritmu Link-state:
+A) OSPF
+B) BGP
+C) RIP2
+D) RIP
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 50 (str. 8).
+---
+Otázka: U protokolu RIP se jako metrika používá:
+A) zpoždění na cestě
+B) okamžité zatížení cesty
+C) MTU na cestě
+D) spolehlivost cesty
+E) maximální rychlost cesty
+F) počet přeskoků v cestě
+Odpověď: F
+Poznámka: Otázka z testu PPS, č. 51 (str. 8).
+---
+Otázka: Aktualizace směrovacích tabulek u protokolu RIP se standardně provádí každých:
+A) 180 sekud
+B) 120 sekud
+C) 30 sekud
+D) 90 sekud
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 52 (str. 8).
+---
+Otázka: Které údaje se překládají u NATu 1:1?
+A) v některém případě jen IP adresy, v některém případě jen porty
+B) IP adresy i porty
+C) jen IP adresy
+D) jen porty
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 69 (str. 11).
+---
+Otázka: Které údaje se překládají u PATu?
+A) IP adresy i porty
+B) jen porty
+C) v některém případě jen IP adresy, v některém případě jen porty
+D) jen IP adresy
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 73 (str. 11).
+---
+Otázka: K čemu se využívá statické směrování:
+A) jako obrana proti nekorektním směrovacím informacím b. pro zavedení směrů, které nejsou inzerovány
+B) pro definování tzv. implicitních cest
+C) pro implementaci speciálních směrovacích politik
+Odpověď: A, B, C
+Poznámka: Otázka z testu PPS, č. 83 (str. 13).
+---
+Otázka: Směrovací tabulka se prochází:
+A) od nejkonkrétnějších položek (CIDR prefix 32) k nejméně konkrétním (CIDR prefix 0)
+B) od nejkonkrétnějších položek(CIDR prefix 0) k nejméně konkrétním (CIDR prefix 32)
+C) od nejméně konkrétních (CIDR prefix 0) k nejkonkrétnějším položkám (CIDR prefix 32)
+D) od nejméně konkrétních (CIDR prefix 32) k nejkonkrétnějším položkám (CIDR prefix 0)
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 84 (str. 13).
+---
+Otázka: Směrovací tabulka routeru může obsahovat:
+A) adresu nejbližšího směrovače
+B) adresu sítě, na kterou je router přímo připojen
+C) adresu cílové sítě
+D) adresu cílového počítače
+Odpověď: A, B, C, D
+Poznámka: Otázka z testu PPS, č. 85 (str. 13).
+---
+Otázka: Jaké směrování je uvedeno na obrázku (slovo):
+Obrázek: obrazky/q086.png
+Odpověď: přímé
+Poznámka: Otázka z testu PPS, č. 86 (str. 14).
+---
+Otázka: Jaké směrování je uvedeno na obrázku (slovo):
+Obrázek: obrazky/q087.png
+Odpověď: nepřímé
+Poznámka: Otázka z testu PPS, č. 87 (str. 14).
+---
+Otázka: Pod směrování můžeme zahrnout:
+A) zesílení a obnova signálu
+B) udržování směrovacích informací
+C) předávání paketů (forwarding)
+D) udržování tabulek MAC adres na připojených sítích
+E) výpočet optimální cesty
+F) kontrola příchozích rámců na CRC
+G) uchovávání směrovacích informací
+Odpověď: B, C, E, G
+Poznámka: Otázka z testu PPS, č. 88 (str. 15).
+---
+Otázka: Co je hlavním cílem směrování:
+A) volit směr pro další předání paketu/datagramu
+B) rozdělit síť na více menších sítí
+C) rozšířit počet přípojných míst pro PC v původní síti
+D) oddělit kolizně sítě
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 89 (str. 15).
+---
+Otázka: Které části sítě se podílí na nepřímém směrování (nepředpokládá se ICMP redirect):
+A) přijímající počítač, který je na stejné LAN jako odesílající počítač
+B) router, který neleží v cestě mezi odesílajícím a přijímajícím počítačem
+C) přijímající počítač na jiné LAN, než v které je odesílající počítač
+D) router v cestě mezi odesílajícím a přijímajícím počítačem
+E) odesílající počítač
+Odpověď: C, D, E
+Poznámka: Otázka z testu PPS, č. 90 (str. 15).
+---
+Otázka: Dynamické směrování můžeme typicky popsat takto:
+A) směrovací tabulky se mění dynamicky na základě informací z okolních přepínačů
+B) směrovací tabulky se mění dynamicky správcem routeru
+C) směrovací tabulky se dynamicky mění na základě informací z jiných routerů
+D) základ směrovacích tabulek vytvoří správce routeru při jeho konfiguraci
+Odpověď: C, D
+Poznámka: Otázka z testu PPS, č. 91 (str. 15).
+---
+Otázka: Na které vrstvě modelu OSI pracuje router (číslo):
+Odpověď: 3 | 1. vrstva – hub, repeater | 2. vrstva – switch, bridge | 7. vrstva - gateway
+Poznámka: Otázka z testu PPS, č. 92 (str. 15).
+---
+Otázka: Výraz 195.178.88/23 je:
+A) adresa subsítě
+B) CIDRblok
+C) prefix
+D) cílová síť
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 94 (str. 15).
+---
+Otázka: U výrazu 195.178.88/23 je zvýrazněná část:
+Obrázek: obrazky/q095.png
+A) CIDR prefix
+B) adresa sítě
+C) prefix
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 95 (str. 16).
+---
+Otázka: U výrazu 195.178.88/23 z routovací tabulky je červeně zvýrazněná část:
+Obrázek: obrazky/q096.png
+A) prefix
+B) cílová síť
+C) CIDR blok
+D) adresa subsítě
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 96 (str. 16).
+---
+Otázka: U výrazu 195.178.88/23 z routovací tabulky je červeně zvýrazněná část:
+Obrázek: obrazky/q097.png
+A) cílová síť
+B) adresa subsítě
+C) CIDR blok
+D) prefix
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 97 (str. 16).
+---
+Otázka: První položka v routovací tabulce je:
+Obrázek: obrazky/q098.png
+A) agregovaná položka do CIDR bloku
+B) host-specific route
+C) default route
+D) neagregovaná položka
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 98 (str. 16).
+---
+Otázka: Druhá položka v routovací tabulce je:
+Obrázek: obrazky/q099.png
+A) default route
+B) agregovaná položka do CIDR bloku
+C) neagregovaná položka
+D) host-specific route
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 99 (str. 16).
+---
+Otázka: Třetí položka v routovací tabulce je:
+Obrázek: obrazky/q100.png
+A) default route
+B) neagregovaná položka
+C) host-specific route
+D) agregovaná položka do CIDR bloku
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 100 (str. 17).
+---
+Otázka: Poslední položka v routovací tabulce je:
+Obrázek: obrazky/q101.png
+A) host-specific route
+B) default route
+C) neagregovaná položka
+D) agregovaná položka do CIDR bloku
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 101 (str. 17).
+---
+Otázka: OSPF protokol můžeme charakterizovat takto:
+A) každý uzel testuje dostupnost svých sousedů
+B) výpočet cest je distribuovaný – každý počítá kousek
+C) každý uzel sestavuje „link stat packet“ ve kterém uvede p¨údaje o dostupnosti svých sousedů
+D) uzly si vymněňují aktualizace tvořené směrovým vektorem a jeho ohodnocením (vzdálenosti k cíli)
+E) aktualizace (updaty) se vysílají každých 30 sekund
+F) „link stat packet“ je rozesílán všem uzlům v síťové v síti/soustavě sítí
+Odpověď: A, B, C, F
+Poznámka: Otázka z testu PPS, č. 123 (str. 20).
+---
+Otázka: Rip protokol můžeme charakterizovat takto:
+A) Uzly si vyměňují aktualizace tvořené směrovým vektorem a jeho ohodnoceí (vzdálenosti k cíli)
+B) Aktualizace (updaty) se vysílají každých 30 sekund
+C) „links state packet“ je rozesílán všem uzlům v síti/soustavě sítí
+D) Každý uzel testuje dostupnost svých sousedů
+E) Každý uzel sestavuje „link state paket“ ve kterém uvede údaje o dostupnosti svých sousedů
+F) Výpočet cest je distribuovaný – každý počítá kousek
+Odpověď: A, B, D, F
+Poznámka: Otázka z testu PPS, č. 124 (str. 20).
+---
+Otázka: Které parametry musí přidělit DHCP server koncovému zařízení, aby moho pracovat ve více LAN pro protokolem TCP/IP připojením do internetu?
+A) IP adresu NTP (network time protocol) serveru
+B) IP adresu WINS (windows internet naming service) serveru
+C) IP adresu brány
+D) Masku sítě/délku prefixu
+E) IP adresu DNS serveru
+F) IP adresu
+Odpověď: C, E, F
+Poznámka: Otázka z testu PPS, č. 136 (str. 22).
+---
+Otázka: Na obrázku je model sítě?
+Obrázek: obrazky/q137.png
+A) S autonomními systémy
+B) Bez autonomních systémů
+C) S neatonomními systémy
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 137 (str. 22).
+---
+Otázka: U protokolu OSPF:
+A) Všechny směrovače si navzájem předávají celé své směrovací tabulky (obsahující „vzdálenostní vektory“)
+B) Všechny směrovače navzájem si předávají jen údaje o průchodnosti cest k sousedům
+C) jen sousední směrovače si předávají celé své směrovací tabulky (obsahující „vzdálenostní vektory“)
+D) Jen sousední směrovače si předávají údaje o průchodnosti cest k sousedům
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 142 (str. 23).
+---
+Otázka: RIP protokol můžeme charakterizovat takto:
+A) podporuje load balancing
+B) alternativní cesty nejsou uvažovány (cesty se stejným ohodnocením jsou ignorovány)
+C) update obsahují údaje o dostupnosti ostatních uzlů z daného uzlu
+D) umožňuje rozdělení sítě na měnší „areas“, které jsou analogické autonomním systému
+E) každý je závislý na ostatních, chyba jednoho ovlivnuje druhé
+F) aktualizace se posílají jen k přímým sousedům
+G) každý počítá „za sebe“ chybou ovlivni jen sebe sama
+H) umožnuje definovat různé cesty pro různé druhy provozu
+Odpověď: B, C, E, F
+Poznámka: Otázka z testu PPS, č. 145 (str. 23).
+---
+Otázka: Co by měl udělat odesílající host po obdržení zprávy od routeru o „zaslání dat na nevhodný router“:
+Odpověď: Měl by si zanést adresu vhodnějšího směrovače do své směrovací tabulky a příště by měl posílat data přes ně
+Poznámka: Otázka z testu PPS, č. 152 (str. 24).
+---
+Otázka: Co musí udělat router po obdržení datového paketu od odesílajícího hosta, když zjistí, že neleží na nejvhodnější cestě k cílovému hostu (předpokládejme, že na síť s odesílajícím počítačem je připojen více jak jeden router):
+Odpověď: Data přepošle jinému vhodnějšímu směrovači a upozorní odesílatele, aby příště posílal data přes jiný router
+Poznámka: Otázka z testu PPS, č. 154 (str. 24).
+---
+Otázka: Jak se jmenuje zpráva odeslaná routerem odesílajícímu hostu, v kterém ho informuje o "zaslání dat na nevhodný router":
+Odpověď: ICMP redirect
+Poznámka: Otázka z testu PPS, č. 162 (str. 25).
+---
+Otázka: Jaká je dnes nejtypičtější topologie používaná v Internetu mezi autonomními systémy:
+Odpověď: Neomezená
+Poznámka: Otázka z testu PPS, č. 163 (str. 25).
+---
+Otázka: Jaký typ ICMP zprávy posílá router odesílajícímu hostovi v případě, že na paket není schopen uplatnit žádnou položku ze směrovací tabulky:
+Odpověď: Destination Unreachable
+Poznámka: Otázka z testu PPS, č. 192 (str. 27).
+---
+Otázka: Který příkaz slouží k výpisu routerů, přes které jdou data k cílovému počítači:
+Odpověď: Traceroute/tracert
+Poznámka: Otázka z testu PPS, č. 225 (str. 30).
+---
+Otázka: Maximální počet realizovatelných přeskoků (metrika) u směrovacího protokolu RIP je (číslo):
+Odpověď: 15
+Poznámka: Otázka z testu PPS, č. 231 (str. 31).
+---
+Otázka: Na obrázku je model směrování:
+Obrázek: obrazky/q235.png
+Odpověď: V ranném Internetu
+Poznámka: Otázka z testu PPS, č. 235 (str. 31).
+---
+Otázka: Na obrázku je model:
+Obrázek: obrazky/q236.png
+Odpověď: Katenetu
+Poznámka: Otázka z testu PPS, č. 236 (str. 32).
+---
+Otázka: Od kterého roku bylo zavedeno beztřídní přidělování adres pomocí CIDR bloků? (číslo):
+Odpověď: 1993
+Poznámka: Otázka z testu PPS, č. 258 (str. 35).
+---
+Otázka: Propojení směrovaní mezi různými VLANy může být pomocí:
+Odpověď: Směrovače (routeru) · L3 přepínač s aktivovaným směrováním nad L2 přepínači připojenými do TRUNKu · L3 přepínače s aktivovaným směrováním
+Poznámka: Otázka z testu PPS, č. 267 (str. 35).
+---
+Otázka: Přes které zařízení nemusí projít síťový signál pro připojení pomocí rozvodů 230V (v případě různých verzí zařízení, uveďte zařízení i v případě, že signál nepropustí jen některé verze):
+Odpověď: Transformátor · Elektroměr
+Poznámka: Otázka z testu PPS, č. 269 (str. 36).
+---
+Otázka: U protokolu RIP:
+Odpověď: Jen sousední směrovače si předávají celé své směrovací tabulky (obsahující "vzdálenostní vektory")
+Poznámka: Otázka z testu PPS, č. 273 (str. 36).
+---
+Otázka: Směřovací tabulky routerů se v Internetu naplňují nejčastěji:
+Odpověď: Dynamicky pomocí routovacího protokolu
+Poznámka: Otázka z testu PPS, č. 295 (str. 38).
+---
+Otázka: Můžou spolu v jednom AS být RIP a RIP2:
+Odpověď: Ano
+Poznámka: Otázka z testu PPS, č. 322 (str. 40).

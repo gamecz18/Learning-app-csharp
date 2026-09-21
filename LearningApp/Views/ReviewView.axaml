@@ -24,7 +24,12 @@
         <ScrollViewer Grid.Row="1" Margin="0,16,0,12">
             <StackPanel Spacing="14">
                 <Border Classes="card" Classes.stripe-green="{Binding IsCorrect}" Classes.stripe-red="{Binding !IsCorrect}">
-                    <TextBlock Classes="question" Text="{Binding QuestionText}"/>
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="question" Text="{Binding QuestionText}"/>
+                        <Border CornerRadius="8" ClipToBounds="True" HorizontalAlignment="Left" IsVisible="{Binding HasImage}">
+                            <Image Source="{Binding QuestionImage}" MaxHeight="280" Stretch="Uniform" StretchDirection="DownOnly"/>
+                        </Border>
+                    </StackPanel>
                 </Border>
 
                 <ItemsControl ItemsSource="{Binding Options}" IsVisible="{Binding !IsOpen}">

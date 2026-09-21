@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -12,12 +13,14 @@ public partial class QuizViewModel : ViewModelBase
 {
     private sealed class AnswerRecord
     {
-        public string? GivenOriginalLetter;
+        public readonly HashSet<string> GivenLetters = new(StringComparer.Ordinal);
         public string? GivenText;
         public bool Checked;
         public bool IsCorrect;
         public bool Overridden;
         public AnswerVerdict Verdict;
+
+        public bool HasAnswer => GivenLetters.Count > 0 || !string.IsNullOrWhiteSpace(GivenText);
     }
 
     private readonly MainWindowViewModel _shell;
@@ -68,6 +71,11 @@ public partial class QuizViewModel : ViewModelBase
     [ObservableProperty] private string _questionText = "";
     [ObservableProperty] private string _questionIcon = "";
     [ObservableProperty] private bool _isOpen;
+    [ObservableProperty] private bool _isMulti;
+    [ObservableProperty] private string _hintText = "";
+    [ObservableProperty] private bool _hasHint;
+    [ObservableProperty] private IImage? _questionImage;
+    [ObservableProperty] private bool _hasImage;
     [ObservableProperty] private string _openAnswer = "";
     [ObservableProperty] private bool _isAnswered;
     [ObservableProperty] private bool _canEditAnswer = true;
@@ -79,6 +87,7 @@ public partial class QuizViewModel : ViewModelBase
     [ObservableProperty] private bool _canGoBack;
     [ObservableProperty] private bool _canGoNext;
     [ObservableProperty] private bool _canCheck;
+    [ObservableProperty] private bool _showCheckButton;
     [ObservableProperty] private bool _showOverride;
     [ObservableProperty] private string _nextText = "Další ▶";
     [ObservableProperty] private string _timeText = "";
@@ -105,17 +114,24 @@ public partial class QuizViewModel : ViewModelBase
     private void ShowQuestion(int index)
     {
         _index = index;
-        var q = Current;
+        var q = _questions[index];
         var rec = _records[index];
 
         ProgressText = $"Otázka {index + 1} / {_questions.Count}";
         ProgressValue = 100.0 * index / _questions.Count;
         TopicText = string.IsNullOrEmpty(q.Group) ? q.Topic : $"{q.Group} · {q.Topic}";
         QuestionText = q.Text;
-        QuestionIcon = q.IsOpen ? "📝" : "🔤";
+        QuestionIcon = q.IsOpen ? "📝" : q.IsMultiChoice ? "☑" : "🔤";
         IsOpen = q.IsOpen;
+        IsMulti = q.IsMultiChoice;
+        QuestionImage = q.Image;
+        HasImage = QuestionImage is not null;
         CanGoBack = index > 0;
         NextText = index == _questions.Count - 1 ? (IsExam ? "Vyhodnotit ✔" : "Dokončit ✔") : "Další ▶";
+
+        HasHint = q.IsMultiChoice;
+        HintText = q.IsMultiChoice ? $"Správných odpovědí je {q.CorrectLetters.Count} – označ všechny." : "";
+        ShowCheckButton = q.IsOpen || q.IsMultiChoice;
 
         HasFeedback = false;
         FeedbackText = "";
@@ -129,6 +145,7 @@ public partial class QuizViewModel : ViewModelBase
             foreach (var item in GetOptions(index))
             {
                 item.ResetState();
+                item.IsMulti = q.IsMultiChoice;
                 Options.Add(item);
             }
         }
@@ -147,7 +164,7 @@ public partial class QuizViewModel : ViewModelBase
             CanEditAnswer = true;
             OpenAnswer = rec.GivenText ?? "";
             foreach (var o in Options)
-                o.IsSelected = o.OriginalLetter == rec.GivenOriginalLetter;
+                o.IsSelected = rec.GivenLetters.Contains(o.OriginalLetter);
             CanGoNext = true;
             CanCheck = false;
         }
@@ -189,8 +206,8 @@ public partial class QuizViewModel : ViewModelBase
         foreach (var o in Options)
         {
             o.IsLocked = true;
-            o.IsSelected = o.OriginalLetter == rec.GivenOriginalLetter;
-            o.ShowCorrect = o.OriginalLetter == q.CorrectAnswer;
+            o.IsSelected = rec.GivenLetters.Contains(o.OriginalLetter);
+            o.ShowCorrect = q.CorrectLetters.Contains(o.OriginalLetter);
             o.ShowWrong = o.IsSelected && !o.ShowCorrect;
         }
 
@@ -203,9 +220,9 @@ public partial class QuizViewModel : ViewModelBase
         else if (rec.IsCorrect)
             FeedbackText = "✅ Správně!";
         else
-            FeedbackText = $"❌ Špatně. Správná odpověď: {CorrectDisplay(q)}";
+            FeedbackText = $"❌ Špatně. Správná odpověď:\n{CorrectDisplay(q)}";
 
-        ShowOverride = q.IsOpen && !rec.IsCorrect;
+        ShowOverride = !rec.IsCorrect;
         HasNote = q.HasNote;
         NoteText = q.Note;
     }
@@ -214,14 +231,27 @@ public partial class QuizViewModel : ViewModelBase
     {
         if (q.IsOpen)
             return q.PrimaryAnswer;
-        var item = Options.FirstOrDefault(o => o.OriginalLetter == q.CorrectAnswer);
-        return item is null ? q.CorrectAnswer : item.Display;
+        var shown = q.CorrectLetters
+            .Select(l => Options.FirstOrDefault(o => o.OriginalLetter == l))
+            .Where(o => o is not null)
+            .Select(o => o!.Display);
+        var joined = string.Join("\n", shown);
+        return joined.Length == 0 ? q.CorrectAnswer : joined;
     }
 
     private void UpdateAnsweredSummary()
     {
-        var answered = _records.Count(r => r is not null && (r.GivenOriginalLetter is not null || !string.IsNullOrWhiteSpace(r.GivenText)));
-        AnsweredSummary = IsExam ? $"Zodpovězeno {answered} / {_questions.Count}" : $"Správně {_records.Count(r => r is { Checked: true, IsCorrect: true })} / {_records.Count(r => r is { Checked: true })}";
+        if (IsExam)
+        {
+            var answered = _records.Count(r => r is { } rec && rec.HasAnswer);
+            AnsweredSummary = $"Zodpovězeno {answered} / {_questions.Count}";
+        }
+        else
+        {
+            var done = _records.Count(r => r is { Checked: true });
+            var ok = _records.Count(r => r is { Checked: true, IsCorrect: true });
+            AnsweredSummary = $"Správně {ok} / {done}";
+        }
     }
 
     private void UpdateTimer()
@@ -249,11 +279,27 @@ public partial class QuizViewModel : ViewModelBase
         if (IsPractice && IsAnswered)
             return;
 
+        var rec = _records[_index] ??= new AnswerRecord();
+
+        if (IsMulti)
+        {
+            item.IsSelected = !item.IsSelected;
+            if (item.IsSelected)
+                rec.GivenLetters.Add(item.OriginalLetter);
+            else
+                rec.GivenLetters.Remove(item.OriginalLetter);
+
+            CanCheck = IsPractice && rec.GivenLetters.Count > 0;
+            if (IsExam)
+                CanGoNext = true;
+            UpdateAnsweredSummary();
+            return;
+        }
+
         foreach (var o in Options)
             o.IsSelected = ReferenceEquals(o, item);
-
-        var rec = _records[_index] ??= new AnswerRecord();
-        rec.GivenOriginalLetter = item.OriginalLetter;
+        rec.GivenLetters.Clear();
+        rec.GivenLetters.Add(item.OriginalLetter);
 
         if (IsExam)
         {
@@ -266,7 +312,7 @@ public partial class QuizViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Selects an option by its displayed letter (keyboard shortcut A-D / 1-4).</summary>
+    /// <summary>Selects an option by its displayed letter (keyboard shortcut A-J / 1-9).</summary>
     public void SelectByKey(char key)
     {
         if (IsOpen)
@@ -320,9 +366,9 @@ public partial class QuizViewModel : ViewModelBase
         }
         else
         {
-            if (rec.GivenOriginalLetter is null)
+            if (rec.GivenLetters.Count == 0)
                 return;
-            rec.IsCorrect = rec.GivenOriginalLetter == q.CorrectAnswer;
+            rec.IsCorrect = rec.GivenLetters.SetEquals(q.CorrectLetters);
             rec.Verdict = rec.IsCorrect ? AnswerVerdict.Correct : AnswerVerdict.Wrong;
         }
 
@@ -401,17 +447,16 @@ public partial class QuizViewModel : ViewModelBase
 
             if (IsExam)
             {
-                if (rec is null)
-                    rec = new AnswerRecord();
+                rec ??= new AnswerRecord();
                 if (q.IsOpen)
                 {
-                    var text = rec.GivenText?.Trim() ?? "";
-                    rec.Verdict = text.Length == 0 ? AnswerVerdict.Wrong : AnswerChecker.Check(q, text);
+                    var typed = rec.GivenText?.Trim() ?? "";
+                    rec.Verdict = typed.Length == 0 ? AnswerVerdict.Wrong : AnswerChecker.Check(q, typed);
                     rec.IsCorrect = rec.Verdict != AnswerVerdict.Wrong;
                 }
                 else
                 {
-                    rec.IsCorrect = rec.GivenOriginalLetter == q.CorrectAnswer;
+                    rec.IsCorrect = rec.GivenLetters.Count > 0 && rec.GivenLetters.SetEquals(q.CorrectLetters);
                 }
                 rec.Checked = true;
                 _shell.Progress.Record(q, rec.IsCorrect);
@@ -423,20 +468,25 @@ public partial class QuizViewModel : ViewModelBase
 
             string given;
             if (q.IsOpen)
+            {
                 given = rec.GivenText ?? "";
-            else if (rec.GivenOriginalLetter is null)
+            }
+            else if (rec.GivenLetters.Count == 0)
+            {
                 given = "";
+            }
             else
             {
-                var opt = q.Options.FirstOrDefault(o => o.Letter == rec.GivenOriginalLetter);
-                given = opt is null ? rec.GivenOriginalLetter : $"{opt.Letter}) {opt.Text}";
+                given = string.Join("\n", q.Options
+                    .Where(o => rec.GivenLetters.Contains(o.Letter))
+                    .Select(o => $"{o.Letter}) {o.Text}"));
             }
 
             results.Add(new QuizResult
             {
                 Question = q,
                 GivenAnswer = given,
-                GivenLetter = rec.GivenOriginalLetter,
+                GivenLetters = rec.GivenLetters.ToList(),
                 IsCorrect = rec.IsCorrect,
                 WasOverridden = rec.Overridden,
             });

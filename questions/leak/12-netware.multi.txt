@@ -1,0 +1,123 @@
+Otázka: Jaká je zkratka protokolu, který umožňuje klientům vzdáleně přistupovat k informacím uchovávaným v adresářích (např. NSS na NetWare):
+Odpověď: LDAP
+Poznámka: Otázka z testu PPS, č. 179 (str. 26).
+---
+Otázka: Objekt FAI-ST v NDS naší univerzity je typu:
+Odpověď: Organizační jednotka
+Poznámka: Otázka z testu PPS, č. 250 (str. 34).
+---
+Otázka: Objekt NW-ORION v NDS naší univerzity je typu:
+Odpověď: Server
+Poznámka: Otázka z testu PPS, č. 251 (str. 34).
+---
+Otázka: Objekt NW-ORION_DATA v NDS naší univerzity je typu:
+Odpověď: Logický disk
+Poznámka: Otázka z testu PPS, č. 252 (str. 34).
+---
+Otázka: Objekt SN: 301 645 920 v NDS naší univerzity je typu:
+Odpověď: Serverová licence
+Poznámka: Otázka z testu PPS, č. 253 (str. 34).
+---
+Otázka: Objekt SN: 405 326 571 v NDS naší univerzity je typu:
+Odpověď: Uživatelská licence
+Poznámka: Otázka z testu PPS, č. 254 (str. 34).
+---
+Otázka: Objekt UTB v NDS naší univerzity je typu:
+Odpověď: Organizace
+Poznámka: Otázka z testu PPS, č. 255 (str. 34).
+---
+Otázka: Jak se jmenuje jádro NetWare na serveru:
+Odpověď: SERVER.EXE
+Poznámka: Otázka z testu PPS, č. 298 (str. 38).
+---
+Otázka: Synchronizace času na NetWare:
+Odpověď: Je nutná pro časové značky u událostí v NDS · Udržuje stejný čas na stanicích i přes časová pásma · Udržuje stejný čas na serverech i přes časová pásma · Je nutná pro služby NDS a některé síťové aplikace
+Poznámka: Otázka z testu PPS, č. 299 (str. 38).
+---
+Otázka: NetWare server je možné z konzoly serveru ovládat pomocí:
+Odpověď: Systémové konzoly: riadkovými príkazmi a dialog. Utilitami
+Poznámka: Otázka z testu PPS, č. 301 (str. 38).
+---
+Otázka: Každá vývojová verze Windows má odlišného NetWare klienta:
+Odpověď: Pravda
+Poznámka: Otázka z testu PPS, č. 302 (str. 39).
+---
+Otázka: Které základní konfigurační soubory používá vlastní NetWare na serveru:
+Odpověď: AUTOEXEC.NCF · STARTUP.NCF
+Poznámka: Otázka z testu PPS, č. 303 (str. 39).
+---
+Otázka: NetWare na serveru se spouští:
+Odpověď: z DOSu
+Poznámka: Otázka z testu PPS, č. 304 (str. 39).
+---
+Otázka: Jaké typy kontejnerových objektů u Novellu od verze 4 znáte:
+Odpověď: root · země · organizační jednotka · organizace
+Poznámka: Otázka z testu PPS, č. 305 (str. 39).
+---
+Otázka: U kterých souborů vytváří NetWare u klasického souborového systému Turbo FAT:
+Odpověď: U souborů větších jak 64 AB
+Poznámka: Otázka z testu PPS, č. 306 (str. 39).
+---
+Otázka: Síť se softwarem Netware je síť typu client to server:
+Odpověď: Pravda
+Poznámka: Otázka z testu PPS, č. 307 (str. 39).
+---
+Otázka: Jak se jmenuje systémová databáza Netware ve verzi 6:
+Odpověď: eDirectory
+Poznámka: Otázka z testu PPS, č. 308 (str. 39).
+---
+Otázka: Klasický souborový systém Netware na serveru je založen na technologii:
+Odpověď: DET, FAT a turbo FAT
+Poznámka: Otázka z testu PPS, č. 309 (str. 39).
+---
+Otázka: Které typy souborů jsou spustitelné (strojový kód) nebo proveditelé (dávkové soubory) na NetWare serveru:
+Odpověď: NCF · EXE
+Poznámka: Otázka z testu PPS, č. 310 (str. 39).
+---
+Otázka: Do které verze doznal Novell Netware zásadních změn ve struktuře:
+Odpověď: 4
+Poznámka: Otázka z testu PPS, č. 311 (str. 39).
+---
+Otázka: Kolik variant připojení tiskárny u klasického tiskového systému na Netware znáte (číslo):
+Odpověď: 4
+Poznámka: Otázka z testu PPS, č. 312 (str. 39).
+---
+Otázka: Licence NetWare 6.x jsou vázány na server:
+Odpověď: Nepravda
+Poznámka: Otázka z testu PPS, č. 313 (str. 39).
+---
+Otázka: Jaký algoritmus používá NetWare u tabulky DET pro rychlý odhad umístění adresářové položky:
+Odpověď: Hashovací
+Poznámka: Otázka z testu PPS, č. 314 (str. 39).
+---
+Otázka: Jaké typy koncových objektů u Novellu od verze 4 znáte:
+Odpověď: Tiskárna · Logický disk · Skupina · Tisková fronta · Šablona · Tiskový server · Server · Uživatel
+Poznámka: Otázka z testu PPS, č. 315 (str. 40).
+---
+Otázka: Jaké jsou výhody NDPS pro tisky na NetWare:
+Odpověď: Integrace se službami NDS · Jednoduchá centralizovaná správa tiskových prostředků · Automatická instalace ovladačů tiskáren · Nové volby pro konfiguraci tiskáren a tisk. Jobů · Obousměrná výměna informací mezi klienty a tiskárnami · Nezávislost na komunikačním protokolu
+Poznámka: Otázka z testu PPS, č. 316 (str. 40).
+---
+Otázka: Správná posloupnost bloků v NetWare NSS souborového systému je:
+Odpověď: Fyzické disky – diskové oblasti NSS – paměťové fondy – logické disky
+Poznámka: Otázka z testu PPS, č. 317 (str. 40).
+---
+Otázka: Z kterých součástí se skládá NetWare klient ODI pro IPX/SPX protokol:
+Odpověď: Link Support Layer · VLM moduly · Samostatný ovladač síťové karty
+Poznámka: Otázka z testu PPS, č. 318 (str. 40).
+---
+Otázka: Uveďte zkraktu novějšího tiskového systému na NetWare:
+Odpověď: NDPS
+Poznámka: Otázka z testu PPS, č. 319 (str. 40).
+---
+Otázka: Abych mohl mít přístup do NetWare svazku z aplikací pod Windows:
+Odpověď: Namapovaný na DOSovské písmeno · Musím mít k němu odpovídající přístupová práva · Musí být namontovaný
+Poznámka: Otázka z testu PPS, č. 325 (str. 40).
+---
+Otázka: Jaké výhody má NSS NetWare oproti klasickému souborovému systému:
+Odpověď: Nezávislost velikostí RAM na velikosti logických disků · Rychlý přístup k datům bez ohledu na velikost souboru · Přímá podpora dalších souborových systémů · Podpora nových generací paměťových médií · Výrazné zvýšení max. Limitů · Velmi rychlé montování, odmontování a oprava · Možnost využít veškerý nevyužitý diskový prostor
+Poznámka: Otázka z testu PPS, č. 326 (str. 41).
+---
+Otázka: Server s NetWare je nededikovaný server:
+Odpověď: Nepravda
+Poznámka: Otázka z testu PPS, č. 327 (str. 41).

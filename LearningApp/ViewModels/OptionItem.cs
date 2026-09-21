@@ -12,6 +12,7 @@ public partial class OptionItem : ObservableObject
     private static readonly SolidColorBrush AmberBrush = new(Color.Parse("#E08A1E"));
     private static readonly SolidColorBrush GreenBrush = new(Color.Parse("#2E9E4F"));
     private static readonly SolidColorBrush WineBrush = new(Color.Parse("#96204A"));
+    private static readonly SolidColorBrush RedBrush = new(Color.Parse("#D32F2F"));
 
     public OptionItem(string letter, string originalLetter, string text)
     {
@@ -38,8 +39,13 @@ public partial class OptionItem : ObservableObject
         "C" => TealBrush,
         "D" => AmberBrush,
         "E" => GreenBrush,
-        _ => WineBrush,
+        "F" => WineBrush,
+        "G" => RedBrush,
+        _ => BlueBrush,
     };
+
+    /// <summary>True when the question needs several options ticked (shown as a checkbox).</summary>
+    [ObservableProperty] private bool _isMulti;
 
     [ObservableProperty] private bool _isSelected;
     [ObservableProperty] private bool _showCorrect;

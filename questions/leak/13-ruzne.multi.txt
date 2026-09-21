@@ -1,0 +1,57 @@
+Otázka: Na obrázku je zakreslena struktura:
+Obrázek: obrazky/q047.png
+A) provozního kanálu
+B) signálního kanálu
+C) zpětnovazebního kanálu
+D) synchronizačního kanálu
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 47 (str. 7).
+---
+Otázka: Jaká je maximální přenosová rychlost HSCSD pro DL řádově v kb/s:
+Odpověď: Desítky
+Poznámka: Otázka z testu PPS, č. 168 (str. 25).
+---
+Otázka: Jaká je maximální přenosová rychlost HSDPA pro DL řádově v Mb/s:
+Odpověď: Desítky
+Poznámka: Otázka z testu PPS, č. 169 (str. 26).
+---
+Otázka: Jaká je maximální přenosová rychlost u HSCSD na 1 TS v kb/s (číslo bez znaménka):
+Odpověď: 43,2
+Poznámka: Otázka z testu PPS, č. 171 (str. 26).
+---
+Otázka: Kolik multirámců tvoří superrámec u provozního kanálu (číslo):
+Odpověď: 51
+Poznámka: Otázka z testu PPS, č. 198 (str. 28).
+---
+Otázka: Kolik multirámců tvoří superrámec u signalizačního kanálu (číslo):
+Odpověď: 26
+Poznámka: Otázka z testu PPS, č. 199 (str. 28).
+---
+Otázka: Kolik superrámců tvoří jeden hyperrámec (číslo):
+Odpověď: 2048
+Poznámka: Otázka z testu PPS, č. 200 (str. 28).
+---
+Otázka: Který příkaz slouží k ověření aktivity vzdáleného síťového rozhraní:
+Odpověď: Ping
+Poznámka: Otázka z testu PPS, č. 222 (str. 30).
+---
+Otázka: Který příkaz slouží k výpisu konfigurace síťových rozhraní:
+Odpověď: Ipconfig
+Poznámka: Otázka z testu PPS, č. 224 (str. 30).
+---
+Otázka: LDAP protokol je založen na doporučení:
+Odpověď: X. 500
+Poznámka: Otázka z testu PPS, č. 227 (str. 30).
+---
+Otázka: Na obrázku je schéma:
+Obrázek: obrazky/q237.png
+Odpověď: Moderního internetu
+Poznámka: Otázka z testu PPS, č. 237 (str. 32).
+---
+Otázka: Na přímém doručování se podílí:
+Odpověď: Přijímající počítač, který je na stejné LAN jako odesílající počítač · Odesílající počítač
+Poznámka: Otázka z testu PPS, č. 243 (str. 33).
+---
+Otázka: Obvod boost slouží ke korekci:
+Odpověď: Podpětí
+Poznámka: Otázka z testu PPS, č. 256 (str. 35).

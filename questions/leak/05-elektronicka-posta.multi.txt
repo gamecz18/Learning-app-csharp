@@ -1,0 +1,36 @@
+Otázka: Které poštovní protokoly umožňují šifrovaný přenos dat?
+A) Smtp
+B) Pop3
+C) Imap4
+Odpověď: B, C
+Poznámka: Otázka z testu PPS, č. 127 (str. 21).
+---
+Otázka: Při přeposílání e-mailu mezi poštovními servery, cílový poštovní server přijme mail ze těchto podmínek:
+A) adresát má na cílovém poštovním serveru účet roven jménu v cílové adrese
+B) cílová poštovní adresa je vedena v rozesílacím seznamu na cílovém poštovním serveru
+C) cílový poštovní server pracuje pro doménu v cílové mailové adrese
+D) adresát nemá plný účet na cílovém poštovním serveru
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 139 (str. 22).
+---
+Otázka: Protokol IMAP4 má následující vlastnosti ve výchozím nastavení:
+A) protokol umožnuje pomocí poštovního serveru synchonizaci mailů na všech poštovních klientech se stejným účtem
+B) po smazaní e-mailu na klientovi se mail nemaže na serveru a po připojení dalších klientů na server zůstává na všech ostatních klientech
+C) po stažení e-mailu ze serveru na klienta se mail na serveru nemaže
+D) po stažení e-mailu ze serveru na klienta se mail na serveru maže
+E) protokol neumožnuje pomocí poštovního serveru synchonizaci mailů na všech poštovních klientech se stejným účtem
+F) po smazaní e-mailu na klientovi se mail maže i na serveru a po připojení dalších klientů na server i na všech ostatních klientech.
+Odpověď: A, C, F
+Poznámka: Otázka z testu PPS, č. 146 (str. 23).
+---
+Otázka: Které poštovní protokoly umožňují šifrovaný přenos dat:
+Odpověď: POP3 · SMTP · IMAP3 · Pravda
+Poznámka: Otázka z testu PPS, č. 284 (str. 37).
+---
+Otázka: Které poštovní protokoly jsou určeny k přenosu pošty mezi poštovními servery:
+Odpověď: SMTP
+Poznámka: Otázka z testu PPS, č. 328 (str. 41).
+---
+Otázka: Za jakých podmínek může fungovat SMTP šifrování:
+Odpověď: Musí být šifrované oba konce
+Poznámka: Otázka z testu PPS, č. 336 (str. 41).

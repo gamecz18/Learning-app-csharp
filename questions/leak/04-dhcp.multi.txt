@@ -1,0 +1,18 @@
+Otázka: DHCP je zpětně kompatibilní s BootP?
+Odpověď: Pravda
+Poznámka: Otázka z testu PPS, č. 130 (str. 21).
+---
+Otázka: BootP (Boot Protocol) přiděluje sítové parametry.
+A) staticky i dynamicky
+B) pouze staticky
+C) pouze dynamicky
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 138 (str. 22).
+---
+Otázka: DHCP server nemůže pracovat pro více LAN:
+Odpověď: Nepravda
+Poznámka: Otázka z testu PPS, č. 290 (str. 38).
+---
+Otázka: Které parametry musí přidělit DHCP server koncovému zařízení, aby mohlo pracovat ve více LAN pod protokolem TCP/IP bez připojení do internetu, bez využití jmenné služby a časové synchronizace?
+Odpověď: IP adresu · IP adresu brány · Síťovou masku / submasku
+Poznámka: Otázka z testu PPS, č. 333 (str. 41).

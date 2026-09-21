@@ -1,0 +1,39 @@
+Otázka: Které protokoly se používají u sítí VPN na 4 a 5 vrstvě 5 vrstvého modelu TCP/IP.
+A) TLS (Transport Layer Security)
+B) GRE (Generic Routing Encapsulation)
+C) IPsec
+D) L2TP (Layer 2 Tunnering Protocol)
+E) SSL (Secure Socket Layer)
+F) PPTP (Point-to-Point Tunnering Protocol)
+G) IPoverIP
+Odpověď: A, E
+Poznámka: Otázka z testu PPS, č. 140 (str. 22).
+---
+Otázka: Na který vrstvách modelu TCP/IP je možné provozovat VPN:
+A) transportní
+B) linkové
+C) internetové
+D) fyzické
+E) aplikační
+Odpověď: A, B, C, E
+Poznámka: Otázka z testu PPS, č. 151 (str. 24).
+---
+Otázka: Jaké protokoly se používají u VPN na 3. vrstvě 5-ti vrstvého modelu TCP/IP (napiště zkratku libovolného protokolu):
+Odpověď: IPoverIP
+Poznámka: Otázka z testu PPS, č. 182 (str. 26).
+---
+Otázka: Na kterých vrstvách modelu TCP/IP je možné provozovat VPN:
+Odpověď: Linkové · Internetové · Aplikační · Transportní
+Poznámka: Otázka z testu PPS, č. 234 (str. 31).
+---
+Otázka: Pokud spojím pomocí VPN dvě sítě v odlehlých pobočkách firmy, budu mít v obojích sítích pocit:
+Odpověď: Ze pracuji v jedné síti u všech síťových služeb
+Poznámka: Otázka z testu PPS, č. 265 (str. 35).
+---
+Otázka: VPN slouží:
+Odpověď: K vzájemnému propojení počítačů nebo celých sítí pomocí veřejné sítě
+Poznámka: Otázka z testu PPS, č. 278 (str. 36).
+---
+Otázka: VPN vytvářím prostřednictvím technologie:
+Odpověď: Síťový tunel
+Poznámka: Otázka z testu PPS, č. 330 (str. 41).

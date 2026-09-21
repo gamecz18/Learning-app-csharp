@@ -1,0 +1,528 @@
+Otázka: Jaký multiplex používají sítě založené na „technologii“ CDMA:
+A) vícenásobný přístup pomocí kódového dělení
+B) časový multiplex
+C) frekvenční multiplex
+D) ani jeden z uvedených
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 5 (str. 1).
+---
+Otázka: Maximálně kolik TS používá GPRS/EDGE v běžně používaných třídách 1 až 12 (celé číslo bez znaménka)?
+Odpověď: 5
+Poznámka: Otázka z testu PPS, č. 21 (str. 3).
+---
+Otázka: Z kterých částí se skládá systém GSM:
+A) externích telekomunikačních sítí
+B) operátorů
+C) celulárního systému GSM
+Odpověď: A, B, C
+Poznámka: Otázka z testu PPS, č. 22 (str. 4).
+---
+Otázka: Jaká je maximální přenosová rychlost u EDGE na 1 TS v kb/s (číslo bez znaménka):
+Odpověď: 59.2
+Poznámka: Otázka z testu PPS, č. 23 (str. 4).
+---
+Otázka: Na kolik radiových kanálů je rozděleno pásmo 1800 MHz (celé číslo bez znaménka):
+Odpověď: 374
+Poznámka: Otázka z testu PPS, č. 24 (str. 4).
+---
+Otázka: U sítí GSM s GPRS je skupina zařízení B charakterizována:
+A) při připojení pomocí GPRS, pokud nepřenášíme data, umí přijímat hovory i SMS, při přenosu dat pomocí GPRS je pro další komunikaci nedostupný. Většina telefonů s GPRS
+B) telefon umí přijímat hovory i SMS společně s daty GPRS
+C) zařízení umožňuje pouze přenos GPRS dat, není možné přes něj provozovat hlasové služby
+D) při připojení pomocí GPRS je pro hlasové služby nedostupný (nikdo se vám nedovolá), např. PCMCIA GPRS karty
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 25 (str. 4).
+---
+Otázka: Jaký typ modulace používá GSM pro EDGE? a. OFDM:
+A) QAM c.GMSK 8-PSK
+B) QPSK
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 26 (str. 4).
+---
+Otázka: Jaké frekvenční pásma využívá GSM v Evropě:
+A) 850 MHz
+B) 1900 MHz
+C) 900 MHz
+D) 1800 MHz
+Odpověď: C, D
+Poznámka: Otázka z testu PPS, č. 27 (str. 4).
+---
+Otázka: Kterými parametry je určen fyzický kanál u GSM sítí:
+A) typem přenášeného burstu
+B) pořadovým číslem TS
+C) číslem RK
+D) pořadovým číslem v logickém kanálu
+Odpověď: B, C
+Poznámka: Otázka z testu PPS, č. 28 (str. 4).
+---
+Otázka: Kolik hovorů můžeme u HR GSM obecně přenést přes 1 RK (celé číslo bez znaménka):
+Odpověď: 8
+Poznámka: Otázka z testu PPS, č. 29 (str. 4).
+---
+Otázka: V jaké fázi vývoje se nachází klasická síť GSM (TDMA + FDMA):
+A) 2.5
+B) 3
+C) 2.75
+D) 4
+E) 2
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 30 (str. 4).
+---
+Otázka: Jaký typ modulace používá GSM pro GPRS?
+A) GMSK
+B) QAM
+C) OFDM
+D) QPSK
+E) 8-PSK
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 31 (str. 5).
+---
+Otázka: Logické kanály u GSM dělíme na:
+A) signalizační kanály - SC
+B) radiové kanály
+C) provozní kanály - TCH
+D) fyzické kanály
+Odpověď: A, C
+Poznámka: Otázka z testu PPS, č. 32 (str. 5).
+---
+Otázka: Jaká je maximální rychlost pohybující se GSM stanice v km (celé číslo bez znaménka):
+Odpověď: 250
+Poznámka: Otázka z testu PPS, č. 33 (str. 5).
+---
+Otázka: Kterou duplexní metodu používá T-Mobile u sítě UMTS:
+A) TDD
+B) FDD
+C) MDD
+D) LDD
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 34 (str. 5).
+---
+Otázka: Na kolik radiových kanálů je rozděleno pásmo 900 MHz (celé číslo bez znaménka)? 42. Jaký je maximální vysílací výkon mobilní stanice v pásmu 1800 MHz ve W?
+Odpověď: 124 | 0.8
+Poznámka: Otázka z testu PPS, č. 35 (str. 5).
+---
+Otázka: . Stanovte správné pořadí priorit u GSM sítí (od nejvyšší priority k nejnižší):
+A) hovory/CSD -> HSCSD -> GPRS/EDGE
+B) HSCSD ->hovory/CSD -> GPRS/EDGE
+C) GPRS/EDGE -> HSCSD ->hovory/CSD
+D) HSCSD -> GPRS/EDGE ->hovory/CSD
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 36 (str. 5).
+---
+Otázka: Které typy GSM signalizačních kanálů znáte:
+A) BCCH
+B) TCH/H
+C) DCCH
+D) CCCH
+E) TCH/F
+Odpověď: A, C, D
+Poznámka: Otázka z testu PPS, č. 37 (str. 5).
+---
+Otázka: Kolik hovorů můžeme u FR GSM obecně přenést přes 1 RK (celé číslo bez znaménka):
+Odpověď: 8
+Poznámka: Otázka z testu PPS, č. 38 (str. 5).
+---
+Otázka: Které konfigurace slotů patří k multislot třídě 10 GPRS/EDGE:
+A) 4+1, 3+2
+B) 3+1
+C) 4+1
+D) 4+1, 3+2, 2+3, 1+4
+E) 2+1
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 39 (str. 5).
+---
+Otázka: Která organizace v současné době vyvíjí sítě GSM:
+A) GSM
+B) ETSI
+C) ANSI
+D) IEEE
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 41 (str. 6).
+---
+Otázka: Na obrázku je znázorněn:
+Obrázek: obrazky/q042.png
+A) normální burst
+B) synchronizační burst
+C) přístupový burst
+D) burst pro kmitočtovou korekci
+E) prázdný burst
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 42 (str. 6).
+---
+Otázka: Maximálně kolik TS používá GPRS/EDGE v multislot třídě 12 pro UL (celé číslo bez znaménka)?
+Odpověď: 4
+Poznámka: Otázka z testu PPS, č. 43 (str. 6).
+---
+Otázka: Pomocí kolika TS se přenese u GSM sítí 1 burst (celé číslo):
+Odpověď: 1
+Poznámka: Otázka z testu PPS, č. 44 (str. 6).
+---
+Otázka: U sítí GSM a GPRS je skupina zařízení C charakterizována:
+A) telefon umí přijímat hovory i SMS společně s daty GPRS
+B) zařízení umožňuje pouze přenos GPRS dat, není možnost přes něj provozovat hlasové služby
+C) při připojení pomocí GPRS, pokud nepřenášíme data, umí přijímat hovory i SMS, při přenosu dat pomocí GPRS je pro další komunikaci nedostupný. Většina telefonů s GPRS
+D) při připojení pomocí GPRS je pro hlasové služby nedostupný (nikdo se vám nedovolá), např. PCMCIA GPRS karty
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 45 (str. 7).
+---
+Otázka: Jaký typ modulace používá GSM pro hovory:
+A) GMSK
+B) QPSK
+C) QAM
+D) OFDM
+E) 8-PSK
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 46 (str. 7).
+---
+Otázka: Propojení označené modrou šipkou se jmenuje:
+Obrázek: obrazky/q102.png
+A) rooming
+B) handover
+C) piercing
+D) peering
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 102 (str. 17).
+---
+Otázka: Kolik základových stanic s jinou frekvencí musí být umístěno mezi základovými stanicemi se stejnou frekvencí?
+Odpověď: 2
+Poznámka: Otázka z testu PPS, č. 106 (str. 18).
+---
+Otázka: Které doporučení IEEE popisuje síť WiMax:
+A) 802.16
+B) 802.11
+C) 802.6
+D) 802.9
+E) 802.3
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 111 (str. 18).
+---
+Otázka: Jaký je maximální dosah přístupového bodu u sítě WiMax v otevřeném terénu v km (celé číslo bez znaménka):
+Odpověď: 50
+Poznámka: Otázka z testu PPS, č. 112 (str. 19).
+---
+Otázka: Která kódovací schémata používá GSM GPRS:
+A) Mcs5-mcs9
+B) MCS1-MCS9
+C) CS1-CS4
+D) MCS1-MCS4
+Odpověď: C
+Poznámka: Otázka z testu PPS, č. 115 (str. 19).
+---
+Otázka: Na kolik TS (time slotů) je rozdělen pomocí TDM jeden rámec u GSM (číslo):
+Odpověď: 8
+Poznámka: Otázka z testu PPS, č. 118 (str. 19).
+---
+Otázka: Jaká je řadově maximální teoretická přenosová rychlost u DL u nejrychlejší UMTS verze v MB/s:
+A) Tisíce
+B) Desítky
+C) Jednotky
+D) Stovky
+Odpověď: D
+Poznámka: Otázka z testu PPS, č. 119 (str. 20).
+---
+Otázka: Které multiplexy využívá síť UMTS:
+A) TDM
+B) CDM
+C) WDM
+D) FDM
+Odpověď: B
+Poznámka: Otázka z testu PPS, č. 120 (str. 20).
+---
+Otázka: Které typy rozhraní se používají pro komunikaci mezi mobilním telefonem a PC.
+A) LPT
+B) IrDA
+C) SCSI
+D) USB
+E) Blueatooth
+F) IDE
+Odpověď: B, E
+Poznámka: Otázka z testu PPS, č. 121 (str. 20).
+---
+Otázka: V jakém pásmu se používá WiMax v ČR?
+A) Licencovaném
+B) Ani v jednom z vyjmenovaných
+C) bezlicenčním
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 122 (str. 20).
+---
+Otázka: Kolik bitů přeneseme v daném okamžiku 8PKS modulací:
+Odpověď: 3
+Poznámka: Otázka z testu PPS, č. 126 (str. 20).
+---
+Otázka: Na jakou maximální vzdálenost se lze připojit u LTE (km):
+Odpověď: Desítky
+Poznámka: Otázka z testu PPS, č. 129 (str. 21).
+---
+Otázka: Mobilní sítě 5G jsou:
+A) HW a SW nádstavbou na sítě LTE
+B) HW a SW nadstavbou na sítě GSM
+C) HW a SW nadstavbou na sítě UMTS ) samostatně budované sítě
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 132 (str. 21).
+---
+Otázka: Na jakou maximální vzdálenost řádově km se u LTE můžete připojit mobilním zařízením.
+A) Jednotky
+B) Desítky
+C) Stovky
+D) tisíce
+Odpověď: A
+Poznámka: Otázka z testu PPS, č. 133 (str. 21).
+---
+Otázka: Do jaké maximální rychlosti mobilního zařízení je navržena síť WiMax v km/hod (číslo):
+Odpověď: 150
+Poznámka: Otázka z testu PPS, č. 155 (str. 25).
+---
+Otázka: Jak se jmenuje (zkratkou) odpovídající blok mobilní sítě GSM BTS u mobilní sítě UMTS:
+Odpověď: Node B
+Poznámka: Otázka z testu PPS, č. 159 (str. 25).
+---
+Otázka: Jak se jmenuje (zkratkou) radiová přístupová síť u mobilní sítě UMTS:
+Odpověď: UTRAN
+Poznámka: Otázka z testu PPS, č. 160 (str. 25).
+---
+Otázka: Jak se jmenuje řídicí stanice základových stanic v síti UMTS:
+Odpověď: RNC
+Poznámka: Otázka z testu PPS, č. 161 (str. 25).
+---
+Otázka: Jaká je doba trvání 1 TDMA rámce u GSM v ms (celé číslo bez znaménka):
+Odpověď: 4615 - (4.615 ms desatinné)
+Poznámka: Otázka z testu PPS, č. 164 (str. 25).
+---
+Otázka: Jaká je doba trvání 1 TS u GSM v ms (celé číslo bez znaménka):
+Odpověď: 577 - (0.577 ms desatinné)
+Poznámka: Otázka z testu PPS, č. 165 (str. 25).
+---
+Otázka: Jaká je maximální přenosová rychlost u GPRS na 1 TS v kb/s (číslo bez znaménka):
+Odpověď: 21.4
+Poznámka: Otázka z testu PPS, č. 170 (str. 26).
+---
+Otázka: Jaká je maximální rychlost pro DL u CDMA Revize A řádově v Mb/s:
+Odpověď: Jednotky
+Poznámka: Otázka z testu PPS, č. 175 (str. 26).
+---
+Otázka: Jaká je maximální šířka RK u sítě WiMax v MHz (číslo):
+Odpověď: 20
+Poznámka: Otázka z testu PPS, č. 176 (str. 26).
+---
+Otázka: Jaká je šířka RK u GSM v kHz (číslo):
+Odpověď: 200
+Poznámka: Otázka z testu PPS, č. 178 (str. 26).
+---
+Otázka: Jaká kódovací schémata používá GSM EDGE:
+Odpověď: MCS1 – MCS9
+Poznámka: Otázka z testu PPS, č. 180 (str. 26).
+---
+Otázka: Jakou přístupovou metodu používá mobilní síť 3. generace:
+Odpověď: WCDMA
+Poznámka: Otázka z testu PPS, č. 185 (str. 27).
+---
+Otázka: Jaký je maximální dosah přístupového bodu u sítě WiMax v husté zástavbě v km, zadejte střed intervalu (číslo):
+Odpověď: 4
+Poznámka: Otázka z testu PPS, č. 187 (str. 27).
+---
+Otázka: Jaký je maximální dosah základové stanice NodeB u sítě UMTS v km (číslo):
+Odpověď: 30
+Poznámka: Otázka z testu PPS, č. 188 (str. 27).
+---
+Otázka: Jaký je maximální vysílací výkon mobilní stanice v pásmu 1800 MHz ve W řádově:
+Odpověď: 0.1
+Poznámka: Otázka z testu PPS, č. 189 (str. 27).
+---
+Otázka: Jaký je maximální vysílací výkon mobilní stanice v pásmu 900 MHz ve W:
+Odpověď: 2
+Poznámka: Otázka z testu PPS, č. 190 (str. 27).
+---
+Otázka: Jaký je odstup mezi příjmem a vysíláním u mobilní stanice v TS (číslo):
+Odpověď: 3
+Poznámka: Otázka z testu PPS, č. 191 (str. 27).
+---
+Otázka: Kolik bitů přeneseme v daném okamžiku 8PSK modulací (číslo):
+Odpověď: 3
+Poznámka: Otázka z testu PPS, č. 195 (str. 27).
+---
+Otázka: Kolik bitů přeneseme v daném okamžiku GMSK modulací (číslo):
+Odpověď: 1
+Poznámka: Otázka z testu PPS, č. 196 (str. 27).
+---
+Otázka: Kolik hovorů můžeme u halfrate GSM obecně přenést přes 1 RK (číslo):
+Odpověď: 16
+Poznámka: Otázka z testu PPS, č. 197 (str. 28).
+---
+Otázka: Kolik TDMA rámců tvoří multirámec u provozního kanálu (číslo):
+Odpověď: 26
+Poznámka: Otázka z testu PPS, č. 201 (str. 28).
+---
+Otázka: Kolik TDMA rámců tvoří multirámec u signalizačního kanálu (číslo):
+Odpověď: 51
+Poznámka: Otázka z testu PPS, č. 202 (str. 28).
+---
+Otázka: Kolik typů burstů znáte u GSM sítí (celé číslo):
+Odpověď: 5
+Poznámka: Otázka z testu PPS, č. 204 (str. 28).
+---
+Otázka: Kolikrát je větší šířka jednoho RK u sítě UMTS ve srovnání se sítí GSM:
+Odpověď: 25
+Poznámka: Otázka z testu PPS, č. 205 (str. 28).
+---
+Otázka: Která část sítě GSM musí být zcela nahrazena při implementaci sítě UMTS do stávající sítě GSM:
+Odpověď: BSS
+Poznámka: Otázka z testu PPS, č. 206 (str. 28).
+---
+Otázka: Které třídy (multiclass) se běžně používají u mobilních telefonů pro přenos dat pomocí EDGE:
+Odpověď: 12 · 10 · 8
+Poznámka: Otázka z testu PPS, č. 207 (str. 28).
+---
+Otázka: Které části sítě GSM (po úpravě) se využívají při implementaci sítě UMTS do stávající sítě GSM:
+Odpověď: UTRAN
+Poznámka: Otázka z testu PPS, č. 209 (str. 28).
+---
+Otázka: Které konfigurace slotů patří k multislot třídě 12 GPRS/EDGE:
+Odpověď: 4+1, 3+2, 2+3, 1+4
+Poznámka: Otázka z testu PPS, č. 210 (str. 28).
+---
+Otázka: Které konfigurace slotů patří k multislot třídě 8 GPRS/EDGE:
+Odpověď: 4+1
+Poznámka: Otázka z testu PPS, č. 211 (str. 28).
+---
+Otázka: Které metody WCDMA používá mobilní síť UMTS:
+Odpověď: FDD · TDD
+Poznámka: Otázka z testu PPS, č. 212 (str. 29).
+---
+Otázka: Které multiplexy využívá síť GSM:
+Odpověď: FDM · CDM · TDM
+Poznámka: Otázka z testu PPS, č. 213 (str. 29).
+---
+Otázka: Které typy burstů v GSM sítích znáte:
+Odpověď: Synchronizační burst · Normální burst · Burst pro kmitočtovou korekci · Přístupový burst · Prázdný burst
+Poznámka: Otázka z testu PPS, č. 218 (str. 29).
+---
+Otázka: Které typy GSM provozních kanálů znáte:
+Odpověď: TCH/F · TCH/H
+Poznámka: Otázka z testu PPS, č. 219 (str. 29).
+---
+Otázka: Kteří operátoři nabízejí připojení přes CDMA:
+Odpověď: Telefónica O2 · Vodafone · U:fon
+Poznámka: Otázka z testu PPS, č. 226 (str. 30).
+---
+Otázka: Maximálně kolik TS používá GPRS/EDGE v multislot třídě 10 pro DL (číslo):
+Odpověď: 4
+Poznámka: Otázka z testu PPS, č. 228 (str. 30).
+---
+Otázka: Maximálně kolik TS používá GPRS/EDGE v multislot třídě 8 pro DL (číslo):
+Odpověď: 4
+Poznámka: Otázka z testu PPS, č. 229 (str. 30).
+---
+Otázka: Maximálně kolik TS používá GPRS/EDGE v multislot třídě 8 pro UL (celé číslo bez znaménka):
+Odpověď: 1
+Poznámka: Otázka z testu PPS, č. 230 (str. 31).
+---
+Otázka: Maximální rychlost pohybu terminálu při používání UMTS v km/h je:
+Odpověď: 120
+Poznámka: Otázka z testu PPS, č. 232 (str. 31).
+---
+Otázka: Na jakém principu pracuje metoda FDD (WCDMA):
+Odpověď: Vysílání a příjem na odlišných frekvencích, párové pásmo
+Poznámka: Otázka z testu PPS, č. 233 (str. 31).
+---
+Otázka: Na obrázku je znázorněn:
+Obrázek: obrazky/q238.png
+Odpověď: Normální burst
+Poznámka: Otázka z testu PPS, č. 238 (str. 32).
+---
+Otázka: Na obrázku je znázorněn:
+Obrázek: obrazky/q239.png
+Odpověď: Synchronizační burst
+Poznámka: Otázka z testu PPS, č. 239 (str. 32).
+---
+Otázka: Na obrázku je znázorněn:
+Obrázek: obrazky/q240.png
+Odpověď: Přístupový burst
+Poznámka: Otázka z testu PPS, č. 240 (str. 33).
+---
+Otázka: Napište základní jednotkou přenosu v GSM sítích (jedno slovo):
+Odpověď: Burst
+Poznámka: Otázka z testu PPS, č. 245 (str. 33).
+---
+Otázka: Napište zkratku GSM pomalého signalizačního kanálu, přes které jsou posílány SMS během hovoru (1 zkratka):
+Odpověď: SACCH
+Poznámka: Otázka z testu PPS, č. 246 (str. 34).
+---
+Otázka: Plné znění zkratky GPRS je:
+Odpověď: General Paket Radio Service
+Poznámka: Otázka z testu PPS, č. 259 (str. 35).
+---
+Otázka: Pomocí kolika 20Mhz kanálů je realizovaná agregovaná kapacita 375 Mb/s u WiMaxu:
+Odpověď: 5
+Poznámka: Otázka z testu PPS, č. 266 (str. 35).
+---
+Otázka: Především k jakému účelu byla vyvinuta síť UMTS:
+Odpověď: K rychlým datovým přenosům
+Poznámka: Otázka z testu PPS, č. 268 (str. 35).
+---
+Otázka: U HR GSM je hovor přenášen:
+Odpověď: V každém rámci - 1 TS je rozdělen na dva hovory
+Poznámka: Otázka z testu PPS, č. 272 (str. 36).
+---
+Otázka: U sítí GSM s GPRS je skupina zařízení A charakterizována:
+Odpověď: Telefon umí přijímat hovory i SMS společně s daty GPRS
+Poznámka: Otázka z testu PPS, č. 274 (str. 36).
+---
+Otázka: Všechny verze WiMax vyžadují přímou viditelnost mezi mobilním zařízením a základovou stanicí:
+Odpověď: Nepravda
+Poznámka: Otázka z testu PPS, č. 279 (str. 37).
+---
+Otázka: Z kterých bloků se skládá GSM BSS:
+Odpověď: BTS · BSC
+Poznámka: Otázka z testu PPS, č. 280 (str. 37).
+---
+Otázka: Z kterých bloků se skládá GSM OSS:
+Odpověď: OMC · ADC · NMC
+Poznámka: Otázka z testu PPS, č. 281 (str. 37).
+---
+Otázka: Na kolik TS (time slotů) je rozdělem pomocí TDM jeden rámec u GSM:
+Odpověď: 8
+Poznámka: Otázka z testu PPS, č. 283 (str. 37).
+---
+Otázka: Mobilní sítě 5G jsou:
+Odpověď: HW a SW nádstavbou na sítě LTE
+Poznámka: Otázka z testu PPS, č. 285 (str. 37).
+---
+Otázka: Na jakou maximální vzdálenost řádově km se u LTE můžeme připojit mobilním zařízením:
+Odpověď: Jednotky
+Poznámka: Otázka z testu PPS, č. 286 (str. 37).
+---
+Otázka: CDM (Code Division Multiplex) můžeme popsat takto:
+Odpověď: Každé koncové zařízení má přidělen jiný kódový klíč
+Poznámka: Otázka z testu PPS, č. 293 (str. 38).
+---
+Otázka: Zkratka GSM znamená:
+Odpověď: Global System for Mobile Communication
+Poznámka: Otázka z testu PPS, č. 297 (str. 38).
+---
+Otázka: Zkratka GSM znamená:
+Odpověď: Global System for Mobile Communication
+Poznámka: Otázka z testu PPS, č. 300 (str. 38).
+---
+Otázka: Jakou modulaci používají 3G sítě:
+Odpověď: UMTS
+Poznámka: Otázka z testu PPS, č. 320 (str. 40).
+---
+Otázka: Řádově maximální rychlost DL u 5G sítě v Gb/s:
+Odpověď: Desítky
+Poznámka: Otázka z testu PPS, č. 329 (str. 41).
+---
+Otázka: Jaká je řádově rychlost v Mb/s u LTE-Advanced:
+Odpověď: Desítky
+Poznámka: Otázka z testu PPS, č. 331 (str. 41).
+---
+Otázka: Jaké typy sítí provozuje O2:
+Odpověď: 5G · LTE · UMTS
+Poznámka: Otázka z testu PPS, č. 334 (str. 41).
+---
+Otázka: Kteří operátoři podporují UMTS sítě:
+Odpověď: O2 · Vodafon · T-Mobile · Nordic (dříve U:fon)
+Poznámka: Otázka z testu PPS, č. 335 (str. 41).
+---
+Otázka: Jaké pásma využívá GSM v Americe:
+Odpověď: 850 Mhz · 1900 MHz
+Poznámka: Otázka z testu PPS, č. 338 (str. 41).
