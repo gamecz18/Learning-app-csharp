@@ -1,3 +1,4 @@
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LearningApp.Models;
@@ -32,6 +33,8 @@ public partial class FlashcardsViewModel : ViewModelBase
     [ObservableProperty] private string _backText = "";
     [ObservableProperty] private string _noteText = "";
     [ObservableProperty] private bool _hasNote;
+    [ObservableProperty] private IImage? _questionImage;
+    [ObservableProperty] private bool _hasImage;
     [ObservableProperty] private bool _isRevealed;
     [ObservableProperty] private bool _isFinished;
     [ObservableProperty] private string _summaryText = "";
@@ -49,6 +52,8 @@ public partial class FlashcardsViewModel : ViewModelBase
         HasOptions = !q.IsOpen;
         OptionsText = q.IsOpen ? "" : string.Join("\n", q.Options.Select(o => $"{o.Letter}) {o.Text}"));
         BackText = q.IsOpen ? string.Join("  |  ", q.AcceptedAnswers) : q.CorrectAnswerDisplay;
+        QuestionImage = q.Image;
+        HasImage = QuestionImage is not null;
         NoteText = q.Note;
         HasNote = q.HasNote;
         IsRevealed = false;

@@ -45,6 +45,10 @@
 
                                 <TextBlock Classes="body" Text="{Binding Text}" FontSize="16" FontWeight="SemiBold"/>
 
+                                <Border CornerRadius="8" ClipToBounds="True" HorizontalAlignment="Left" IsVisible="{Binding HasImage}">
+                                    <Image Source="{Binding Image}" MaxHeight="220" Stretch="Uniform" StretchDirection="DownOnly"/>
+                                </Border>
+
                                 <ItemsControl ItemsSource="{Binding Options}" IsVisible="{Binding !IsOpen}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="vm:BrowseOption">

@@ -18,13 +18,15 @@ public sealed class BrowseItem
         TopicText = string.IsNullOrEmpty(q.Group) ? q.Topic : $"{q.Group} · {q.Topic}";
         Accent = TopicPalette.BrushFor(q.Topic);
         AccentSoft = TopicPalette.SoftBrushFor(q.Topic);
-        Options = q.Options.Select(o => new BrowseOption($"{o.Letter}) {o.Text}", o.Letter == q.CorrectAnswer)).ToList();
+        Options = q.Options.Select(o => new BrowseOption($"{o.Letter}) {o.Text}", q.CorrectLetters.Contains(o.Letter))).ToList();
         AnswerText = q.IsOpen ? string.Join("  |  ", q.AcceptedAnswers) : "";
         StatsText = p is null || p.Attempts == 0
             ? "ještě nezodpovězeno"
             : $"✅ {p.Correct} · ❌ {p.Wrong} · box {p.Box}/{ProgressStore.MaxBox}";
         IsWeak = p is { Attempts: > 0 } && (p.LastWrong || p.Wrong > p.Correct);
-        TypeText = q.IsOpen ? "📝 otevřená" : "🔤 ABCD";
+        TypeText = q.IsOpen ? "📝 otevřená" : q.IsMultiChoice ? "☑ více odpovědí" : "🔤 ABCD";
+        Image = q.Image;
+        HasImage = Image is not null;
     }
 
     public int Number { get; }
@@ -32,6 +34,8 @@ public sealed class BrowseItem
     public string TopicText { get; }
     public string TypeText { get; }
     public IBrush Accent { get; }
+    public IImage? Image { get; }
+    public bool HasImage { get; }
     public IBrush AccentSoft { get; }
     public string Text => Question.Text;
     public bool IsOpen => Question.IsOpen;

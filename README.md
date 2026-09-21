@@ -58,6 +58,26 @@ Odpověď: C
 Poznámka: IMAP4 nešifrovaný 143, šifrovaný 993. (slide 91)
 ```
 
+Otázka s více správnými odpověďmi – správná písmena se oddělí čárkou. V aplikaci se u ní zobrazí
+zaškrtávací políčka a uznají se jen tehdy, když sedí celá sada:
+
+```
+Otázka: Statický NAT 1:1 můžeme popsat takto:
+A) privátní adresy nemohou být přístupné z vnější sítě
+B) nešetří veřejné adresy
+C) čísla portů se nemění
+D) privátní adresy mohou být přístupné z vnější sítě
+Odpověď: B, C, D
+```
+
+K otázce lze přidat obrázek řádkem `Obrázek:` s cestou relativní k souboru s otázkami:
+
+```
+Otázka: Jaké směrování je uvedeno na obrázku (slovo):
+Obrázek: obrazky/q086.png
+Odpověď: přímé
+```
+
 Otevřená otázka (více přijatelných odpovědí oddělených `|`):
 
 ```

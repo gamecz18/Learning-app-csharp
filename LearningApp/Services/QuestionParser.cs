@@ -8,11 +8,13 @@ namespace LearningApp.Services;
 /// Parses the text question format:
 /// <code>
 /// Otázka: Text otázky?
+/// Obrázek: obrazky/q001.png
 /// A) První možnost
 /// B) Druhá možnost
 /// Odpověď: B
 /// Poznámka: Doplňující informace
 /// </code>
+/// More than one correct option is written as "Odpověď: B, D".
 /// Open questions have no options; alternatives in the answer are separated by "|".
 /// Blocks in a .multi.txt file are separated by a line of "---".
 /// </summary>
@@ -21,20 +23,22 @@ public static partial class QuestionParser
     [GeneratedRegex(@"^\s*-{3,}\s*$")]
     private static partial Regex SeparatorRegex();
 
-    [GeneratedRegex(@"^([A-Ha-h])[\)\.:]\s*(.*)$")]
+    [GeneratedRegex(@"^([A-Ja-j])[\)\.:]\s*(.*)$")]
     private static partial Regex OptionRegex();
 
     private static readonly string[] QuestionKeys = ["otázka:", "otazka:", "question:"];
     private static readonly string[] AnswerKeys = ["odpověď:", "odpoved:", "answer:"];
     private static readonly string[] NoteKeys = ["poznámka:", "poznamka:", "note:"];
+    private static readonly string[] ImageKeys = ["obrázek:", "obrazek:", "image:"];
 
     public static IReadOnlyList<Question> ParseFile(string path, string topic, string group)
     {
         var content = File.ReadAllText(path, Encoding.UTF8);
+        var baseDir = Path.GetDirectoryName(Path.GetFullPath(path)) ?? "";
         var questions = new List<Question>();
         foreach (var block in SplitBlocks(content))
         {
-            var q = ParseBlock(block, path, topic, group);
+            var q = ParseBlock(block, path, topic, group, baseDir);
             if (q is not null)
                 questions.Add(q);
         }
@@ -62,13 +66,14 @@ public static partial class QuestionParser
             yield return current.ToString();
     }
 
-    public static Question? ParseBlock(string block, string sourceFile = "", string topic = "", string group = "")
+    public static Question? ParseBlock(string block, string sourceFile = "", string topic = "", string group = "", string baseDir = "")
     {
         var text = new StringBuilder();
         var note = new StringBuilder();
         var answer = new StringBuilder();
         var options = new List<(string Letter, StringBuilder Text)>();
         StringBuilder? current = null;
+        string? imageFile = null;
 
         foreach (var rawLine in block.Split('\n'))
         {
@@ -92,6 +97,12 @@ public static partial class QuestionParser
             {
                 note.Clear().Append(value);
                 current = note;
+                continue;
+            }
+            if (TryStripKey(line, ImageKeys, out value))
+            {
+                imageFile = value;
+                current = null;
                 continue;
             }
 
@@ -125,15 +136,24 @@ public static partial class QuestionParser
 
         if (optionList.Count > 0)
         {
-            correct = correct.ToUpperInvariant();
-            // "Odpověď: B) text" -> "B"
-            if (correct.Length > 1 && ")..:".Contains(correct[1]))
-                correct = correct[..1];
-            if (optionList.All(o => o.Letter != correct))
-                return null; // correct letter does not match any option - invalid question
+            var letters = correct
+                .ToUpperInvariant()
+                .Split([',', ';', '+', ' ', '\t'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(s => s.TrimEnd(')', '.', ':'))
+                .ToList();
+            if (!letters.Any(l => optionList.Any(o => o.Letter == l)))
+                return null; // the answer does not name any of the options - invalid question
         }
 
-        return new Question(questionText, optionList, correct, note.ToString().Trim(), sourceFile, topic, group);
+        string? imagePath = null;
+        if (!string.IsNullOrWhiteSpace(imageFile))
+        {
+            var candidate = Path.IsPathRooted(imageFile) ? imageFile : Path.Combine(baseDir, imageFile);
+            imagePath = Path.GetFullPath(candidate);
+        }
+
+        return new Question(questionText, optionList, correct, note.ToString().Trim(),
+                            sourceFile, topic, group, imagePath);
     }
 
     private static bool TryStripKey(string line, string[] keys, out string value)
