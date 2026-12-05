@@ -10,6 +10,34 @@
         Background="{DynamicResource AppBackgroundBrush}"
         WindowStartupLocation="CenterScreen">
 
-    <ContentControl Content="{Binding CurrentPage}" />
+    <Grid>
+        <!-- Ctrl + mouse wheel / Ctrl + +/-/0 zooms the whole UI (see MainWindow.axaml.cs). -->
+        <LayoutTransformControl x:Name="ZoomHost">
+            <ContentControl Content="{Binding CurrentPage}" />
+        </LayoutTransformControl>
+
+        <!-- Short-lived zoom indicator; sits outside ZoomHost so it is never scaled itself. -->
+        <Border x:Name="ZoomToast"
+                HorizontalAlignment="Center" VerticalAlignment="Top"
+                Margin="0,16,0,0" Padding="16,8,8,8"
+                CornerRadius="12" BorderThickness="1"
+                Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BoxShadow="0 6 20 0 #33000000"
+                Opacity="0" IsVisible="False">
+            <Border.Transitions>
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                </Transitions>
+            </Border.Transitions>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="🔍" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock x:Name="ZoomText" Text="100 %" MinWidth="52"
+                           FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <Button x:Name="ZoomResetButton" Content="Obnovit výchozí"
+                        Click="OnZoomResetClick" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
 
 </Window>

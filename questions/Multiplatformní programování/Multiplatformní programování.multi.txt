@@ -1,0 +1,231 @@
+Otázka: Jaká je role Qt Event Loop?
+A) Zpracování asynchronních slotů
+B) Detekce nedostatku paměti
+C) Zpracovávat uživatelské události
+Odpověď: A, C
+Poznámka: Event loop zpracovává uživatelské události i asynchronně volané sloty (queued connection).
+---
+Otázka: Které z těchto věcí mohou být připojené na signál v knihovně Qt?
+A) Nečlenská funkce
+B) Členská funkce třídy
+C) Jiný signál
+D) Lambda funkce
+E) Slot
+Odpověď: A, B, C, D, E
+Poznámka: Všechno.
+---
+Otázka: Které z níže uvedených programovacích jazyků patří mezi interpretované?
+A) Python
+B) Java
+C) C/C++
+D) Assembler
+Odpověď: A, B
+Poznámka: Podle testu Python a Java. Java je ve skutečnosti hybridní (kompilace do bytecode, pak JVM s JIT), ale test ji počítá mezi interpretované.
+---
+Otázka: Co je to "smyčka zpráv"?
+A) Cyklus, ve kterém mohou být zprávy jak vyjímány z fronty zpráv, tak i do této fronty zpět zařazovány
+B) Funkce, ve které jsou jednotlivé zprávy zpracovávány
+C) Stav, do kterého se může libovolná aplikace dostat tak, že se zacyklí tok zpráv, což se projeví "zamrznutím" aplikace
+D) Cyklus, ve kterém jsou zprávy vybírány z fronty zpráv a předávány dál ke zpracování
+Odpověď: A, D
+---
+Otázka: Které z následujících kontejnerů Qt implementuje?
+A) List
+B) Trie
+C) Vector
+D) Hash table
+Odpověď: A, C, D
+Poznámka: QList, QVector, QHash. Trie v Qt není.
+---
+Otázka: Jaká je základní třída pro negrafické objekty v knihovně Qt?
+A) QWindow
+B) QBase
+C) QWidget
+D) QObject
+Odpověď: D
+---
+Otázka: Jaký je v QML základní prvek, od kterého dědí ostatní?
+A) Variant
+B) Object
+C) Item
+Odpověď: C
+---
+Otázka: Které z těchto maker označuje v QtWidget textovou konstantu určenou k překladu?
+A) tr("Hello World")
+B) string("Hello World")
+C) str("Hello World")
+D) translate("Hello World")
+Odpověď: A
+---
+Otázka: Které z následujících komponent v QML skládají prvky přímo za sebe s předdefinovanou mezerou?
+A) Column
+B) ColumnLayout
+C) RowLayout
+D) Row
+Odpověď: A, D
+Poznámka: Column a Row jen skládají za sebe (positionery), Layouty roztahují prvky po ploše.
+---
+Otázka: Které z následujících tříd představují třídy vestavěných layout managerů?
+A) QGridLayout
+B) QDiagonalLayout
+C) QFormLayout
+D) QVBoxLayout
+E) QCrossLayout
+F) QHBoxLayout
+Odpověď: A, C, D, F
+---
+Otázka: Kde je možné objekty vytvářet?
+A) Na heapu
+B) Na stacku
+C) Na obojím
+Odpověď: C
+---
+Otázka: Které z následujících komponent v QML rozprostřou prvky po celé přidělené ploše?
+A) ColumnLayout
+B) Row
+C) RowLayout
+D) Column
+Odpověď: A, C
+---
+Otázka: Název negrafického prvku v QML užívaného pro vytvoření oblasti reagující na události myši.
+Odpověď: MouseArea | mousearea | Mouse Area
+---
+Otázka: Jaké typy pozicování lze v QML používat?
+A) Ukotvení
+B) Absolutní
+C) Layouty
+Odpověď: A, B, C
+Poznámka: Všechny (anchors, x/y, layouty).
+---
+Otázka: Jak se jmenuje v Qt typ, který může obsahovat data různých typů?
+A) QPolymorph
+B) QVariant
+C) QVariator
+Odpověď: B
+---
+Otázka: Musí být každá třída aplikace zděděna od QObject při použití knihovny Qt?
+A) Musí
+B) Nemusí
+Odpověď: B
+---
+Otázka: Má QSpacerItem grafickou reprezentaci?
+A) Má
+B) Nemá
+Odpověď: B
+---
+Otázka: Z QML je možné volat funkce implementované v C++.
+A) Pravda
+B) Nepravda
+Odpověď: A
+Poznámka: Např. přes Q_INVOKABLE nebo sloty.
+---
+Otázka: Co představuje pojem "Platformě závislé programování"?
+A) Vytváření aplikací, které mohou být spuštěny na různých SW a HW platformách
+B) Vytváření aplikací využitelných pouze pro jeden typ prováděných operací
+C) Vytváření aplikací optimalizovaných pro specifický operační systém nebo HW konfiguraci
+Odpověď: C
+---
+Otázka: Je pravda, že je rozdíl při použití prvků Column a ColumnLayout pro pozicování prvků?
+A) Pravda
+B) Nepravda
+Odpověď: A
+Poznámka: Column jen skládá pod sebe, ColumnLayout prvky roztahuje po celé ploše.
+---
+Otázka: K čemu slouží Qt Style Sheets?
+A) Ke změně chování Qt widgetů
+B) Ke změně vzhledu Qt widgetů
+C) K propojování Qt widgetů
+Odpověď: B
+---
+Otázka: Při tvorbě GUI pomocí QtWidgets je možné pozicovat prvky pouze pomocí layoutů.
+A) Pravda
+B) Nepravda
+Odpověď: B
+Poznámka: Jde to i absolutně, např. setGeometry() nebo move().
+---
+Otázka: Je možné mít stejnou instanci objektu přístupnou z C++ i QML?
+A) Ano
+B) Ne
+Odpověď: A
+---
+Otázka: Je tento kód přenositelný mezi platformami MS Windows a Linux?
+#include <stdio.h>
+#include <time.h>
+int main()
+{
+    time_t seconds = time( NULL );
+    printf("%ld hours since January 1, 1970", seconds/3600);
+    printf("Press ENTER to exit...");
+    getch();
+}
+A) Ano
+B) Ne
+Odpověď: B
+Poznámka: Kvůli getch(), ta je z conio.h a na Linuxu standardně není.
+---
+Otázka: Jaká je základní třída pro grafické objekty v knihovně Qt?
+A) QWindow
+B) QObject
+C) QWidget
+D) QBase
+Odpověď: C
+---
+Otázka: Je možné vytvořit uživatelský grafický prvek v QML?
+A) Ne
+B) Ano, za použití JavaScriptu
+C) Ano, za použití HTML značek
+Odpověď: B
+---
+Otázka: Používají se k vykreslování Qt Widgetů odlišné komponenty v závislosti na OS?
+A) Ano
+B) Ne
+Odpověď: B
+Poznámka: Qt si widgety kreslí samo, nepoužívá nativní ovládací prvky OS. Liší se jen výchozí styl (QStyle).
+---
+Otázka: Jak se jmenuje komponenta pro jednořádkový textový vstup?
+A) QLine
+B) QTextEdit
+C) QTextArea
+D) QEdit
+E) QLineEdit
+Odpověď: E
+---
+Otázka: Co je interpretovaný programovací jazyk?
+A) Takový programovací jazyk, jehož zdrojové kódy mohou být přímo spouštěny pomocí run-time běhových knihoven
+B) Takový programovací jazyk, kde zdrojové kódy pomocí něho vytvořené jsou kompilovány a linkovány do spustitelného souboru
+Odpověď: A
+---
+Otázka: Je možné zdědit a upravit chování hotových prvků? (např. QLabel, QTextEdit apod.)
+A) Ano, ale jen těch, které jsou jednoduché
+B) Ne
+C) Ano
+Odpověď: C
+---
+Otázka: Co je QMake?
+A) Aplikace pro interpretaci příkazů z knihovny Qt
+B) Překladač pro knihovnu Qt
+C) Build system, aplikace pro generování konkrétních projektových souborů na základě obecného popisu projektu
+Odpověď: C
+---
+Otázka: Které z těchto jazyků patří mezi neinterpretované (uvažujme jejich základní implementaci)?
+A) Python
+B) Java
+C) Assembler
+D) C/C++
+Odpověď: C, D
+---
+Otázka: Co se stane s obsahem kontejneru při předávání parametrem?
+A) Kontejner je sdílený (zápis se projeví v původním umístění i v novém)
+B) Obsah kontejneru je zkopírován
+C) Obsah je sdílený, ale při zápisu se zkopíruje
+Odpověď: C
+Poznámka: Implicit sharing (copy-on-write).
+---
+Otázka: Jak se jmenuje komponenta pro jednoduché tlačítko?
+Odpověď: QPushButton | qpushbutton
+---
+Otázka: Je možné v obslužném slotu zjistit, který objekt událost vyvolal?
+A) Ano
+B) Ne
+Odpověď: A
+Poznámka: Pomocí sender().
