@@ -14,6 +14,8 @@ public sealed class AppSettings
     public int QuestionsPerRound { get; set; } = 0;
     public int ExamQuestionCount { get; set; } = 30;
     public int ExamMinutes { get; set; } = 30;
+    /// <summary>UI zoom factor (Ctrl + mouse wheel), 1.0 = 100 %.</summary>
+    public double UiScale { get; set; } = 1.0;
 
     private static string FilePath => Path.Combine(ProgressStore.DataDirectory, "settings.json");
 
