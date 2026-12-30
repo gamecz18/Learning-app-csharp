@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LearningApp.Models;
@@ -13,7 +14,7 @@ public partial class MenuViewModel : ViewModelBase
         _shell = shell;
         _shuffleQuestions = shell.Settings.ShuffleQuestions;
         _shuffleOptions = shell.Settings.ShuffleOptions;
-        _questionsPerRound = shell.Settings.QuestionsPerRound;
+        _roundSize = shell.Settings.RoundSize;
         Refresh();
     }
 
@@ -39,7 +40,19 @@ public partial class MenuViewModel : ViewModelBase
 
     [ObservableProperty] private bool _shuffleQuestions;
     [ObservableProperty] private bool _shuffleOptions;
-    [ObservableProperty] private decimal _questionsPerRound;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsRound25), nameof(IsRound50), nameof(IsRound100), nameof(IsRoundAll))]
+    private decimal _roundSize;
+
+    public bool IsRound25 { get => RoundSize == 25; set { if (value) RoundSize = 25; } }
+    public bool IsRound50 { get => RoundSize == 50; set { if (value) RoundSize = 50; } }
+    public bool IsRound100 { get => RoundSize == 100; set { if (value) RoundSize = 100; } }
+    public bool IsRoundAll { get => RoundSize == 0; set { if (value) RoundSize = 0; } }
+
+    /// <summary>Unfinished quizzes that can be continued.</summary>
+    public ObservableCollection<ResumeItem> ResumeItems { get; } = new();
+    [ObservableProperty] private bool _hasResume;
 
     partial void OnShuffleQuestionsChanged(bool value)
     {
@@ -53,10 +66,29 @@ public partial class MenuViewModel : ViewModelBase
         _shell.Settings.Save();
     }
 
-    partial void OnQuestionsPerRoundChanged(decimal value)
+    partial void OnRoundSizeChanged(decimal value)
     {
-        _shell.Settings.QuestionsPerRound = Math.Max(0, (int)value);
+        _shell.Settings.RoundSize = Math.Max(0, (int)value);
         _shell.Settings.Save();
+        RefreshResume(); // the size of a round that has not started yet depends on it
+    }
+
+    private void RefreshResume()
+    {
+        ResumeItems.Clear();
+        foreach (var saved in _shell.Sessions.Items)
+        {
+            if (_shell.Restore(saved) is not { } restored)
+                continue; // its questions are not in the current folder
+            ResumeItems.Add(new ResumeItem(saved, restored.Options, restored.Resume,
+                continueQuiz: () => _shell.ContinueSession(saved.Id),
+                discard: () =>
+                {
+                    _shell.Sessions.Remove(saved.Id);
+                    RefreshResume();
+                }));
+        }
+        HasResume = ResumeItems.Count > 0;
     }
 
     public void Refresh()
@@ -107,12 +139,16 @@ public partial class MenuViewModel : ViewModelBase
             : $"Odpovědí celkem {attempts}, správně {correct}.";
 
         DirectoryText = _shell.QuestionsDirectory;
+        RefreshResume();
     }
 
-    private void Start(string title, IEnumerable<Question> questions, int? limit = null)
+    private void Start(string title, IEnumerable<Question> questions) =>
+        StartArranged(title, _shell.Arrange(questions));
+
+    private void StartArranged(string title, IReadOnlyList<Question> questions)
     {
-        var list = _shell.PrepareRound(questions, limit);
-        if (list.Count == 0)
+        var (round, upcoming) = _shell.SplitRound(questions);
+        if (round.Count == 0)
         {
             Message = "Žádné otázky k dispozici pro tento výběr.";
             return;
@@ -120,7 +156,8 @@ public partial class MenuViewModel : ViewModelBase
         _shell.StartQuiz(new QuizOptions
         {
             Title = title,
-            Questions = list,
+            Questions = round,
+            Upcoming = upcoming,
             Mode = QuizMode.Practice,
             ShuffleOptions = _shell.Settings.ShuffleOptions,
         });
@@ -136,12 +173,14 @@ public partial class MenuViewModel : ViewModelBase
         var now = DateTime.Now;
         // Learned-but-due first, then new ones, so repetitions are not crowded out by new material.
         var due = _shell.SelectedQuestions.Where(q => _shell.Progress.IsDue(q, now)).ToList();
-        var ordered = due.Where(q => !_shell.Progress.IsNew(q)).Concat(due.Where(_shell.Progress.IsNew));
-        Start("Opakování – co je dnes na řadě", ordered);
+        var ordered = _shell.Arrange(due.Where(q => !_shell.Progress.IsNew(q)))
+            .Concat(_shell.Arrange(due.Where(_shell.Progress.IsNew)))
+            .ToList();
+        StartArranged("Opakování – co je dnes na řadě", ordered);
     }
 
     [RelayCommand]
-    private void StartWeak() => Start("Procvičování slabých otázek", _shell.SelectedQuestions.Where(_shell.Progress.IsWeak), limit: 0);
+    private void StartWeak() => Start("Procvičování slabých otázek", _shell.SelectedQuestions.Where(_shell.Progress.IsWeak));
 
     [RelayCommand]
     private void StartFlashcards()
@@ -149,7 +188,7 @@ public partial class MenuViewModel : ViewModelBase
         var now = DateTime.Now;
         var selected = _shell.SelectedQuestions;
         var due = selected.Where(q => _shell.Progress.IsDue(q, now)).ToList();
-        var list = _shell.PrepareRound(due.Count > 0 ? due : selected);
+        var (list, _) = _shell.SplitRound(_shell.Arrange(due.Count > 0 ? due : selected));
         if (list.Count == 0)
         {
             Message = "Žádné otázky k dispozici.";

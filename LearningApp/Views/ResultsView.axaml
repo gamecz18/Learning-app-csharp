@@ -42,6 +42,8 @@
                 </StackPanel>
             </Border>
 
+            <Button Classes="big c-green" Content="{Binding NextRoundText}" Command="{Binding NextRoundCommand}"
+                    IsVisible="{Binding HasNextRound}"/>
             <Grid ColumnDefinitions="*,10,*">
                 <Button Grid.Column="0" Classes="big c-red" Content="🎯  Zopakovat chybné" Command="{Binding RetryWrongCommand}" IsEnabled="{Binding HasWrong}"/>
                 <Button Grid.Column="2" Classes="big s-red" Content="❌  Projít chyby" Command="{Binding ReviewWrongCommand}" IsEnabled="{Binding HasWrong}"/>

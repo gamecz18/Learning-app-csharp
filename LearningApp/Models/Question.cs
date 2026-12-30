@@ -50,6 +50,7 @@ public sealed class Question
         }
 
         Id = ComputeId(text);
+        SessionKey = ComputeId(string.Join('\n', options.Select(o => $"{o.Letter}) {o.Text}").Prepend(text).Prepend(topic).Prepend(group)));
     }
 
     /// <summary>Question text.</summary>
@@ -88,6 +89,12 @@ public sealed class Question
 
     /// <summary>Stable identifier derived from the question text, used for progress tracking.</summary>
     public string Id { get; }
+
+    /// <summary>
+    /// Identifies this exact question including its options. Unlike <see cref="Id"/> it tells apart questions
+    /// sharing the same wording, and it changes when the options change (saved letters would no longer fit).
+    /// </summary>
+    public string SessionKey { get; }
 
     public bool IsOpen => Options.Count == 0;
 

@@ -79,7 +79,7 @@ public partial class QuizView : UserControl
                 e.Handled = true;
                 return;
             case Key.Escape:
-                vm.QuitCommand.Execute(null);
+                vm.PauseCommand.Execute(null);
                 e.Handled = true;
                 return;
             case Key.Left when !inTextBox:

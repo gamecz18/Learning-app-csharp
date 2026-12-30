@@ -109,10 +109,14 @@
         </ScrollViewer>
 
         <!-- Footer -->
-        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
             <Button Grid.Column="0" Content="◀ Předchozí" Command="{Binding PreviousCommand}" IsEnabled="{Binding CanGoBack}" Padding="16,10"/>
-            <Button Grid.Column="2" Classes="s-red" Content="Ukončit" Command="{Binding QuitCommand}" Padding="16,10"/>
-            <Button Grid.Column="3" Classes="c-red" Content="{Binding NextText}" Command="{Binding NextCommand}"
+            <Button Grid.Column="2" Content="⏸ Přerušit" Command="{Binding PauseCommand}" Padding="16,10"
+                    ToolTip.Tip="Uloží rozdělaný kvíz, pokračovat můžeš z menu (Esc)"/>
+            <Button Grid.Column="3" Classes="s-red" Content="Ukončit kolo" Command="{Binding FinishCommand}" Padding="16,10"
+                    IsVisible="{Binding IsPractice}"
+                    ToolTip.Tip="Vyhodnotí, co už máš zodpovězené; zbylé otázky přijdou na řadu příště"/>
+            <Button Grid.Column="4" Classes="c-red" Content="{Binding NextText}" Command="{Binding NextCommand}"
                     IsEnabled="{Binding CanGoNext}" Padding="20,10" MinWidth="140" FontWeight="SemiBold"/>
         </Grid>
     </Grid>

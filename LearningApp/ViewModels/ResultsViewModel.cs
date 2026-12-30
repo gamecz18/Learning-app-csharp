@@ -19,6 +19,7 @@ public partial class ResultsViewModel : ViewModelBase
 {
     private readonly MainWindowViewModel _shell;
     private readonly QuizOptions _options;
+    private readonly string? _nextSessionId;
 
     public ResultsViewModel(MainWindowViewModel shell, QuizOptions options, IReadOnlyList<QuizResult> results, TimeSpan elapsed)
     {
@@ -42,6 +43,17 @@ public partial class ResultsViewModel : ViewModelBase
             _ => "💪 Nevzdávej to, příště to bude lepší!",
         };
 
+        // What is left of this run, or of the one it was started from.
+        var next = shell.Sessions.TryGet(options.SessionId) ?? shell.Sessions.TryGet(options.ParentSessionId);
+        if (next is not null && shell.Restore(next) is { } restored)
+        {
+            _nextSessionId = next.Id;
+            var left = restored.Options.Questions.Count + restored.Options.Upcoming.Count;
+            NextRoundText = next.Round.Count > 0
+                ? $"▶  Pokračovat: {next.Title}"
+                : $"▶  Další kolo: {CzechText.Questions(restored.Options.Questions.Count)} (zbývá {left} z {restored.Options.SeriesTotal})";
+        }
+
         WrongCount = total - correct;
         SkippedCount = results.Count(r => r.WasSkipped);
 
@@ -62,6 +74,8 @@ public partial class ResultsViewModel : ViewModelBase
     public double Percent { get; }
     public int WrongCount { get; }
     public int SkippedCount { get; }
+    public bool HasNextRound => _nextSessionId is not null;
+    public string NextRoundText { get; } = "";
     public bool HasWrong => WrongCount > 0;
     public bool HasSkipped => SkippedCount > 0;
     public string SkippedText => $"Nezodpovězeno: {SkippedCount}";
@@ -73,6 +87,13 @@ public partial class ResultsViewModel : ViewModelBase
     public bool IsGood => Percent >= 80;
     public bool IsOk => Percent is >= 50 and < 80;
     public bool IsBad => Percent < 50;
+
+    [RelayCommand]
+    private void NextRound()
+    {
+        if (_nextSessionId is not null)
+            _shell.ContinueSession(_nextSessionId);
+    }
 
     [RelayCommand] private void ReviewAll() => _shell.ShowReview(this, onlyWrong: false);
     [RelayCommand] private void ReviewWrong() => _shell.ShowReview(this, onlyWrong: true);
@@ -88,6 +109,7 @@ public partial class ResultsViewModel : ViewModelBase
             Title = "Oprava chyb",
             Questions = wrong,
             Mode = QuizMode.Practice,
+            ParentSessionId = _nextSessionId,
             ShuffleOptions = _options.ShuffleOptions,
         });
     }
@@ -103,6 +125,7 @@ public partial class ResultsViewModel : ViewModelBase
             Questions = all,
             Mode = _options.Mode,
             TimeLimit = _options.TimeLimit,
+            ParentSessionId = _nextSessionId,
             ShuffleOptions = _options.ShuffleOptions,
         });
     }

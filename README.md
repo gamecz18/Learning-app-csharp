@@ -3,6 +3,8 @@
 Desktopová aplikace pro učení pomocí otázek – přepis původní Python/tkinter verze do C# a Avalonia UI,
 rozšířený o opakování s rozestupy (spaced repetition), kartičky, zkoušku nanečisto a statistiky.
 
+Otázky nejsou součástí repozitáře – vlastní soubory vlož do složky `questions/` (viz [Formát otázek](#formát-otázek)).
+
 ## Spuštění
 
 Potřebuješ [.NET SDK 9](https://dotnet.microsoft.com/download) nebo novější.
@@ -34,10 +36,14 @@ z repozitáře). Složku lze změnit v menu tlačítkem **Změnit složku…**.
 
 Další vlastnosti:
 
+- **procvičování po kolech** – v menu se volí 25 / 50 / 100 / všechny otázky (nebo vlastní počet); po každém kole
+  jsou výsledky a tlačítko **Další kolo**, které naváže otázkami, jež v sérii ještě nebyly,
+- **pokračování tam, kde jsi skončil/a** – rozdělaný kvíz i zkouška (včetně zbývajícího času) se průběžně ukládají
+  a v menu se nabídnou k pokračování, i po zavření aplikace; pamatuje se 5 posledních,
 - míchání pořadí otázek i odpovědí A–D (pozice správné odpovědi se pokaždé mění),
 - otevřené odpovědi se porovnávají bez ohledu na velikost písmen, diakritiku a interpunkci; toleruje se překlep
   u delších slov, ale ne u čísel (993 ≠ 995), a lze zadat více přijatelných odpovědí,
-- ovládání klávesnicí: `A–D` / `1–4` odpověď, `Enter` zkontrolovat / další, `←` `→` navigace, `Esc` ukončit,
+- ovládání klávesnicí: `A–D` / `1–4` odpověď, `Enter` zkontrolovat / další, `←` `→` navigace, `Esc` přerušit a uložit,
 - navigace zpět v kvízu, opravení odpovědi u otevřené otázky („Přijmout jako správné“),
 - výběr témat (souborů) se pamatuje; statistiky se ukládají do `%LOCALAPPDATA%\LearningApp\`.
 
@@ -95,11 +101,11 @@ Delší text otázky nebo poznámky může pokračovat na dalších řádcích.
 
 ```
 LearningApp/
-  Models/        Question, QuestionFile, QuizResult, QuestionProgress
-  Services/      QuestionParser, QuestionRepository, AnswerChecker, ProgressStore, AppSettings
+  Models/        Question, QuestionFile, QuizResult, QuestionProgress, SavedSession
+  Services/      QuestionParser, QuestionRepository, AnswerChecker, ProgressStore, SessionStore, AppSettings
   ViewModels/    MainWindowViewModel (navigace) + jeden ViewModel na obrazovku
   Views/         AXAML obrazovky (Menu, Quiz, Results, Review, Browse, Flashcards, Stats, …)
-questions/                    soubory s otázkami
+questions/                    vlastní soubory s otázkami (git je ignoruje)
 ```
 
 Architektura je MVVM (CommunityToolkit.Mvvm), UI téma Fluent.

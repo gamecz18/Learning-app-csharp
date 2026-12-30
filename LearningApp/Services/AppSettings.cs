@@ -10,8 +10,8 @@ public sealed class AppSettings
     public List<string> DeselectedFiles { get; set; } = new();
     public bool ShuffleQuestions { get; set; } = true;
     public bool ShuffleOptions { get; set; } = true;
-    /// <summary>Maximum questions per practice round, 0 = all.</summary>
-    public int QuestionsPerRound { get; set; } = 0;
+    /// <summary>Questions per practice round, 0 = all at once.</summary>
+    public int RoundSize { get; set; } = 25;
     public int ExamQuestionCount { get; set; } = 30;
     public int ExamMinutes { get; set; } = 30;
     /// <summary>UI zoom factor (Ctrl + mouse wheel), 1.0 = 100 %.</summary>

@@ -16,6 +16,18 @@ public sealed class QuizOptions
     public QuizMode Mode { get; init; } = QuizMode.Practice;
     public TimeSpan? TimeLimit { get; init; }
     public bool ShuffleOptions { get; init; } = true;
+
+    /// <summary>Identifies the run in the store of unfinished quizzes; shared by all its rounds.</summary>
+    public string SessionId { get; init; } = Guid.NewGuid().ToString("N");
+    /// <summary>Run to return to once this one is completed.</summary>
+    public string? ParentSessionId { get; init; }
+    /// <summary>Questions waiting for the next rounds.</summary>
+    public IReadOnlyList<Question> Upcoming { get; init; } = [];
+    /// <summary>Questions answered in the previous rounds.</summary>
+    public int SeriesDone { get; init; }
+
+    public int SeriesTotal => SeriesDone + Questions.Count + Upcoming.Count;
+    public bool IsSeries => SeriesTotal > Questions.Count;
 }
 
 /// <summary>Outcome of one answered question.</summary>

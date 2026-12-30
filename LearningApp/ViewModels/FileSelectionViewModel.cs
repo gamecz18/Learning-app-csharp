@@ -11,9 +11,13 @@ public partial class FileSelectionViewModel : ViewModelBase
     public FileSelectionViewModel(MainWindowViewModel shell)
     {
         _shell = shell;
+        Tree = TopicNode.BuildTree(Files);
     }
 
     public ObservableCollection<QuestionFile> Files => _shell.Files;
+
+    /// <summary>Topics grouped by folder for the tree view.</summary>
+    public ObservableCollection<TopicNode> Tree { get; }
 
     public bool HasFiles => Files.Count > 0;
 
@@ -37,6 +41,7 @@ public partial class FileSelectionViewModel : ViewModelBase
             // Never leave the app with nothing selected.
             foreach (var f in Files) f.IsSelected = true;
         }
+        foreach (var n in Tree) n.Detach();
         _shell.SaveSelection();
         _shell.ShowMenu();
     }

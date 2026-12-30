@@ -29,10 +29,11 @@ public partial class QuizViewModel : ViewModelBase
     private readonly AnswerRecord[] _records;
     private readonly List<OptionItem>?[] _shuffled;
     private readonly DateTime _startedAt = DateTime.Now;
+    private readonly TimeSpan _elapsedBefore;
     private readonly DispatcherTimer? _timer;
     private bool _finished;
 
-    public QuizViewModel(MainWindowViewModel shell, QuizOptions options)
+    public QuizViewModel(MainWindowViewModel shell, QuizOptions options, QuizResume? resume = null)
     {
         _shell = shell;
         _options = options;
@@ -42,17 +43,24 @@ public partial class QuizViewModel : ViewModelBase
         Title = options.Title;
         IsExam = options.Mode == QuizMode.Exam;
 
+        if (resume is not null)
+        {
+            _elapsedBefore = resume.Elapsed;
+            for (var i = 0; i < resume.Answers.Count; i++)
+                RestoreAnswer(i, resume.Answers[i]);
+        }
+
         if (options.TimeLimit is { } limit)
         {
             HasTimer = true;
-            _deadline = _startedAt + limit;
+            _deadline = _startedAt + (resume?.Remaining ?? limit);
             _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             _timer.Tick += (_, _) => UpdateTimer();
             _timer.Start();
-            UpdateTimer();
+            UpdateTimeText();
         }
 
-        ShowQuestion(0);
+        ShowQuestion(resume?.Index ?? 0);
     }
 
     private readonly DateTime _deadline;
@@ -118,6 +126,8 @@ public partial class QuizViewModel : ViewModelBase
         var rec = _records[index];
 
         ProgressText = $"Otázka {index + 1} / {_questions.Count}";
+        if (_options.IsSeries)
+            ProgressText += $" · celkem {_options.SeriesDone + index + 1} / {_options.SeriesTotal}";
         ProgressValue = 100.0 * index / _questions.Count;
         TopicText = string.IsNullOrEmpty(q.Group) ? q.Topic : $"{q.Group} · {q.Topic}";
         QuestionText = q.Text;
@@ -150,12 +160,15 @@ public partial class QuizViewModel : ViewModelBase
             }
         }
 
-        if (rec is null)
+        if (rec is null || (IsPractice && !rec.Checked))
         {
             IsAnswered = false;
             CanEditAnswer = true;
             OpenAnswer = "";
-            CanCheck = false;
+            // Ticked, but not checked yet.
+            foreach (var o in Options)
+                o.IsSelected = rec?.GivenLetters.Contains(o.OriginalLetter) == true;
+            CanCheck = IsPractice && rec?.GivenLetters.Count > 0;
             CanGoNext = IsExam; // exam allows skipping
         }
         else if (IsExam)
@@ -179,6 +192,7 @@ public partial class QuizViewModel : ViewModelBase
             CanCheck = false;
         }
         UpdateAnsweredSummary();
+        SaveSession();
     }
 
     private List<OptionItem> GetOptions(int index)
@@ -190,13 +204,17 @@ public partial class QuizViewModel : ViewModelBase
         var pairs = q.Options.ToList();
         if (_options.ShuffleOptions)
             MainWindowViewModel.Shuffle(pairs);
+        return _shuffled[index] = BuildOptions(q, pairs);
+    }
+
+    private static List<OptionItem> BuildOptions(Question q, IReadOnlyList<AnswerOption> pairs)
+    {
         var letters = q.Options.Select(o => o.Letter).OrderBy(l => l, StringComparer.Ordinal).ToList();
 
         var items = new List<OptionItem>();
         for (var i = 0; i < pairs.Count; i++)
             items.Add(new OptionItem(letters[i], pairs[i].Letter, pairs[i].Text));
 
-        _shuffled[index] = items;
         return items;
     }
 
@@ -214,11 +232,11 @@ public partial class QuizViewModel : ViewModelBase
         HasFeedback = true;
         IsFeedbackCorrect = rec.IsCorrect;
         if (rec.Overridden)
-            FeedbackText = "✅ Přijato jako správné.";
+            FeedbackText = $"✅ Přijato jako správné. Správná odpověď:\n{CorrectDisplay(q)}";
         else if (rec.IsCorrect && rec.Verdict == AnswerVerdict.Fuzzy)
-            FeedbackText = $"✅ Správně (s tolerancí). Přesná odpověď: {q.PrimaryAnswer}";
+            FeedbackText = $"✅ Správně (s tolerancí). Přesná odpověď:\n{CorrectDisplay(q)}";
         else if (rec.IsCorrect)
-            FeedbackText = "✅ Správně!";
+            FeedbackText = $"✅ Správně! Správná odpověď:\n{CorrectDisplay(q)}";
         else
             FeedbackText = $"❌ Špatně. Správná odpověď:\n{CorrectDisplay(q)}";
 
@@ -254,10 +272,18 @@ public partial class QuizViewModel : ViewModelBase
         }
     }
 
+    private TimeSpan Remaining
+    {
+        get
+        {
+            var left = _deadline - DateTime.Now;
+            return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+        }
+    }
+
     private void UpdateTimer()
     {
-        var remaining = _deadline - DateTime.Now;
-        if (remaining <= TimeSpan.Zero)
+        if (Remaining == TimeSpan.Zero)
         {
             TimeText = "⏰ 00:00";
             TimeIsLow = true;
@@ -265,6 +291,12 @@ public partial class QuizViewModel : ViewModelBase
             Finish();
             return;
         }
+        UpdateTimeText();
+    }
+
+    private void UpdateTimeText()
+    {
+        var remaining = Remaining;
         TimeText = $"⏱ {(int)remaining.TotalMinutes:00}:{remaining.Seconds:00}";
         TimeIsLow = remaining < TimeSpan.FromMinutes(2);
     }
@@ -293,6 +325,7 @@ public partial class QuizViewModel : ViewModelBase
             if (IsExam)
                 CanGoNext = true;
             UpdateAnsweredSummary();
+            SaveSession();
             return;
         }
 
@@ -305,6 +338,7 @@ public partial class QuizViewModel : ViewModelBase
         {
             CanGoNext = true;
             UpdateAnsweredSummary();
+            SaveSession();
         }
         else
         {
@@ -385,6 +419,7 @@ public partial class QuizViewModel : ViewModelBase
             RevealPractice(rec);
         }
         UpdateAnsweredSummary();
+        SaveSession();
     }
 
     [RelayCommand]
@@ -406,6 +441,7 @@ public partial class QuizViewModel : ViewModelBase
         _shell.Progress.Save();
         RevealPractice(rec);
         UpdateAnsweredSummary();
+        SaveSession();
     }
 
     [RelayCommand]
@@ -492,30 +528,105 @@ public partial class QuizViewModel : ViewModelBase
             });
         }
         _shell.Progress.Save();
+        CloseRound();
 
         if (results.Count == 0)
         {
             _shell.ShowMenu();
             return;
         }
-        _shell.ShowResults(_options, results, DateTime.Now - _startedAt);
+        _shell.ShowResults(_options, results, Elapsed);
     }
 
+    /// <summary>Leaves the quiz; it can be continued from the menu later.</summary>
     [RelayCommand]
-    private void Quit()
+    private void Pause()
     {
-        _timer?.Stop();
-        if (IsExam)
-        {
-            _finished = true;
-            _shell.ShowMenu();
-            return;
-        }
-        Finish();
+        SaveSession(); // before the menu is built, so that it already offers this quiz
+        _shell.ShowMenu();
     }
 
     public override void OnLeaving()
     {
         _timer?.Stop();
+    }
+
+    // ---- saving --------------------------------------------------------
+
+    private TimeSpan Elapsed => _elapsedBefore + (DateTime.Now - _startedAt);
+
+    /// <summary>Stores the current state, so the quiz can be continued even after the app was closed or crashed.</summary>
+    public void SaveSession()
+    {
+        if (_finished)
+            return;
+        // Merely opening a quiz should not leave anything behind.
+        if (!_records.Any(r => r is { HasAnswer: true }) && _shell.Sessions.TryGet(_options.SessionId) is null)
+            return;
+
+        var saved = NewSavedSession(_options.SeriesDone, _options.Upcoming);
+        saved.Round = _questions.Select((q, i) => new SavedAnswer
+        {
+            Key = q.SessionKey,
+            OptionOrder = _shuffled[i]?.Select(o => o.OriginalLetter).ToList(),
+            GivenLetters = _records[i]?.GivenLetters.ToList() ?? [],
+            GivenText = _records[i]?.GivenText,
+            Checked = _records[i]?.Checked ?? false,
+            IsCorrect = _records[i]?.IsCorrect ?? false,
+            Overridden = _records[i]?.Overridden ?? false,
+            Verdict = _records[i]?.Verdict ?? default,
+        }).ToList();
+        saved.Index = _index;
+        saved.ElapsedSeconds = Elapsed.TotalSeconds;
+        if (HasTimer)
+            saved.RemainingSeconds = Remaining.TotalSeconds;
+        _shell.Sessions.Put(saved);
+    }
+
+    /// <summary>Keeps what is left for the next round, or forgets the run when everything was answered.</summary>
+    private void CloseRound()
+    {
+        var unanswered = IsExam
+            ? []
+            : _questions.Where((_, i) => _records[i] is not { Checked: true }).ToList();
+        var left = unanswered.Concat(_options.Upcoming).ToList();
+        var done = _options.SeriesDone + _questions.Count - unanswered.Count;
+
+        if (left.Count == 0 || done == 0)
+            _shell.Sessions.Remove(_options.SessionId);
+        else
+            _shell.Sessions.Put(NewSavedSession(done, left));
+    }
+
+    private SavedSession NewSavedSession(int done, IEnumerable<Question> queue) => new()
+    {
+        Id = _options.SessionId,
+        ParentId = _options.ParentSessionId,
+        Title = _options.Title,
+        Mode = _options.Mode,
+        ShuffleOptions = _options.ShuffleOptions,
+        TimeLimitSeconds = _options.TimeLimit?.TotalSeconds,
+        SeriesDone = done,
+        Queue = queue.Select(q => q.SessionKey).ToList(),
+    };
+
+    private void RestoreAnswer(int index, SavedAnswer saved)
+    {
+        var q = _questions[index];
+        if (saved.OptionOrder is { } order && order.Order().SequenceEqual(q.Options.Select(o => o.Letter).Order()))
+            _shuffled[index] = BuildOptions(q, order.Select(l => q.Options.First(o => o.Letter == l)).ToList());
+
+        if (!saved.HasAnswer)
+            return;
+        var rec = new AnswerRecord
+        {
+            GivenText = saved.GivenText,
+            Checked = saved.Checked,
+            IsCorrect = saved.IsCorrect,
+            Overridden = saved.Overridden,
+            Verdict = saved.Verdict,
+        };
+        rec.GivenLetters.UnionWith(saved.GivenLetters);
+        _records[index] = rec;
     }
 }
